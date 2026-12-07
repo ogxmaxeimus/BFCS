@@ -638,6 +638,7 @@ const WORK_PREVIEWS = {
   ashgrove: { src: "assets/work/ag-home.jpg", caption: "Ashgrove, Web" },
   fieldmark: { src: "assets/work/fm-home.jpg", caption: "Fieldmark, Web" },
   natemcmillan: { src: "assets/work/nmf-home.jpg", caption: "Nate McMillan Foundation, Web" },
+  temperaturepros: { src: "assets/work/tp-home.jpg", caption: "Temperature Pros, Web" },
 };
 
 function initPortfolio() {

@@ -370,6 +370,7 @@ function renderMissingProjects() {
     ashgrove: "Ashgrove Custom Homes, concept",
     fieldmark: "Fieldmark Journeys, concept",
     natemcmillan: "Nate McMillan Foundation",
+    temperaturepros: "Temperature Pros LLC",
   };
 
   container.hidden = false;
@@ -399,6 +400,7 @@ function restoreProjectById(id) {
     ashgrove: "Ashgrove Custom Homes, concept",
     fieldmark: "Fieldmark Journeys, concept",
     natemcmillan: "Nate McMillan Foundation",
+    temperaturepros: "Temperature Pros LLC",
   };
   const label = labels[id] || id;
   if (!confirm(`Restore "${label}" to its original default content?`)) return;

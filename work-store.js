@@ -881,6 +881,97 @@
         },
       ],
     },
+
+    {
+      id: "temperaturepros",
+      title: "Temperature Pros",
+      titleSub: "LLC",
+      meta: "Heating and cooling website, Raleigh-Durham",
+      tag: "Web",
+      caseStudy: {
+        eyebrow: "Case study: Web",
+        sub: "A booking-first site for a family-owned Raleigh-Durham heating and cooling company, with the price on the page.",
+        facts: [
+          { label: "Role", value: "Designer & Front-end Developer" },
+          { label: "Client", value: "Temperature Pros LLC" },
+          { label: "Tools", value: "HTML, CSS, JavaScript, Netlify" },
+          { label: "Type", value: "Marketing website" },
+        ],
+        link: { href: "https://temperaturepros20.com/home", label: "View the live site" },
+        overview:
+          "Temperature Pros LLC is a family-owned heating and cooling company serving Raleigh-Durham, Wake Forest, and the surrounding communities. I designed and built the public site: one homepage that leads with the slogan, a heat-or-cool triage, published prices, and a way to book or call. The live site is temperaturepros20.com.",
+        sections: [
+          {
+            heading: "The challenge",
+            body: "People arrive when the house is already too hot or too cold. They need the phone number, a plain description of the problem, and the price before a technician is in the driveway. A generic services list and a contact form bury that.",
+          },
+          {
+            heading: "The approach",
+            body: "The first screen states Hot or cold, call Temperature Pros, then asks What's going on? The panel switches between heat and cool, and each choice names the service and the published price. Pricing follows immediately: a $95 residential diagnostic, a $59.99 winter tune-up with no contract, and a $135 commercial diagnostic. Services, the four-step visit, reviews, the FAQ, and the booking form come after, and the phone number stays in the header.",
+          },
+          {
+            heading: "Design system",
+            body: "A navy ground, a coral action color, and a warm cream page. Barlow Condensed carries the headlines. Inter carries the body. A short hero film sits behind the type. Heat and cool are two modes of the same panel, so the page does not split into two sites.",
+          },
+          {
+            heading: "Key features",
+            list: [
+              "Hero with click-to-call, Book service, and a heat or cool triage",
+              "Published prices for residential, tune-up, and commercial visits",
+              "Heating, cooling, maintenance, and repair, each tied to booking",
+              "A four-step visit: reach out, diagnose, see the price, fix and confirm",
+              "FAQ, reviews, and an appointment form confirmed by phone",
+              "A static site on Netlify, with the phone number available on every screen",
+            ],
+          },
+        ],
+        outcomeHeading: "Outcome",
+        outcome:
+          "Temperature Pros has a live site that states the price before the visit and offers two ways to start: call (919) 268-7187 or book service. Same-day appointments and 24/7 emergency service stay visible from the first screen.",
+      },
+      items: [
+        {
+          category: "Digital",
+          src: "assets/work/tp-home.jpg",
+          webp: "",
+          alt: "Temperature Pros homepage with the slogan Hot or cold, call Temperature Pros and a heat or cool triage",
+          width: 1440,
+          height: 810,
+          title: "Homepage",
+          span: "Web • brand",
+        },
+        {
+          category: "Digital",
+          src: "assets/work/tp-pricing.jpg",
+          webp: "",
+          alt: "Temperature Pros published pricing for a $95 diagnostic, a $59.99 winter tune-up, and a $135 commercial diagnostic",
+          width: 1440,
+          height: 810,
+          title: "Published pricing",
+          span: "Web • pricing",
+        },
+        {
+          category: "Digital",
+          src: "assets/work/tp-services.jpg",
+          webp: "",
+          alt: "Temperature Pros services for heating, cooling, maintenance, and repairs",
+          width: 1440,
+          height: 810,
+          title: "Services",
+          span: "Web • services",
+        },
+        {
+          category: "Digital",
+          src: "assets/work/tp-book.jpg",
+          webp: "",
+          alt: "Temperature Pros booking section with phone, email, service area, and an appointment form",
+          width: 1440,
+          height: 810,
+          title: "Book service",
+          span: "Web • booking",
+        },
+      ],
+    },
   ];
 
   function clone(value) {

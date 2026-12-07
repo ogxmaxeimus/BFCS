@@ -100,6 +100,12 @@
       webp: "",
       alt: "Nate McMillan Foundation homepage",
     },
+    temperaturepros: {
+      color: "#0b1a2e",
+      src: "assets/work/tp-home.jpg",
+      webp: "",
+      alt: "Temperature Pros heating and cooling homepage",
+    },
   };
 
   const AUTOPLAY_DELAY = 5000;
