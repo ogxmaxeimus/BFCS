@@ -1,4 +1,4 @@
-import { CATEGORIES, CATEGORY_IDS, PLACEMENTS, SEED, SILHOUETTES, unitCost, unitPrice } from "../lib/apparel/catalog.mjs";
+import { CATEGORIES, CATEGORY_IDS, PLACEMENTS, RETIRED_PRODUCT_IDS, SEED, SILHOUETTES, unitCost, unitPrice } from "../lib/apparel/catalog.mjs";
 import { requireAdmin } from "../lib/apparel/auth.mjs";
 import { activeProvider, buildPacket, providerStatuses, releaseLock, submitOnce } from "../lib/apparel/fulfillment.mjs";
 import { HttpError, cleanText, fail, handleError, isEmail, json, readJson } from "../lib/apparel/http.mjs";
@@ -14,6 +14,14 @@ function slugify(s) {
   return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
 }
 
+function isPublicImageUrl(u) {
+  return typeof u === "string" && (
+    /^\/api\/apparel\/media\//.test(u) ||
+    /^https:\/\//.test(u) ||
+    /^\/assets\/apparel\/[a-z0-9-]+\.(jpe?g|png|webp)$/.test(u)
+  );
+}
+
 function sanitizeProduct(p) {
   const name = cleanText(p.name, 120);
   if (!name) throw new HttpError(400, "Product name is required.");
@@ -23,7 +31,7 @@ function sanitizeProduct(p) {
   const colors = (p.colors || []).map((c) => ({
     name: cleanText(c.name, 40),
     hex: /^#[0-9a-f]{6}$/i.test(c.hex) ? c.hex : "#1e1e1e",
-    images: (c.images || []).filter((u) => typeof u === "string" && /^(\/api\/apparel\/media\/|https:\/\/)/.test(u)).slice(0, 12),
+    images: (c.images || []).filter(isPublicImageUrl).slice(0, 12),
   })).filter((c) => c.name);
   if (!sizes.length) throw new HttpError(400, "Add at least one size.");
   if (!colors.length) throw new HttpError(400, "Add at least one color.");
@@ -46,7 +54,7 @@ function sanitizeProduct(p) {
     colors, sizes, sizeGuide: guide,
     specs: (p.specs || []).map((s) => cleanText(s, 160)).filter(Boolean).slice(0, 20),
     care: cleanText(p.care, 400),
-    images: (p.images || []).filter((u) => typeof u === "string" && /^(\/api\/apparel\/media\/|https:\/\/)/.test(u)).slice(0, 12),
+    images: (p.images || []).filter(isPublicImageUrl).slice(0, 12),
     placements: (p.placements || []).filter((x) => PLACEMENTS.includes(x)),
     featured: Boolean(p.featured),
     customizable: Boolean(p.customizable),
@@ -98,8 +106,12 @@ async function products(req, rest) {
   }
   if (req.method === "POST" && rest[0] === "seed") {
     for (const s of SEED) {
-      await setJSON(`products/${s.product.id}`, { ...s.product, updatedAt: now() }, { onlyIfNew: true });
-      await setJSON(`supplier/${s.product.id}`, s.supplier, { onlyIfNew: true });
+      await setJSON(`products/${s.product.id}`, { ...s.product, updatedAt: now() });
+      await setJSON(`supplier/${s.product.id}`, s.supplier);
+    }
+    for (const id of RETIRED_PRODUCT_IDS) {
+      await del(`products/${id}`);
+      await del(`supplier/${id}`);
     }
     return json(200, { ok: true });
   }

@@ -12,24 +12,29 @@ export const CATEGORY_IDS = CATEGORIES.map((c) => c.id);
 export const PLACEMENTS = ["front", "back", "left-sleeve", "right-sleeve"];
 export const SILHOUETTES = ["tee", "longsleeve", "crew", "hoodie"];
 
-const ADULT_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
-const KIDS_SIZES = ["2T", "3T", "4T", "Youth S", "Youth M", "Youth L", "Youth XL"];
-const PLUS = { "2XL": 200, "3XL": 400 };
+const XS_2XL = ["XS", "S", "M", "L", "XL", "2XL"];
+const S_3XL = ["S", "M", "L", "XL", "2XL", "3XL"];
+const S_2XL = ["S", "M", "L", "XL", "2XL"];
+const KIDS_HEIGHT = ["120", "130", "140", "150", "160", "170", "180"];
+const PLUS_2XL = { "2XL": 200 };
+const PLUS_2_3 = { "2XL": 200, "3XL": 400 };
 
-const tshirtGuide = {
-  unit: "in",
-  columns: ["Chest width", "Body length"],
-  rows: { XS: [16.5, 27], S: [18, 28], M: [20, 29], L: [22, 30], XL: [24, 31], "2XL": [26, 32], "3XL": [28, 33] },
-};
-const fleeceGuide = {
-  unit: "in",
-  columns: ["Chest width", "Body length", "Sleeve"],
-  rows: { XS: [19, 26, 32], S: [20, 27, 33], M: [22, 28, 34], L: [24, 29, 35], XL: [26, 30, 36], "2XL": [28, 31, 37], "3XL": [30, 32, 37.5] },
-};
-const kidsGuide = {
-  unit: "in",
-  columns: ["Chest width", "Body length"],
-  rows: { "2T": [11.5, 15], "3T": [12, 16], "4T": [12.5, 17], "Youth S": [15, 19.5], "Youth M": [16, 21.5], "Youth L": [17, 23.5], "Youth XL": [18, 25] },
+function guide(unit, columns, rows, sizes) {
+  const picked = {};
+  for (const size of sizes) if (rows[size]) picked[size] = rows[size];
+  return { unit, columns, rows: picked };
+}
+
+const teeRows = { XS: [16.5, 27], S: [18, 28], M: [20, 29], L: [22, 30], XL: [24, 31], "2XL": [26, 32], "3XL": [28, 33] };
+const fleeceRows = { XS: [19, 26, 32], S: [20, 27, 33], M: [22, 28, 34], L: [24, 29, 35], XL: [26, 30, 36], "2XL": [28, 31, 37], "3XL": [30, 32, 37.5] };
+const kidsRows = {
+  120: ["47 in / 120 cm", "4–5 yrs"],
+  130: ["51 in / 130 cm", "5–6 yrs"],
+  140: ["55 in / 140 cm", "7–8 yrs"],
+  150: ["59 in / 150 cm", "9–10 yrs"],
+  160: ["63 in / 160 cm", "11–12 yrs"],
+  170: ["67 in / 170 cm", "13–14 yrs"],
+  180: ["71 in / 180 cm", "15–16 yrs"],
 };
 
 const INK = { name: "Ink", hex: "#1e1e1e" };
@@ -40,91 +45,145 @@ const OLIVE = { name: "Olive", hex: "#5d6248" };
 const HEATHER = { name: "Heather Grey", hex: "#b9b9b4" };
 
 /**
- * Sample catalog shown until real products are saved from the admin dashboard.
- * Every entry is flagged `placeholder: true`; prices and supplier values are illustrative only.
+ * Catalog uses real blank garments from the studio's supplier, with studio names
+ * and copy only. Supplier style codes stay on the private supplier record.
+ * Laid-flat measurements are typical for each cut; replace them in admin with
+ * the official size guide before taking bulk orders. Starting wholesale (from
+ * public list prices) is stored as unitCost for margin tracking.
  */
 export const SEED = [
   {
     product: {
       id: "studio-heavyweight-tee", slug: "studio-heavyweight-tee", name: "Studio Heavyweight Tee",
-      category: "t-shirts", silhouette: "tee", price: 4200, sizeUpcharges: PLUS,
-      tagline: "A dense, structured everyday tee.",
-      description: "Cut from heavyweight combed cotton with a boxy, slightly dropped shoulder. Garment dyed for depth of color and a broken-in hand from the first wear.",
-      colors: [INK, BONE, STUDIO_BLUE, OLIVE], sizes: ADULT_SIZES, sizeGuide: tshirtGuide,
-      specs: ["6.5 oz / 220 GSM", "100% combed ring-spun cotton", "Boxy fit, dropped shoulder", "Ribbed crew collar", "Pre-shrunk, garment dyed"],
+      category: "t-shirts", silhouette: "tee", price: 4200, sizeUpcharges: PLUS_2XL,
+      tagline: "Dense cotton, loose through the body.",
+      description: "A heavyweight cotton tee with a loose, dropped-shoulder cut. Thick enough to hold a print cleanly, soft enough for everyday wear.",
+      colors: [INK, BONE, STUDIO_BLUE, OLIVE], sizes: XS_2XL,
+      sizeGuide: guide("in", ["Chest width", "Body length"], teeRows, XS_2XL),
+      specs: ["9.7 oz / 330 GSM", "100% cotton", "Loose fit, dropped shoulder", "Crew neck"],
       care: "Machine wash cold, inside out. Tumble dry low.", placements: ["front", "back"], featured: true,
     },
-    supplier: { supplierProductId: "", unitCost: 1450, sizeCostUpcharges: { "2XL": 150, "3XL": 300 } },
+    supplier: {
+      supplierProductId: "RG0001", unitCost: 1299, sizeCostUpcharges: { "2XL": 150 },
+      notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
+    },
   },
   {
     product: {
-      id: "essential-tee", slug: "essential-tee", name: "Essential Tee",
-      category: "t-shirts", silhouette: "tee", price: 3400, sizeUpcharges: PLUS,
-      tagline: "Midweight, clean lines, true to size.",
-      description: "A refined classic-fit tee in soft midweight jersey. The layer you reach for first.",
-      colors: [BONE, INK, HEATHER], sizes: ADULT_SIZES, sizeGuide: tshirtGuide,
-      specs: ["5.3 oz / 180 GSM", "100% ring-spun cotton (Heather: 90/10 cotton/poly)", "Classic fit", "Side-seamed"],
+      id: "studio-cotton-tee", slug: "studio-cotton-tee", name: "Studio Cotton Tee",
+      category: "t-shirts", silhouette: "tee", price: 3400, sizeUpcharges: PLUS_2_3,
+      tagline: "Midweight cotton, oversized hang.",
+      description: "A 260 GSM cotton tee with an oversized silhouette. The everyday layer for studio graphics.",
+      colors: [BONE, INK, HEATHER], sizes: S_3XL,
+      sizeGuide: guide("in", ["Chest width", "Body length"], teeRows, S_3XL),
+      specs: ["7.7 oz / 260 GSM", "100% cotton", "Loose / oversized fit", "Crew neck"],
       care: "Machine wash cold. Tumble dry low.", placements: ["front", "back", "left-sleeve"],
     },
-    supplier: { supplierProductId: "", unitCost: 1050, sizeCostUpcharges: { "2XL": 150, "3XL": 300 } },
+    supplier: {
+      supplierProductId: "RT0063", unitCost: 599, sizeCostUpcharges: { "2XL": 150, "3XL": 300 },
+      notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
+    },
   },
   {
     product: {
       id: "atelier-long-sleeve", slug: "atelier-long-sleeve", name: "Atelier Long Sleeve",
-      category: "long-sleeve", silhouette: "longsleeve", price: 4800, sizeUpcharges: PLUS,
-      tagline: "Heavyweight jersey with ribbed cuffs.",
-      description: "A long-sleeve built like our heavyweight tee, finished with rib-knit cuffs and a relaxed body.",
-      colors: [INK, BONE, SLATE], sizes: ADULT_SIZES, sizeGuide: fleeceGuide,
-      specs: ["6.5 oz / 220 GSM", "100% combed cotton", "Relaxed fit", "1x1 rib cuffs"],
+      category: "long-sleeve", silhouette: "longsleeve", price: 4800, sizeUpcharges: PLUS_2XL,
+      tagline: "Heavyweight cotton, ribbed cuffs.",
+      description: "A substantial cotton long-sleeve with a relaxed body and rib knit at the cuffs. Built for front, back and sleeve prints.",
+      colors: [INK, BONE, SLATE], sizes: S_2XL,
+      sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, S_2XL),
+      specs: ["9.4 oz / 320 GSM", "Cotton jersey", "Relaxed fit", "Ribbed cuffs"],
       care: "Machine wash cold, inside out. Lay flat to dry.", placements: ["front", "back", "left-sleeve", "right-sleeve"], featured: true,
     },
-    supplier: { supplierProductId: "", unitCost: 1750, sizeCostUpcharges: { "2XL": 200, "3XL": 350 } },
+    supplier: {
+      supplierProductId: "RT0068", unitCost: 1199, sizeCostUpcharges: { "2XL": 200 },
+      notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
+    },
   },
   {
     product: {
       id: "foundry-crewneck", slug: "foundry-crewneck", name: "Foundry Crewneck",
-      category: "sweatshirts", silhouette: "crew", price: 6800, sizeUpcharges: PLUS,
-      tagline: "Brushed fleece, substantial and soft.",
-      description: "A structured crewneck sweatshirt in brushed-back fleece with rib trim at the collar, cuffs and hem.",
-      colors: [HEATHER, INK, OLIVE], sizes: ADULT_SIZES, sizeGuide: fleeceGuide,
-      specs: ["12 oz / 400 GSM fleece", "80% cotton / 20% polyester", "Brushed interior", "Regular fit"],
+      category: "sweatshirts", silhouette: "crew", price: 6800, sizeUpcharges: PLUS_2XL,
+      tagline: "Heavyweight fleece, classic crew.",
+      description: "A 320 GSM cotton-blend crewneck with a loose cut. Rib at the collar, cuffs and hem. Prints sit well on the chest or back.",
+      colors: [HEATHER, INK, OLIVE], sizes: XS_2XL,
+      sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, XS_2XL),
+      specs: ["9.4 oz / 320 GSM fleece", "85% cotton / 15% polyester", "Loose fit", "Crew neck"],
       care: "Machine wash cold. Tumble dry low.", placements: ["front", "back", "left-sleeve", "right-sleeve"],
     },
-    supplier: { supplierProductId: "", unitCost: 2600, sizeCostUpcharges: { "2XL": 250, "3XL": 450 } },
+    supplier: {
+      supplierProductId: "RW0003", unitCost: 1299, sizeCostUpcharges: { "2XL": 250 },
+      notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
+    },
+  },
+  {
+    product: {
+      id: "heavyweight-studio-sweatshirt", slug: "heavyweight-studio-sweatshirt", name: "Heavyweight Studio Sweatshirt",
+      category: "sweatshirts", silhouette: "crew", price: 7200, sizeUpcharges: PLUS_2_3,
+      tagline: "400 GSM fleece, dropped shoulder.",
+      description: "A heavyweight crewneck with a loose, dropped-shoulder cut. Dense fleece that holds its shape, with enough body for a clean print on the chest or back.",
+      colors: [INK, BONE, HEATHER, STUDIO_BLUE, OLIVE], sizes: S_3XL,
+      sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, S_3XL),
+      specs: ["11.8 oz / 400 GSM fleece", "Cotton-polyester-spandex blend", "Loose fit, dropped shoulder", "Crew neck"],
+      care: "Machine wash cold. Tumble dry low.", placements: ["front", "back", "left-sleeve", "right-sleeve"], featured: true,
+    },
+    supplier: {
+      supplierProductId: "RW0029", supplierSku: "RW0029-P001-V3", unitCost: 1699, sizeCostUpcharges: { "2XL": 250, "3XL": 400 },
+      notes: "Official blank title withheld from storefront. Unisex S–3XL, 9 mill colors. Confirm size chart on the supplier product page before bulk.",
+    },
   },
   {
     product: {
       id: "studio-hoodie", slug: "studio-hoodie", name: "Studio Hoodie",
-      category: "hoodies", silhouette: "hoodie", price: 7800, sizeUpcharges: PLUS,
-      tagline: "Double-lined hood, heavyweight fleece.",
-      description: "Our signature pullover. Heavyweight fleece, a double-layer hood without drawcords for a clean silhouette, and a kangaroo pocket.",
-      colors: [INK, BONE, STUDIO_BLUE, HEATHER], sizes: ADULT_SIZES, sizeGuide: fleeceGuide,
-      specs: ["14 oz / 470 GSM fleece", "80% cotton / 20% polyester", "Double-lined hood", "Kangaroo pocket", "Relaxed fit"],
+      category: "hoodies", silhouette: "hoodie", price: 7800, sizeUpcharges: PLUS_2XL,
+      tagline: "430 GSM fleece, dropped shoulder.",
+      description: "Our signature pullover. Heavyweight cotton-blend fleece, an oversized dropped-shoulder cut, a kangaroo pocket and ribbed cuffs.",
+      colors: [INK, BONE, STUDIO_BLUE, HEATHER], sizes: S_2XL,
+      sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, S_2XL),
+      specs: ["12.7 oz / 430 GSM fleece", "56% cotton / 44% polyester", "Oversized, dropped shoulder", "Kangaroo pocket"],
       care: "Machine wash cold, inside out. Tumble dry low.", placements: ["front", "back", "left-sleeve", "right-sleeve"], featured: true,
     },
-    supplier: { supplierProductId: "", unitCost: 3100, sizeCostUpcharges: { "2XL": 250, "3XL": 450 } },
+    supplier: {
+      supplierProductId: "RW0016", unitCost: 2299, sizeCostUpcharges: { "2XL": 250 },
+      notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
+    },
   },
   {
     product: {
       id: "little-studio-tee", slug: "little-studio-tee", name: "Little Studio Tee",
       category: "kids", silhouette: "tee", price: 2600, sizeUpcharges: {},
-      tagline: "Soft, durable, made for play.",
-      description: "A soft cotton tee sized for toddlers and youth, built to hold up to everyday wear and washing.",
-      colors: [BONE, INK, STUDIO_BLUE], sizes: KIDS_SIZES, sizeGuide: kidsGuide,
-      specs: ["4.5 oz / 150 GSM", "100% ring-spun cotton", "Tag-free neck label"],
+      tagline: "Soft cotton, sized by height.",
+      description: "A midweight kids' cotton tee. Sizes follow height in centimetres so the fit stays consistent as they grow.",
+      colors: [BONE, INK, STUDIO_BLUE], sizes: KIDS_HEIGHT,
+      sizeGuide: guide("in", ["Height", "Approx. age"], kidsRows, KIDS_HEIGHT),
+      specs: ["5.2 oz / 175 GSM", "Cotton jersey", "Relaxed kids' fit", "Crew neck"],
       care: "Machine wash cold. Tumble dry low.", placements: ["front", "back"],
     },
-    supplier: { supplierProductId: "", unitCost: 850, sizeCostUpcharges: {} },
+    supplier: {
+      supplierProductId: "KT0001", unitCost: 699, sizeCostUpcharges: {},
+      notes: "Official blank title withheld from storefront. Height sizes 120–180. Confirm size chart on the supplier product page before bulk.",
+    },
   },
 ].map(({ product, supplier }) => ({
-  product: { active: true, customizable: true, placeholder: true, images: [], sortOrder: 0, featured: false, ...product },
+  product: {
+    active: true, customizable: true, placeholder: false,
+    images: [`/assets/apparel/${product.id}.jpg`],
+    sortOrder: 0, featured: false, ...product,
+  },
   supplier: { supplierName: "", supplierSku: "", variantSkus: {}, printCost: 0, notes: "", ...supplier },
 }));
+
+export const RETIRED_PRODUCT_IDS = ["essential-tee"];
 
 const PUBLIC_FIELDS = [
   "id", "slug", "name", "category", "silhouette", "tagline", "description", "price", "sizeUpcharges",
   "colors", "sizes", "sizeGuide", "specs", "care", "images", "placements", "featured", "customizable",
   "placeholder", "sortOrder",
+];
+
+const PUBLIC_FORBIDDEN = [
+  "tapstitch", "rt0063", "rt0068", "rg0001", "rw0003", "rw0016", "rw0029", "kt0001",
+  "essential cotton", "essential heavyweight", "essential kids", "p001-v3",
 ];
 
 /** Explicit allow-list: anything not listed here never leaves the server. */
@@ -135,7 +194,16 @@ export function toPublic(product) {
   return out;
 }
 
-/** Falls back to the sample catalog only while no product has been saved. */
+export function publicText(product) {
+  return JSON.stringify(toPublic(product)).toLowerCase();
+}
+
+export function assertPublicIsStudioNamed(product) {
+  const text = publicText(product);
+  return PUBLIC_FORBIDDEN.filter((word) => text.includes(word));
+}
+
+/** Falls back to the built-in catalog only while no product has been saved. */
 export async function loadProducts() {
   const saved = await listJSON("products/");
   const list = saved.length ? saved : SEED.map((s) => s.product);

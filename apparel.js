@@ -44,7 +44,7 @@
     $$("[data-bag-count]").forEach((el) => { el.textContent = String(n); });
   }
 
-  /* ---------- Placeholder garment illustration (used until real photography is uploaded) ---------- */
+  /* ---------- Drawn silhouettes stay the primary visual; real photos sit beside them ---------- */
   const SHAPES = {
     tee: '<path d="M128 70 L168 46 Q200 76 232 46 L272 70 L344 128 L310 176 L280 156 L280 424 L120 424 L120 156 L90 176 L56 128 Z"/>',
     longsleeve: '<path d="M128 70 L168 46 Q200 76 232 46 L272 70 L322 116 L358 392 L318 400 L282 178 L282 424 L118 424 L118 178 L82 400 L42 392 L78 116 Z"/>',
@@ -72,10 +72,9 @@
   function mediaFor(product, color, { large = false } = {}) {
     const imgs = productImages(product, color);
     const c = product.colors.find((x) => x.name === color) || product.colors[0];
-    if (imgs.length) {
-      return `<img src="${esc(imgs[0])}" alt="${esc(product.name)} in ${esc(c?.name || "")}" loading="${large ? "eager" : "lazy"}" decoding="async" />`;
-    }
-    return garmentSvg(product.silhouette, c?.hex || "#1e1e1e", `${product.name} in ${c?.name || ""}`);
+    const svg = garmentSvg(product.silhouette, c?.hex || "#1e1e1e", product.name);
+    if (!imgs.length) return svg;
+    return `${svg}<img class="product-card-photo" src="${esc(imgs[0])}" alt="${esc(product.name)}" loading="${large ? "eager" : "lazy"}" decoding="async" />`;
   }
 
   function lineMedia(l) {
@@ -210,22 +209,29 @@
       </article>`;
 
     const gallery = $("[data-gallery]", root);
+    function silhouetteMarkup() {
+      const c = product.colors.find((x) => x.name === state.color);
+      return garmentSvg(product.silhouette, c.hex, product.name);
+    }
     function renderGallery() {
       const imgs = productImages(product, state.color);
-      const c = product.colors.find((x) => x.name === state.color);
-      if (!imgs.length) {
-        gallery.innerHTML = `<div class="product-gallery-main">${garmentSvg(product.silhouette, c.hex, `${product.name} in ${c.name}`)}</div>`;
-        return;
-      }
-      gallery.innerHTML = `<div class="product-gallery-main"><img src="${esc(imgs[0])}" alt="${esc(product.name)} in ${esc(c.name)}" data-main /></div>` +
-        (imgs.length > 1 ? `<div class="product-thumbs">${imgs.map((src, i) => `<button type="button" aria-label="View image ${i + 1}" data-thumb="${esc(src)}" class="${i === 0 ? "is-active" : ""}"><img src="${esc(src)}" alt="" loading="lazy" /></button>`).join("")}</div>` : "");
+      const svg = silhouetteMarkup();
+      const thumbs = imgs.length
+        ? `<div class="product-thumbs">
+            <button type="button" aria-label="${esc(product.name)} silhouette" data-view="silhouette" class="is-active">${svg}</button>
+            ${imgs.map((src) => `<button type="button" aria-label="${esc(product.name)}" data-thumb="${esc(src)}"><img src="${esc(src)}" alt="${esc(product.name)}" loading="lazy" /></button>`).join("")}
+          </div>`
+        : "";
+      gallery.innerHTML = `<div class="product-gallery-main" data-gallery-main>${svg}</div>${thumbs}`;
     }
     renderGallery();
     gallery.addEventListener("click", (e) => {
-      const t = e.target.closest("[data-thumb]");
+      const t = e.target.closest("[data-thumb], [data-view]");
       if (!t) return;
-      $("[data-main]", gallery).src = t.dataset.thumb;
-      $$("[data-thumb]", gallery).forEach((b) => b.classList.toggle("is-active", b === t));
+      const main = $("[data-gallery-main]", gallery);
+      if (t.dataset.view === "silhouette") main.innerHTML = silhouetteMarkup();
+      else main.innerHTML = `<img src="${esc(t.dataset.thumb)}" alt="${esc(product.name)}" />`;
+      $$("[data-thumb], [data-view]", gallery).forEach((b) => b.classList.toggle("is-active", b === t));
     });
 
     const msg = $("[data-add-msg]", root);
