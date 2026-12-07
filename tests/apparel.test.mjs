@@ -61,12 +61,33 @@ test("seed private SKUs follow the current collection bestsellers", () => {
     .map((s) => s.supplier.supplierProductId);
   assert.deepEqual(skus("men", "top"), ["R00286", "RU0118", "R00368", "UT0044", "UT0316"]);
   assert.deepEqual(skus("men", "bottom"), ["UB0085", "UB0051", "UB0071", "RK0044", "MB0028"]);
-  assert.deepEqual(skus("unisex", "top"), ["RT0063", "RT0076", "R00131", "RT0086", "RU0001"]);
-  assert.deepEqual(skus("unisex", "bottom"), ["UB0085", "UB0051", "UB0071", "RK0011", "RK0049"]);
+  assert.deepEqual(skus("unisex", "top"), ["R00286", "RU0118", "R00368", "UT0044", "UT0316"]);
+  assert.deepEqual(skus("unisex", "bottom"), ["UB0052", "UB0084", "UB0053", "UB0031", "RK0001"]);
   assert.deepEqual(skus("women", "top"), ["WW0004", "WT0326", "WT0211", "WT0345", "WW0021"]);
   assert.deepEqual(skus("women", "bottom"), ["WB0133", "WB0141", "WB0134", "WK0009", "WK0010"]);
   assert.deepEqual(skus("kids", "top"), ["KT0001", "R00355", "KT0009", "KW0002", "KW0001"]);
   assert.deepEqual(skus("kids", "bottom"), ["R00357", "KK0004", "KK0003", "KK0002", "KB0005"]);
+});
+
+test("unisex featured bottoms are the five specified shorts", () => {
+  const bottoms = SEED
+    .filter((s) => s.product.audience === "unisex" && s.product.kind === "bottom")
+    .sort((a, b) => a.product.featuredRank - b.product.featuredRank)
+    .map((s) => s.product);
+  assert.deepEqual(bottoms.map((p) => p.name), [
+    "Drawstring Studio Shorts", "Raw-Edge Heavy Shorts", "Washed Fleece Shorts",
+    "Washed Cotton Shorts", "Atelier Cotton Shorts",
+  ]);
+  assert.ok(bottoms.every((p) => p.category === "shorts" && p.silhouette === "shorts"));
+  const tops = SEED
+    .filter((s) => s.product.audience === "unisex" && s.product.kind === "top")
+    .sort((a, b) => a.product.featuredRank - b.product.featuredRank)
+    .map((s) => s.product);
+  assert.deepEqual(tops.map((p) => p.category), ["hoodies", "hoodies", "sweatshirts", "sweatshirts", "hoodies"]);
+  const publicCatalog = resolveCatalog([]);
+  const featuredUnisex = publicCatalog.filter((p) => p.audience === "unisex" && p.featured);
+  assert.equal(featuredUnisex.filter((p) => p.kind === "top").length, 5);
+  assert.equal(featuredUnisex.filter((p) => p.kind === "bottom").length, 5);
 });
 
 test("each audience has five featured tops and five featured bottoms", () => {
