@@ -5,3 +5,5 @@ Thumbs.db
 .cursor/
 .tmp-imgvenv/
 .tmp-rec/
+node_modules/
+.netlify/
