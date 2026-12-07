@@ -18,10 +18,10 @@ test("public product serializer never includes supplier or cost fields", () => {
 });
 
 test("size upcharges apply to retail price and cost", () => {
-  const hoodie = SEED.find((s) => s.product.id === "studio-hoodie");
+  const hoodie = SEED.find((s) => s.product.id === "ash-wash-hoodie");
   assert.equal(unitPrice(hoodie.product, "M"), 7800);
   assert.equal(unitPrice(hoodie.product, "2XL"), 8000);
-  assert.equal(unitCost(hoodie.supplier, "2XL"), 2299 + 250);
+  assert.equal(unitCost(hoodie.supplier, "2XL"), 2299 + 200);
   assert.equal(unitCost(null, "M"), null);
 });
 
