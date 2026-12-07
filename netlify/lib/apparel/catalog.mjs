@@ -42,7 +42,12 @@ const BONE = { name: "Bone", hex: "#ebe6da" };
 const STUDIO_BLUE = { name: "Studio Blue", hex: "#1e5a9c" };
 const SLATE = { name: "Slate", hex: "#5c6670" };
 const OLIVE = { name: "Olive", hex: "#5d6248" };
-const HEATHER = { name: "Heather Grey", hex: "#b9b9b4" };
+const HEATHER = { name: "Heather Grey", hex: "#d2d1d6" };
+const SAND = { name: "Sand", hex: "#ae9b7a" };
+const BLUSH = { name: "Blush", hex: "#f5bfd1" };
+const WINE = { name: "Wine", hex: "#612736" };
+const SKY = { name: "Sky", hex: "#b7d9f4" };
+const NAVY = { name: "Navy", hex: "#292f3f" };
 
 /**
  * Catalog uses real blank garments from the studio's supplier, with studio names
@@ -74,7 +79,7 @@ export const SEED = [
       category: "t-shirts", silhouette: "tee", price: 3400, sizeUpcharges: PLUS_2_3,
       tagline: "Midweight cotton, oversized hang.",
       description: "A 260 GSM cotton tee with an oversized silhouette. The everyday layer for studio graphics.",
-      colors: [BONE, INK, HEATHER], sizes: S_3XL,
+      colors: [HEATHER, BONE, INK], sizes: S_3XL,
       sizeGuide: guide("in", ["Chest width", "Body length"], teeRows, S_3XL),
       specs: ["7.7 oz / 260 GSM", "100% cotton", "Loose / oversized fit", "Crew neck"],
       care: "Machine wash cold. Tumble dry low.", placements: ["front", "back", "left-sleeve"],
@@ -90,7 +95,7 @@ export const SEED = [
       category: "long-sleeve", silhouette: "longsleeve", price: 4800, sizeUpcharges: PLUS_2XL,
       tagline: "Heavyweight cotton, ribbed cuffs.",
       description: "A substantial cotton long-sleeve with a relaxed body and rib knit at the cuffs. Built for front, back and sleeve prints.",
-      colors: [INK, BONE, SLATE], sizes: S_2XL,
+      colors: [SAND, INK, BONE, SLATE], sizes: S_2XL,
       sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, S_2XL),
       specs: ["9.4 oz / 320 GSM", "Cotton jersey", "Relaxed fit", "Ribbed cuffs"],
       care: "Machine wash cold, inside out. Lay flat to dry.", placements: ["front", "back", "left-sleeve", "right-sleeve"], featured: true,
@@ -106,7 +111,7 @@ export const SEED = [
       category: "sweatshirts", silhouette: "crew", price: 6800, sizeUpcharges: PLUS_2XL,
       tagline: "Heavyweight fleece, classic crew.",
       description: "A 320 GSM cotton-blend crewneck with a loose cut. Rib at the collar, cuffs and hem. Prints sit well on the chest or back.",
-      colors: [HEATHER, INK, OLIVE], sizes: XS_2XL,
+      colors: [BLUSH, INK, OLIVE, HEATHER], sizes: XS_2XL,
       sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, XS_2XL),
       specs: ["9.4 oz / 320 GSM fleece", "85% cotton / 15% polyester", "Loose fit", "Crew neck"],
       care: "Machine wash cold. Tumble dry low.", placements: ["front", "back", "left-sleeve", "right-sleeve"],
@@ -122,7 +127,7 @@ export const SEED = [
       category: "sweatshirts", silhouette: "crew", price: 7200, sizeUpcharges: PLUS_2_3,
       tagline: "400 GSM fleece, dropped shoulder.",
       description: "A heavyweight crewneck with a loose, dropped-shoulder cut. Dense fleece that holds its shape, with enough body for a clean print on the chest or back.",
-      colors: [INK, BONE, HEATHER, STUDIO_BLUE, OLIVE], sizes: S_3XL,
+      colors: [WINE, INK, BONE, HEATHER, STUDIO_BLUE, OLIVE], sizes: S_3XL,
       sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, S_3XL),
       specs: ["11.8 oz / 400 GSM fleece", "Cotton-polyester-spandex blend", "Loose fit, dropped shoulder", "Crew neck"],
       care: "Machine wash cold. Tumble dry low.", placements: ["front", "back", "left-sleeve", "right-sleeve"], featured: true,
@@ -138,7 +143,7 @@ export const SEED = [
       category: "hoodies", silhouette: "hoodie", price: 7800, sizeUpcharges: PLUS_2XL,
       tagline: "430 GSM fleece, dropped shoulder.",
       description: "Our signature pullover. Heavyweight cotton-blend fleece, an oversized dropped-shoulder cut, a kangaroo pocket and ribbed cuffs.",
-      colors: [INK, BONE, STUDIO_BLUE, HEATHER], sizes: S_2XL,
+      colors: [NAVY, INK, BONE, STUDIO_BLUE, HEATHER], sizes: S_2XL,
       sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, S_2XL),
       specs: ["12.7 oz / 430 GSM fleece", "56% cotton / 44% polyester", "Oversized, dropped shoulder", "Kangaroo pocket"],
       care: "Machine wash cold, inside out. Tumble dry low.", placements: ["front", "back", "left-sleeve", "right-sleeve"], featured: true,
@@ -154,7 +159,7 @@ export const SEED = [
       category: "kids", silhouette: "tee", price: 2600, sizeUpcharges: {},
       tagline: "Soft cotton, sized by height.",
       description: "A midweight kids' cotton tee. Sizes follow height in centimetres so the fit stays consistent as they grow.",
-      colors: [BONE, INK, STUDIO_BLUE], sizes: KIDS_HEIGHT,
+      colors: [SKY, BONE, INK, STUDIO_BLUE], sizes: KIDS_HEIGHT,
       sizeGuide: guide("in", ["Height", "Approx. age"], kidsRows, KIDS_HEIGHT),
       specs: ["5.2 oz / 175 GSM", "Cotton jersey", "Relaxed kids' fit", "Crew neck"],
       care: "Machine wash cold. Tumble dry low.", placements: ["front", "back"],
