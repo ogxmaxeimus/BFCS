@@ -1,4 +1,4 @@
-import { CATEGORIES, CATEGORY_IDS, PLACEMENTS, RETIRED_PRODUCT_IDS, SEED, SILHOUETTES, unitCost, unitPrice } from "../lib/apparel/catalog.mjs";
+import { AUDIENCE_IDS, AUDIENCES, CATEGORIES, CATEGORY_IDS, KIND_IDS, KINDS, PLACEMENTS, RETIRED_PRODUCT_IDS, SEED, SILHOUETTES, unitCost, unitPrice } from "../lib/apparel/catalog.mjs";
 import { requireAdmin } from "../lib/apparel/auth.mjs";
 import { activeProvider, buildPacket, providerStatuses, releaseLock, submitOnce } from "../lib/apparel/fulfillment.mjs";
 import { HttpError, cleanText, fail, handleError, isEmail, json, readJson } from "../lib/apparel/http.mjs";
@@ -45,6 +45,8 @@ function sanitizeProduct(p) {
   } : null;
   return {
     id, slug: slugify(p.slug || id), name,
+    audience: AUDIENCE_IDS.includes(p.audience) ? p.audience : "unisex",
+    kind: KIND_IDS.includes(p.kind) ? p.kind : (p.category === "shorts" || p.category === "sweatpants" ? "bottom" : "top"),
     category: p.category,
     silhouette: SILHOUETTES.includes(p.silhouette) ? p.silhouette : "tee",
     tagline: cleanText(p.tagline, 160),
@@ -57,6 +59,7 @@ function sanitizeProduct(p) {
     images: (p.images || []).filter(isPublicImageUrl).slice(0, 12),
     placements: (p.placements || []).filter((x) => PLACEMENTS.includes(x)),
     featured: Boolean(p.featured),
+    featuredRank: Number.parseInt(p.featuredRank, 10) || 0,
     customizable: Boolean(p.customizable),
     active: Boolean(p.active),
     placeholder: Boolean(p.placeholder),
@@ -102,7 +105,7 @@ async function products(req, rest) {
     const rows = usingSeed
       ? SEED.map((s) => withMargins(s.product, s.supplier))
       : await Promise.all(list.map(async (p) => withMargins(p, await getJSON(`supplier/${p.id}`))));
-    return json(200, { ok: true, usingSeed, categories: CATEGORIES, placements: PLACEMENTS, silhouettes: SILHOUETTES, products: rows });
+    return json(200, { ok: true, usingSeed, audiences: AUDIENCES, kinds: KINDS, categories: CATEGORIES, placements: PLACEMENTS, silhouettes: SILHOUETTES, products: rows });
   }
   if (req.method === "POST" && rest[0] === "seed") {
     for (const s of SEED) {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Apparel by Brandon Fonville Creative Studios. Heavyweight tees, fleece and custom apparel, designed with intent and made to order." />
+  <meta name="description" content="Apparel by Brandon Fonville Creative Studios. Men, women, unisex and kids — five tops and five bottoms each, plus custom apparel, made to order." />
   <title>Apparel | Brandon Fonville Creative Studios</title>
   <link rel="canonical" href="https://brandonfonville.com/apparel" />
   <link rel="icon" href="/favicon.ico?v=brand-blue-20260814" sizes="any" />
@@ -114,7 +114,7 @@
     <header class="apparel-hero reveal">
       <span class="section-index">Brandon Fonville Creative Studios &mdash; Apparel</span>
       <h1>Made With<br />Intent.</h1>
-      <p class="page-lead">Considered garments in heavyweight cottons and brushed fleece. Designed in studio, produced to order, and finished with the same care as every identity we build.</p>
+      <p class="page-lead">Considered garments for men, women, unisex and kids. Tops and bottoms, designed in studio, produced to order, and finished with the same care as every identity we build.</p>
       <div class="apparel-hero-actions">
         <a class="btn btn-primary" href="#collection">Shop the collection</a>
         <a class="btn btn-ghost" href="/apparel/custom">Custom apparel</a>
@@ -124,10 +124,13 @@
     <section class="apparel-collection" id="collection" aria-labelledby="collectionTitle">
       <div class="apparel-toolbar">
         <h2 id="collectionTitle" class="apparel-section-title">The Collection</h2>
-        <nav class="apparel-filters" aria-label="Product categories" data-filters></nav>
+        <div class="apparel-toolbar-nav">
+          <nav class="apparel-filters apparel-audiences-nav" aria-label="Shop by audience" data-audiences></nav>
+          <nav class="apparel-filters" aria-label="Garment types" data-filters></nav>
+        </div>
       </div>
       <p class="apparel-notice" data-placeholder-notice hidden>Sample catalog. Products, photography and prices shown here are placeholders until the studio publishes the collection.</p>
-      <div class="apparel-grid" data-product-grid aria-live="polite">
+      <div class="apparel-collection-body" data-product-grid aria-live="polite">
         <p class="apparel-empty">Loading the collection&hellip;</p>
       </div>
     </section>
