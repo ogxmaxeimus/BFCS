@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { statSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { SEED, assertPublicIsStudioNamed, toPublic, unitCost, unitPrice } from "../netlify/lib/apparel/catalog.mjs";
 import { buildPacket } from "../netlify/lib/apparel/fulfillment.mjs";
@@ -40,6 +43,15 @@ test("discount evaluation", () => {
   assert.ok(evaluateDiscount({ ...base, expiresAt: "2000-01-01T00:00:00Z" }, 5000).error);
   assert.ok(evaluateDiscount({ ...base, minSubtotal: 10000 }, 5000).error);
   assert.ok(evaluateDiscount({ ...base, maxRedemptions: 2, redemptions: 2 }, 5000).error);
+});
+
+test("seed products include a local studio-named garment photo", () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  for (const { product } of SEED) {
+    const img = product.images?.[0];
+    assert.ok(img && /^\/assets\/apparel\/[a-z0-9-]+\.jpe?g$/.test(img), `${product.id} missing local /assets/apparel photo`);
+    assert.ok(statSync(join(root, img.slice(1))).isFile(), `${img} is not on disk`);
+  }
 });
 
 test("supplier packet carries mapping and ship-to but no pricing", () => {

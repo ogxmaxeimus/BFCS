@@ -165,7 +165,11 @@ export const SEED = [
     },
   },
 ].map(({ product, supplier }) => ({
-  product: { active: true, customizable: true, placeholder: false, images: [], sortOrder: 0, featured: false, ...product },
+  product: {
+    active: true, customizable: true, placeholder: false,
+    images: [`/assets/apparel/${product.id}.jpg`],
+    sortOrder: 0, featured: false, ...product,
+  },
   supplier: { supplierName: "", supplierSku: "", variantSkus: {}, printCost: 0, notes: "", ...supplier },
 }));
 
