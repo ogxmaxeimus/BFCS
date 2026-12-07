@@ -51,6 +51,33 @@ Set these **Netlify environment variables** (Site settings → Environment varia
 
 Local reference: see `.env.example` (do not commit a real `.env`).
 
+## Apparel storefront (`/apparel`)
+
+Brandon Fonville Creative Studios apparel: catalog, product pages, bag, Stripe Checkout, custom quote requests, and a private admin at `/apparel/admin`.
+
+- **Stack:** static pages in `apparel/` + `apparel.js` / `apparel.css`; Netlify Functions in `netlify/functions/apparel-*.mjs`; shared server code in `netlify/lib/apparel/`; data and uploads in Netlify Blobs (no external database).
+- **Admin:** sign in at `/ownership` with the studio account, then open `/apparel/admin`. Both the page (Edge Function) and every admin API call (server check) require the studio session.
+- **Private data:** supplier IDs, SKUs and costs are stored under separate `supplier/*` keys and are only returned by admin endpoints. Public responses go through an allow-list (`toPublic`).
+- **Pricing:** every bag preview and checkout is re-priced on the server from stored catalog data; client prices are ignored.
+- **Fulfillment:** manual. Each paid order shows a supplier packet to enter in the supplier dashboard; "Mark submitted" is guarded so an order can only be submitted once. `netlify/lib/apparel/fulfillment.mjs` has a reserved `supplier-api` slot, intentionally unimplemented until official API documentation is confirmed.
+- **Sample data:** until you save a product (or click "Import sample catalog" in admin), the storefront shows a built-in sample catalog labeled "Sample" with illustrative prices and drawn placeholder garments.
+
+### Going live
+
+1. Add `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Netlify environment variables (see `.env.example`).
+2. In Stripe, add a webhook endpoint `https://brandonfonville.com/api/apparel/stripe-webhook` with events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`, `invoice.paid`, `invoice.voided`.
+3. In Stripe settings, set the public business name, statement descriptor, branding and customer email receipts to Brandon Fonville Creative Studios. Stripe receipts and invoices are the customer emails.
+4. Optional: enable Stripe Tax and set `STRIPE_AUTOMATIC_TAX=true`.
+5. Replace the sample catalog with real products, photography and supplier mappings in `/apparel/admin`.
+
+### Local development
+
+```bash
+npm install
+npx netlify-cli dev   # serves pages, functions, edge functions and a local Blobs sandbox
+npm test
+```
+
 ## Features
 
 Homepage with work flipper and Start a Project CTA.  

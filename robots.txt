@@ -3,6 +3,9 @@ Allow: /
 Disallow: /ownership
 Disallow: /agreements/
 Disallow: /api/
+Disallow: /apparel/admin
+Disallow: /apparel/cart
+Disallow: /apparel/confirmed
 Disallow: /raffle-spin-demo.html
 
 Sitemap: https://brandonfonville.com/sitemap.xml
