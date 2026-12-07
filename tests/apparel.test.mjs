@@ -18,10 +18,10 @@ test("public product serializer never includes supplier or cost fields", () => {
 });
 
 test("size upcharges apply to retail price and cost", () => {
-  const hoodie = SEED.find((s) => s.product.id === "ash-wash-hoodie");
-  assert.equal(unitPrice(hoodie.product, "M"), 7800);
-  assert.equal(unitPrice(hoodie.product, "2XL"), 8000);
-  assert.equal(unitCost(hoodie.supplier, "2XL"), 2299 + 200);
+  const hoodie = SEED.find((s) => s.product.id === "oversized-fleece-hoodie");
+  assert.equal(unitPrice(hoodie.product, "M"), 5600);
+  assert.equal(unitPrice(hoodie.product, "2XL"), 5800);
+  assert.equal(unitCost(hoodie.supplier, "2XL"), 1492 + 200);
   assert.equal(unitCost(null, "M"), null);
 });
 
@@ -54,6 +54,21 @@ test("seed products include a local studio-named garment photo", () => {
   }
 });
 
+test("seed private SKUs follow the current collection bestsellers", () => {
+  const skus = (audience, kind) => SEED
+    .filter((s) => s.product.audience === audience && s.product.kind === kind)
+    .sort((a, b) => a.product.featuredRank - b.product.featuredRank)
+    .map((s) => s.supplier.supplierProductId);
+  assert.deepEqual(skus("men", "top"), ["R00286", "RU0118", "R00368", "UT0044", "UT0316"]);
+  assert.deepEqual(skus("men", "bottom"), ["UB0085", "UB0051", "UB0071", "RK0044", "MB0028"]);
+  assert.deepEqual(skus("unisex", "top"), ["RT0063", "RT0076", "R00131", "RT0086", "RU0001"]);
+  assert.deepEqual(skus("unisex", "bottom"), ["UB0085", "UB0051", "UB0071", "RK0011", "RK0049"]);
+  assert.deepEqual(skus("women", "top"), ["WW0004", "WT0326", "WT0211", "WT0345", "WW0021"]);
+  assert.deepEqual(skus("women", "bottom"), ["WB0133", "WB0141", "WB0134", "WK0009", "WK0010"]);
+  assert.deepEqual(skus("kids", "top"), ["KT0001", "R00355", "KT0009", "KW0002", "KW0001"]);
+  assert.deepEqual(skus("kids", "bottom"), ["R00357", "KK0004", "KK0003", "KK0002", "KB0005"]);
+});
+
 test("each audience has five featured tops and five featured bottoms", () => {
   const audiences = ["men", "women", "unisex", "kids"];
   for (const audience of audiences) {
@@ -81,7 +96,7 @@ test("resolveCatalog ignores stale blobs that lack audience or kind", () => {
   const list = resolveCatalog(stale);
   assert.equal(list.length, SEED.length);
   assert.ok(list.every((p) => p.audience && p.kind));
-  assert.ok(list.some((p) => p.id === "ash-wash-hoodie"));
+  assert.ok(list.some((p) => p.id === "oversized-fleece-hoodie"));
   assert.ok(!list.some((p) => p.id === "atelier-long-sleeve"));
   const menTops = list.filter((p) => p.audience === "men" && p.kind === "top" && p.featured);
   const menBottoms = list.filter((p) => p.audience === "men" && p.kind === "bottom" && p.featured);
@@ -89,17 +104,26 @@ test("resolveCatalog ignores stale blobs that lack audience or kind", () => {
   assert.equal(menBottoms.length, 5);
 });
 
-test("resolveCatalog overlays valid saved products on seed", () => {
-  const hoodie = SEED.find((s) => s.product.id === "ash-wash-hoodie").product;
+test("resolveCatalog overlays matching seed ids and keeps seed featured slots", () => {
+  const hoodie = SEED.find((s) => s.product.id === "oversized-fleece-hoodie").product;
   const extra = {
-    id: "studio-extra-tee", slug: "studio-extra-tee", name: "Studio Extra Tee",
-    audience: "unisex", kind: "top", category: "t-shirts", featured: true, featuredRank: 6, sortOrder: 0,
+    id: "halyard-performance-hoodie", slug: "halyard-performance-hoodie", name: "Halyard Performance Hoodie",
+    audience: "men", kind: "top", category: "hoodies", featured: true, featuredRank: 1, sortOrder: 0,
   };
-  const list = resolveCatalog([{ ...hoodie, name: "Edited Hoodie", price: 9900 }, extra]);
-  assert.equal(list.find((p) => p.id === "ash-wash-hoodie").name, "Edited Hoodie");
-  assert.equal(list.find((p) => p.id === "ash-wash-hoodie").price, 9900);
-  assert.ok(list.some((p) => p.id === "studio-extra-tee"));
+  const list = resolveCatalog([
+    { ...hoodie, name: "Edited Hoodie", price: 9900, featured: false, featuredRank: 99, audience: "kids", kind: "bottom" },
+    extra,
+  ]);
+  const edited = list.find((p) => p.id === "oversized-fleece-hoodie");
+  assert.equal(edited.name, "Edited Hoodie");
+  assert.equal(edited.price, 9900);
+  assert.equal(edited.featured, true);
+  assert.equal(edited.featuredRank, 1);
+  assert.equal(edited.audience, "men");
+  assert.equal(edited.kind, "top");
+  assert.ok(!list.some((p) => p.id === "halyard-performance-hoodie"));
   assert.ok(list.some((p) => p.id === "boxy-fleece-hoodie"));
+  assert.equal(list.filter((p) => p.audience === "men" && p.kind === "top" && p.featured).length, 5);
 });
 
 test("supplier packet carries mapping and ship-to but no pricing", () => {

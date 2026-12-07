@@ -28,8 +28,10 @@ export const SILHOUETTES = ["tee", "longsleeve", "crew", "hoodie", "pants", "sho
 const XS_2XL = ["XS", "S", "M", "L", "XL", "2XL"];
 const S_3XL = ["S", "M", "L", "XL", "2XL", "3XL"];
 const S_2XL = ["S", "M", "L", "XL", "2XL"];
+const M_3XL = ["M", "L", "XL", "2XL", "3XL"];
 const KIDS_HEIGHT = ["120", "130", "140", "150", "160", "170", "180"];
 const KIDS_YOUNG = ["110", "120", "130", "140", "150"];
+const KIDS_MID = ["130", "140", "150", "160", "170"];
 const NUM_4_12 = ["4", "6", "8", "10", "12"];
 const PLUS_2XL = { "2XL": 200 };
 const PLUS_2_3 = { "2XL": 200, "3XL": 400 };
@@ -87,18 +89,18 @@ const NAVY = { name: "Navy", hex: "#292f3f" };
 export const SEED = [
   {
     product: {
-      id: "ash-wash-hoodie", slug: "ash-wash-hoodie", name: "Ash Wash Hoodie",
+      id: "oversized-fleece-hoodie", slug: "oversized-fleece-hoodie", name: "Oversized Fleece Hoodie",
       audience: "men", kind: "top", category: "hoodies", silhouette: "hoodie",
-      price: 7800, sizeUpcharges: PLUS_2XL,
-      tagline: "Washed fleece, oversized hang.",
-      description: "An oversized washed fleece hoodie with a kangaroo pocket. Soft fade through the body, with room for a chest or back print.",
-      colors: [{ name: "Washed Slate", hex: "#686e7b" }, { name: "Bone", hex: "#e0d9d3" }, { name: "Heather Grey", hex: "#cecdd0" }, { name: "Ink", hex: "#3a3939" }], sizes: S_2XL,
+      price: 5600, sizeUpcharges: PLUS_2XL,
+      tagline: "Oversized fleece, kangaroo pocket.",
+      description: "An oversized fleece hoodie with a kangaroo pocket and a clean chest. Room through the body for a studio mark.",
+      colors: [{ name: "Ink", hex: "#000000" }, { name: "Bone", hex: "#ffffff" }, { name: "Sand", hex: "#ede9dd" }, { name: "Heather Grey", hex: "#d9d9dd" }], sizes: S_2XL,
       sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, S_2XL),
-      specs: ["10.5 oz / 355 GSM fleece", "Oversized fit", "Kangaroo pocket", "Washed finish"],
+      specs: ["10.3 oz / 350 GSM fleece", "Oversized fit", "Kangaroo pocket", "Pullover hoodie"],
       care: "Machine wash cold, inside out. Tumble dry low.", placements: ["front", "back", "left-sleeve", "right-sleeve"], featured: true, featuredRank: 1,
     },
     supplier: {
-      supplierProductId: "RW0046", supplierSku: "RW0046-P001-V5", unitCost: 2299, sizeCostUpcharges: { "2XL": 200 },
+      supplierProductId: "R00286", supplierSku: "R00286-C001-V16", unitCost: 1492, sizeCostUpcharges: { "2XL": 200 },
       notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
     },
   },
@@ -106,67 +108,101 @@ export const SEED = [
     product: {
       id: "boxy-fleece-hoodie", slug: "boxy-fleece-hoodie", name: "Boxy Fleece Hoodie",
       audience: "men", kind: "top", category: "hoodies", silhouette: "hoodie",
-      price: 6400, sizeUpcharges: PLUS_2XL,
+      price: 7200, sizeUpcharges: PLUS_2XL,
       tagline: "Boxy cut, midweight fleece.",
-      description: "A boxy oversized fleece hoodie with dropped shoulders. Clean panels for a studio mark on the chest or back.",
-      colors: [{ name: "Navy", hex: "#344555" }, { name: "Ink", hex: "#1d1f1e" }, { name: "Bone", hex: "#f4eedc" }, { name: "Olive", hex: "#204136" }], sizes: S_2XL,
+      description: "A boxy fleece hoodie with dropped shoulders. Clean panels for a studio mark on the chest or back.",
+      colors: [{ name: "Heather Grey", hex: "#d7d7de" }, { name: "Ink", hex: "#141417" }, { name: "Bone", hex: "#fff1da" }, { name: "Sage", hex: "#cbc3a1" }], sizes: S_2XL,
       sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, S_2XL),
-      specs: ["10.2 oz / 345 GSM fleece", "Boxy oversized fit", "Kangaroo pocket", "Dropped shoulder"],
+      specs: ["10.3 oz / 350 GSM fleece", "Boxy oversized fit", "Kangaroo pocket", "Dropped shoulder"],
       care: "Machine wash cold, inside out. Tumble dry low.", placements: ["front", "back"], featured: true, featuredRank: 2,
     },
     supplier: {
-      supplierProductId: "RW0041", supplierSku: "RW0041-P001-V4", unitCost: 1699, sizeCostUpcharges: { "2XL": 200 },
+      supplierProductId: "RU0118", supplierSku: "RU0118-C001-V6", unitCost: 2099, sizeCostUpcharges: { "2XL": 200 },
       notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
     },
   },
   {
     product: {
-      id: "washed-boxy-hoodie", slug: "washed-boxy-hoodie", name: "Washed Boxy Hoodie",
-      audience: "men", kind: "top", category: "hoodies", silhouette: "hoodie",
-      price: 8800, sizeUpcharges: PLUS_2XL,
-      tagline: "Heavy washed fleece, boxy body.",
-      description: "A boxy washed fleece hoodie with a roomy kangaroo pocket. The fade sits in the fabric, so a print still reads clean.",
-      colors: [{ name: "Stone", hex: "#b1aea9" }, { name: "Ink", hex: "#222224" }, { name: "Sky", hex: "#93b8d6" }, { name: "Sage", hex: "#97c2ae" }], sizes: S_2XL,
+      id: "fleece-studio-crew", slug: "fleece-studio-crew", name: "Fleece Studio Crew",
+      audience: "men", kind: "top", category: "sweatshirts", silhouette: "crew",
+      price: 6400, sizeUpcharges: PLUS_2XL,
+      tagline: "Midweight fleece crewneck.",
+      description: "A fleece crewneck with rib at the collar, cuffs and hem. A clean chest for a studio graphic.",
+      colors: [{ name: "Bone", hex: "#ede9dd" }, { name: "Ink", hex: "#000000" }, { name: "Heather Grey", hex: "#b8b5ba" }, { name: "Chalk", hex: "#ffffff" }], sizes: S_2XL,
       sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, S_2XL),
-      specs: ["11.5 oz / 390 GSM fleece", "Boxy fit", "Washed finish", "Kangaroo pocket"],
+      specs: ["10.3 oz / 350 GSM fleece", "Crewneck", "Ribbed cuffs", "Midweight"],
       care: "Machine wash cold, inside out. Tumble dry low.", placements: ["front", "back"], featured: true, featuredRank: 3,
     },
     supplier: {
-      supplierProductId: "UT0306", supplierSku: "UT0306-P001-V3", unitCost: 2899, sizeCostUpcharges: { "2XL": 200 },
+      supplierProductId: "R00368", supplierSku: "R00368-C001-V7", unitCost: 1657, sizeCostUpcharges: { "2XL": 200 },
       notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
     },
   },
   {
     product: {
-      id: "quarter-zip-pullover", slug: "quarter-zip-pullover", name: "Quarter-Zip Pullover",
+      id: "boxy-fleece-crew", slug: "boxy-fleece-crew", name: "Boxy Fleece Crew",
       audience: "men", kind: "top", category: "sweatshirts", silhouette: "crew",
-      price: 8200, sizeUpcharges: PLUS_2XL,
-      tagline: "Heavy knit, quarter zip.",
-      description: "A dense knit pullover with a quarter zip and a mock rib collar. Built for a chest print and cooler months.",
-      colors: [{ name: "Ink", hex: "#2b3030" }, { name: "Bone", hex: "#f5f0e9" }, { name: "Olive", hex: "#322f27" }, { name: "Slate", hex: "#292e2f" }], sizes: S_2XL,
+      price: 5600, sizeUpcharges: PLUS_2XL,
+      tagline: "Boxy fleece crewneck.",
+      description: "A boxy fleece crewneck with a wide chest and a short hang. Built for a front or back print.",
+      colors: [{ name: "Slate", hex: "#413f39" }, { name: "Ink", hex: "#1c1c1c" }, { name: "Heather Grey", hex: "#d6d5d0" }, { name: "Sand", hex: "#34221a" }], sizes: S_2XL,
       sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, S_2XL),
-      specs: ["14.7 oz / 500 GSM knit", "Quarter zip", "Mock rib collar", "Raglan sleeve"],
+      specs: ["10.2 oz / 345 GSM fleece", "Boxy crewneck", "Dropped shoulder", "Ribbed hem"],
       care: "Machine wash cold, inside out. Tumble dry low.", placements: ["front", "back"], featured: true, featuredRank: 4,
     },
     supplier: {
-      supplierProductId: "UT0190", supplierSku: "UT0190-C001-V2", unitCost: 2499, sizeCostUpcharges: { "2XL": 200 },
+      supplierProductId: "UT0044", supplierSku: "UT0044-P001-V3", unitCost: 1499, sizeCostUpcharges: { "2XL": 200 },
       notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
     },
   },
   {
     product: {
-      id: "everyday-pullover-hoodie", slug: "everyday-pullover-hoodie", name: "Everyday Pullover Hoodie",
+      id: "piping-fleece-hoodie", slug: "piping-fleece-hoodie", name: "Piping Fleece Hoodie",
       audience: "men", kind: "top", category: "hoodies", silhouette: "hoodie",
-      price: 6400, sizeUpcharges: PLUS_2XL,
-      tagline: "Midweight fleece, classic pullover.",
-      description: "A straightforward pullover hoodie in midweight fleece. Kangaroo pocket, ribbed cuffs, and a clean chest for graphics.",
-      colors: [{ name: "Navy", hex: "#1d252e" }, { name: "Ink", hex: "#181918" }, { name: "Bone", hex: "#f3f3f0" }, { name: "Heather Grey", hex: "#c3c3c1" }], sizes: S_2XL,
+      price: 8800, sizeUpcharges: PLUS_2XL,
+      tagline: "Oversized fleece, side piping.",
+      description: "An oversized fleece hoodie with a piped side seam. Athletic without looking loud, with a clean chest for graphics.",
+      colors: [{ name: "Navy", hex: "#36404b" }, { name: "Ink", hex: "#1d2224" }, { name: "Bone", hex: "#fafaf8" }, { name: "Wine", hex: "#49293c" }], sizes: S_2XL,
       sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, S_2XL),
-      specs: ["9.4 oz / 320 GSM fleece", "Classic pullover", "Kangaroo pocket", "Ribbed cuffs"],
+      specs: ["10.2 oz / 345 GSM fleece", "Oversized fit", "Side piping", "Kangaroo pocket"],
       care: "Machine wash cold, inside out. Tumble dry low.", placements: ["front", "back"], featured: true, featuredRank: 5,
     },
     supplier: {
-      supplierProductId: "UT0032", supplierSku: "UT0032-C001-V3", unitCost: 1699, sizeCostUpcharges: { "2XL": 200 },
+      supplierProductId: "UT0316", supplierSku: "UT0316-C001-V2", unitCost: 2699, sizeCostUpcharges: { "2XL": 200 },
+      notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
+    },
+  },
+  {
+    product: {
+      id: "classic-straight-sweats", slug: "classic-straight-sweats", name: "Classic Straight Sweats",
+      audience: "men", kind: "bottom", category: "sweatpants", silhouette: "pants",
+      price: 5200, sizeUpcharges: PLUS_2_3,
+      tagline: "Straight leg, midweight fleece.",
+      description: "Straight-leg fleece sweatpants with a drawstring waist. An everyday bottom in a long size run.",
+      colors: [{ name: "Stone", hex: "#ebebeb" }, { name: "Ink", hex: "#161c20" }, { name: "Bone", hex: "#faf9f7" }, { name: "Sand", hex: "#fef9ea" }], sizes: S_4XL,
+      sizeGuide: guide("in", ["Waist", "Inseam"], pantRows, S_4XL),
+      specs: ["10.3 oz / 350 GSM fleece", "Straight leg", "Drawstring waist", "S-4XL"],
+      care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 1,
+    },
+    supplier: {
+      supplierProductId: "UB0085", supplierSku: "UB0085-C001-V2", unitCost: 1299, sizeCostUpcharges: { "2XL": 200, "3XL": 300 },
+      notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
+    },
+  },
+  {
+    product: {
+      id: "easy-barrel-sweats", slug: "easy-barrel-sweats", name: "Easy Barrel Sweats",
+      audience: "men", kind: "bottom", category: "sweatpants", silhouette: "pants",
+      price: 6800, sizeUpcharges: PLUS_2XL,
+      tagline: "Barrel leg, fleece.",
+      description: "Barrel-leg fleece sweatpants with a relaxed hang. Pairs with the boxy hoodies.",
+      colors: [{ name: "Ink", hex: "#1d1f1e" }, { name: "Bone", hex: "#f4eedc" }, { name: "Blush", hex: "#e8d1ed" }, { name: "Heather Grey", hex: "#c4c6c3" }], sizes: S_2XL,
+      sizeGuide: guide("in", ["Waist", "Inseam"], pantRows, S_2XL),
+      specs: ["10.2 oz / 345 GSM fleece", "Barrel leg", "Drawstring waist", "Side pockets"],
+      care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 2,
+    },
+    supplier: {
+      supplierProductId: "UB0051", supplierSku: "UB0051-P001-V2", unitCost: 1999, sizeCostUpcharges: { "2XL": 200 },
       notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
     },
   },
@@ -177,47 +213,13 @@ export const SEED = [
       price: 8200, sizeUpcharges: PLUS_2XL,
       tagline: "Barrel leg, washed fleece.",
       description: "Washed fleece sweatpants with a barrel leg and a drawstring waist. Cut to pair with the washed hoodies.",
-      colors: [{ name: "Stone", hex: "#b2b1ad" }, { name: "Ink", hex: "#222224" }, { name: "Sage", hex: "#97c2ae" }, { name: "Sky", hex: "#93b8d6" }], sizes: S_2XL,
+      colors: [{ name: "Stone", hex: "#a9a8a3" }, { name: "Ink", hex: "#222224" }, { name: "Sage", hex: "#97c2ae" }, { name: "Sky", hex: "#93b8d6" }], sizes: S_2XL,
       sizeGuide: guide("in", ["Waist", "Inseam"], pantRows, S_2XL),
-      specs: ["11.5 oz / 390 GSM fleece", "Barrel leg", "Drawstring waist", "Side pockets"],
-      care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 1,
-    },
-    supplier: {
-      supplierProductId: "UB0071", supplierSku: "UB0071-P001-V3", unitCost: 2499, sizeCostUpcharges: { "2XL": 200 },
-      notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
-    },
-  },
-  {
-    product: {
-      id: "faded-wide-sweats", slug: "faded-wide-sweats", name: "Faded Wide Sweats",
-      audience: "men", kind: "bottom", category: "sweatpants", silhouette: "pants",
-      price: 8600, sizeUpcharges: PLUS_2XL,
-      tagline: "Wide leg, faded fleece.",
-      description: "Wide-leg fleece sweatpants with a faded wash. An easy hang from the hip, ready for a small mark.",
-      colors: [{ name: "Citrus", hex: "#e9e99a" }, { name: "Ink", hex: "#232323" }, { name: "Sand", hex: "#8d704e" }, { name: "Navy", hex: "#364764" }], sizes: S_2XL,
-      sizeGuide: guide("in", ["Waist", "Inseam"], pantRows, S_2XL),
-      specs: ["10.3 oz / 350 GSM fleece", "Wide leg", "Faded wash", "Drawstring waist"],
-      care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 2,
-    },
-    supplier: {
-      supplierProductId: "UB0044", supplierSku: "UB0044-P001-V2", unitCost: 2699, sizeCostUpcharges: { "2XL": 200 },
-      notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
-    },
-  },
-  {
-    product: {
-      id: "double-waist-sweats", slug: "double-waist-sweats", name: "Double-Waist Sweats",
-      audience: "men", kind: "bottom", category: "sweatpants", silhouette: "pants",
-      price: 9800, sizeUpcharges: PLUS_2XL,
-      tagline: "Heavyweight fleece, double waistband.",
-      description: "Heavyweight sweatpants with a double waistband and a straight hang. Dense enough to hold shape through the day.",
-      colors: [{ name: "Navy", hex: "#363f50" }, { name: "Ink", hex: "#1d1d1f" }, { name: "Bone", hex: "#fafafa" }, { name: "Heather Grey", hex: "#cdcece" }], sizes: S_2XL,
-      sizeGuide: guide("in", ["Waist", "Inseam"], pantRows, S_2XL),
-      specs: ["14.2 oz / 480 GSM fleece", "Double waistband", "Straight hang", "Side pockets"],
+      specs: ["11.5 oz / 390 GSM fleece", "Barrel leg", "Drawstring waist", "Washed finish"],
       care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 3,
     },
     supplier: {
-      supplierProductId: "UB0096", supplierSku: "UB0096-C001-V2", unitCost: 3699, sizeCostUpcharges: { "2XL": 200 },
+      supplierProductId: "UB0071", supplierSku: "UB0071-P001-V3", unitCost: 2499, sizeCostUpcharges: { "2XL": 200 },
       notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
     },
   },
@@ -228,7 +230,7 @@ export const SEED = [
       price: 3600, sizeUpcharges: PLUS_2_3,
       tagline: "Mesh knit, drawstring waist.",
       description: "Lightweight mesh shorts with a drawstring waist. A warm-weather bottom for a small thigh or hip mark.",
-      colors: [{ name: "Navy", hex: "#1c242b" }, { name: "Ink", hex: "#212121" }, { name: "Bone", hex: "#f5f4f9" }, { name: "Sky", hex: "#8cc0de" }], sizes: S_3XL,
+      colors: [{ name: "Ink", hex: "#212121" }, { name: "Bone", hex: "#f5f4f9" }, { name: "Sky", hex: "#8cc0de" }, { name: "Slate", hex: "#9298d3" }], sizes: S_3XL,
       sizeGuide: guide("in", ["Waist", "Inseam"], pantRows, S_3XL),
       specs: ["4.3 oz / 145 GSM mesh", "Drawstring waist", "Mesh knit", "S-3XL"],
       care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 4,
@@ -240,18 +242,18 @@ export const SEED = [
   },
   {
     product: {
-      id: "raw-edge-studio-shorts", slug: "raw-edge-studio-shorts", name: "Raw-Edge Studio Shorts",
+      id: "studio-performance-shorts", slug: "studio-performance-shorts", name: "Studio Performance Shorts",
       audience: "men", kind: "bottom", category: "shorts", silhouette: "shorts",
-      price: 7200, sizeUpcharges: PLUS_2XL,
-      tagline: "Raw hem, faded cotton.",
-      description: "Faded cotton shorts with a raw hem and a drawstring waist. Loose through the thigh.",
-      colors: [{ name: "Navy", hex: "#293142" }, { name: "Ink", hex: "#0f0f11" }, { name: "Sand", hex: "#715f48" }, { name: "Olive", hex: "#404134" }], sizes: S_2XL,
-      sizeGuide: guide("in", ["Waist", "Inseam"], pantRows, S_2XL),
-      specs: ["10.0 oz / 340 GSM", "Raw hem", "Drawstring waist", "Relaxed cut"],
+      price: 4400, sizeUpcharges: PLUS_2_3,
+      tagline: "Regular fit, performance short.",
+      description: "Regular-fit performance shorts with a clean thigh for a small mark. The warm-weather bottom in the men set.",
+      colors: [{ name: "Slate", hex: "#87898d" }, { name: "Ink", hex: "#1c1a20" }, { name: "Olive", hex: "#495543" }, { name: "Navy", hex: "#41647a" }], sizes: M_3XL,
+      sizeGuide: guide("in", ["Waist", "Inseam"], pantRows, M_3XL),
+      specs: ["3.5 oz / 120 GSM", "Regular fit", "Performance short", "M-3XL"],
       care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 5,
     },
     supplier: {
-      supplierProductId: "UB0069", supplierSku: "UB0069-C001-V3", unitCost: 2299, sizeCostUpcharges: { "2XL": 200 },
+      supplierProductId: "MB0028", supplierSku: "MB0028-O001-V2", unitCost: 1099, sizeCostUpcharges: { "2XL": 200, "3XL": 300 },
       notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
     },
   },
@@ -546,15 +548,32 @@ export const SEED = [
   },
   {
     product: {
+      id: "vintage-barrel-sweats", slug: "vintage-barrel-sweats", name: "Vintage Barrel Sweats",
+      audience: "unisex", kind: "bottom", category: "sweatpants", silhouette: "pants",
+      price: 8200, sizeUpcharges: PLUS_2XL,
+      tagline: "Barrel leg, washed fleece.",
+      description: "Washed fleece sweatpants with a barrel leg. Soft fade through the fabric, with a drawstring waist.",
+      colors: [{ name: "Stone", hex: "#a9a8a3" }, { name: "Ink", hex: "#222224" }, { name: "Sage", hex: "#97c2ae" }, { name: "Sky", hex: "#93b8d6" }], sizes: S_2XL,
+      sizeGuide: guide("in", ["Waist", "Inseam"], pantRows, S_2XL),
+      specs: ["11.5 oz / 390 GSM fleece", "Barrel leg", "Washed finish", "Drawstring waist"],
+      care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 3,
+    },
+    supplier: {
+      supplierProductId: "UB0071", supplierSku: "UB0071-P001-V3", unitCost: 2499, sizeCostUpcharges: { "2XL": 200 },
+      notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
+    },
+  },
+  {
+    product: {
       id: "foundry-straight-sweats", slug: "foundry-straight-sweats", name: "Foundry Straight Sweats",
       audience: "unisex", kind: "bottom", category: "sweatpants", silhouette: "pants",
       price: 7200, sizeUpcharges: PLUS_2XL,
       tagline: "Heavyweight fleece, straight leg.",
       description: "A 430 GSM fleece sweatpant with a straight leg and a clean hem. Cut to pair with heavyweight tops.",
-      colors: [{ name: "Sand", hex: "#b8b3a7" }, { name: "Ink", hex: "#212123" }, { name: "Bone", hex: "#ebebeb" }, { name: "Heather Grey", hex: "#c3c2c8" }], sizes: S_2XL,
+      colors: [{ name: "Heather Grey", hex: "#c3c2c8" }, { name: "Ink", hex: "#212123" }, { name: "Bone", hex: "#ebebeb" }, { name: "Stone", hex: "#e4e4e1" }], sizes: S_2XL,
       sizeGuide: guide("in", ["Waist", "Inseam"], pantRows, S_2XL),
       specs: ["12.7 oz / 430 GSM fleece", "Straight leg", "Drawstring waist", "Side pockets"],
-      care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 3,
+      care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 4,
     },
     supplier: {
       supplierProductId: "RK0011", supplierSku: "RK0011-C001-V2", unitCost: 2299, sizeCostUpcharges: { "2XL": 200 },
@@ -568,30 +587,13 @@ export const SEED = [
       price: 6800, sizeUpcharges: PLUS_2XL,
       tagline: "Barrel leg, contrast waist.",
       description: "Barrel-leg sweatpants with a contrast waistband. A structured bottom for a small mark at the hip.",
-      colors: [{ name: "Heather Grey", hex: "#c4c5c2" }, { name: "Ink", hex: "#222222" }], sizes: S_2XL,
+      colors: [{ name: "Heather Grey", hex: "#cfcdcc" }, { name: "Ink", hex: "#222222" }], sizes: S_2XL,
       sizeGuide: guide("in", ["Waist", "Inseam"], pantRows, S_2XL),
       specs: ["10.3 oz / 350 GSM", "Barrel leg", "Contrast waistband", "Drawstring"],
-      care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 4,
-    },
-    supplier: {
-      supplierProductId: "RK0049", supplierSku: "RK0049-C001-V2", unitCost: 1999, sizeCostUpcharges: { "2XL": 200 },
-      notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
-    },
-  },
-  {
-    product: {
-      id: "piping-barrel-sweats", slug: "piping-barrel-sweats", name: "Piping Barrel Sweats",
-      audience: "unisex", kind: "bottom", category: "sweatpants", silhouette: "pants",
-      price: 7200, sizeUpcharges: PLUS_2XL,
-      tagline: "Barrel leg, side piping.",
-      description: "Barrel-leg fleece sweatpants with a piped side seam. Athletic without looking loud.",
-      colors: [{ name: "Navy", hex: "#323d4a" }, { name: "Ink", hex: "#1f2324" }, { name: "Bone", hex: "#f3f1f2" }, { name: "Wine", hex: "#4b2940" }], sizes: S_2XL,
-      sizeGuide: guide("in", ["Waist", "Inseam"], pantRows, S_2XL),
-      specs: ["10.2 oz / 345 GSM fleece", "Barrel leg", "Side piping", "Drawstring waist"],
       care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 5,
     },
     supplier: {
-      supplierProductId: "UB0076", supplierSku: "UB0076-C001-V2", unitCost: 2299, sizeCostUpcharges: { "2XL": 200 },
+      supplierProductId: "RK0049", supplierSku: "RK0049-C001-V2", unitCost: 1999, sizeCostUpcharges: { "2XL": 200 },
       notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
     },
   },
@@ -750,18 +752,18 @@ export const SEED = [
   },
   {
     product: {
-      id: "little-studio-shorts", slug: "little-studio-shorts", name: "Little Studio Shorts",
-      audience: "kids", kind: "bottom", category: "shorts", silhouette: "shorts",
-      price: 3200, sizeUpcharges: {},
-      tagline: "French terry kids short.",
-      description: "Kids French terry shorts with an elastic waist and a straight leg. The warm-weather bottom in the kids set.",
-      colors: [{ name: "Ink", hex: "#151515" }, { name: "Heather Grey", hex: "#d0d0d0" }, { name: "Bone", hex: "#faf5e6" }, { name: "Navy", hex: "#272b43" }], sizes: KIDS_TALL,
-      sizeGuide: guide("in", ["Height", "Approx. age"], kidsRows, KIDS_TALL),
-      specs: ["7.4 oz / 250 GSM", "French terry", "Height sizes", "Kids cut"],
+      id: "little-wide-leg-sweats", slug: "little-wide-leg-sweats", name: "Little Wide-Leg Sweats",
+      audience: "kids", kind: "bottom", category: "sweatpants", silhouette: "pants",
+      price: 4800, sizeUpcharges: {},
+      tagline: "Wide leg, kids fleece.",
+      description: "Kids wide-leg sweatpants with an easy hang. An everyday bottom sized by height.",
+      colors: [{ name: "Slate", hex: "#575553" }, { name: "Heather Grey", hex: "#c5c7ce" }, { name: "Navy", hex: "#23252c" }], sizes: KIDS_MID,
+      sizeGuide: guide("in", ["Height", "Approx. age"], kidsRows, KIDS_MID),
+      specs: ["7.7 oz / 260 GSM", "Wide leg", "Height sizes", "Kids cut"],
       care: "Machine wash cold. Tumble dry low.", placements: ["front"], featured: true, featuredRank: 5,
     },
     supplier: {
-      supplierProductId: "KK0001", supplierSku: "KK0001-C001-V2", unitCost: 1299, sizeCostUpcharges: {},
+      supplierProductId: "KB0005", supplierSku: "KB0005-P001-V2", unitCost: 1499, sizeCostUpcharges: {},
       notes: "Official blank title withheld from storefront. Confirm size chart on the supplier product page before bulk.",
     },
   }
@@ -783,7 +785,7 @@ const PUBLIC_FIELDS = [
 ];
 
 const PUBLIC_FORBIDDEN = [
-  "tapstitch", "kk0001", "kk0002", "kk0003", "kk0004", "kt0001", "kt0009", "kw0001", "kw0002", "r00131", "r00355", "r00357", "rk0011", "rk0044", "rk0049", "rt0063", "rt0076", "rt0086", "ru0001", "rw0041", "rw0046", "ub0044", "ub0051", "ub0069", "ub0071", "ub0076", "ub0085", "ub0096", "ut0032", "ut0190", "ut0306", "wb0133", "wb0134", "wb0141", "wk0009", "wk0010", "wt0211", "wt0326", "wt0345", "ww0004", "ww0021", "essential cotton", "essential heavyweight", "essential kids", "p001-v3"
+  "tapstitch", "kb0005", "kk0001", "kk0002", "kk0003", "kk0004", "kt0001", "kt0009", "kw0001", "kw0002", "mb0028", "r00131", "r00286", "r00355", "r00357", "r00368", "rk0011", "rk0044", "rk0049", "rt0063", "rt0076", "rt0086", "ru0001", "ru0118", "rw0041", "rw0046", "ub0044", "ub0051", "ub0069", "ub0071", "ub0076", "ub0085", "ub0096", "ut0032", "ut0044", "ut0190", "ut0306", "ut0316", "wb0133", "wb0134", "wb0141", "wk0009", "wk0010", "wt0211", "wt0326", "wt0345", "ww0004", "ww0021", "essential cotton", "essential heavyweight", "essential kids", "p001-v3"
 ];
 
 /** Explicit allow-list: anything not listed here never leaves the server. */
@@ -818,17 +820,28 @@ export function isStorefrontProduct(product) {
 }
 
 /**
- * Public catalog always includes the current featured SEED collection.
- * Blob records without audience/kind (or retired ids) are ignored so a stale
- * production store cannot hide the storefront. Valid saved products overlay
- * seed by id; extra valid products are kept.
+ * Public catalog is the current featured SEED collection.
+ * Saved products overlay seed only when they share an id; leftover blob-only
+ * records (including older audience-split garments) stay out of the storefront.
+ * Featured flags, ranks, audience and kind always come from SEED so public
+ * 5+5 grids cannot be displaced by stale blobs.
  */
 export function resolveCatalog(saved) {
   const seed = SEED.map((s) => s.product);
-  const usable = (saved || []).filter(isStorefrontProduct);
-  if (!usable.length) return sortProducts(seed);
-  const byId = new Map(seed.map((p) => [p.id, p]));
-  for (const p of usable) byId.set(p.id, p);
+  const seedById = new Map(seed.map((p) => [p.id, p]));
+  const byId = new Map(seedById);
+  for (const p of (saved || []).filter(isStorefrontProduct)) {
+    const base = seedById.get(p.id);
+    if (!base) continue;
+    byId.set(p.id, {
+      ...base,
+      ...p,
+      featured: base.featured,
+      featuredRank: base.featuredRank,
+      audience: base.audience,
+      kind: base.kind,
+    });
+  }
   return sortProducts([...byId.values()]);
 }
 
