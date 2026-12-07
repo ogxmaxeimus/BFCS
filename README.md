@@ -60,7 +60,7 @@ Brandon Fonville Creative Studios apparel: catalog, product pages, bag, Stripe C
 - **Private data:** supplier IDs, SKUs and costs are stored under separate `supplier/*` keys and are only returned by admin endpoints. Public responses go through an allow-list (`toPublic`).
 - **Pricing:** every bag preview and checkout is re-priced on the server from stored catalog data; client prices are ignored.
 - **Fulfillment:** manual. Each paid order shows a supplier packet to enter in the supplier dashboard; "Mark submitted" is guarded so an order can only be submitted once. `netlify/lib/apparel/fulfillment.mjs` has a reserved `supplier-api` slot, intentionally unimplemented until official API documentation is confirmed.
-- **Sample data:** until you save a product (or click "Import sample catalog" in admin), the storefront shows a built-in sample catalog labeled "Sample" with illustrative prices and drawn placeholder garments.
+- **Catalog:** the built-in collection uses real supplier blanks under studio names. Supplier style codes and costs stay in admin-only records. Product photography is still drawn placeholders until you upload photos in `/apparel/admin`.
 
 ### Going live
 
@@ -68,7 +68,7 @@ Brandon Fonville Creative Studios apparel: catalog, product pages, bag, Stripe C
 2. In Stripe, add a webhook endpoint `https://brandonfonville.com/api/apparel/stripe-webhook` with events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`, `invoice.paid`, `invoice.voided`.
 3. In Stripe settings, set the public business name, statement descriptor, branding and customer email receipts to Brandon Fonville Creative Studios. Stripe receipts and invoices are the customer emails.
 4. Optional: enable Stripe Tax and set `STRIPE_AUTOMATIC_TAX=true`.
-5. Replace the sample catalog with real products, photography and supplier mappings in `/apparel/admin`.
+5. Upload product photography and confirm size charts in `/apparel/admin`. Use **Import catalog** if you already saved the old sample products and need to replace them.
 
 ### Local development
 

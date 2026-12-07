@@ -267,9 +267,9 @@
     meta = data;
     view.innerHTML = `
       <div class="admin-bar"><h2>Products</h2><div class="admin-actions">
-        ${data.usingSeed ? '<button class="btn btn-ghost" data-seed>Import sample catalog to edit</button>' : ""}
+        <button class="btn btn-ghost" data-seed>${data.usingSeed ? "Save catalog so you can edit it" : "Reload built-in catalog"}</button>
         <button class="btn btn-primary" data-new-product>New product</button></div></div>
-      ${data.usingSeed ? '<p class="apparel-notice">The storefront is showing the built-in sample catalog. Import it (or add a product) to start managing your own catalog. Once any product is saved, the sample catalog is no longer shown.</p>' : ""}
+      ${data.usingSeed ? '<p class="apparel-notice">The storefront is using the built-in catalog. Save it here to edit products, photography and supplier mapping. Reloading the built-in catalog overwrites these six garments.</p>' : '<p class="apparel-notice">Reload built-in catalog replaces the six studio garments and removes the retired “Essential Tee” listing. Other products you added are left as they are.</p>'}
       <table class="admin-table admin-products">
         <thead><tr><th>Product</th><th>Category</th><th>Status</th><th>Retail</th><th>Cost</th><th>Margin</th><th>Supplier mapping</th><th></th></tr></thead>
         <tbody>${data.products.map(({ product: p, supplier: s, margins }) => {
@@ -286,7 +286,7 @@
       </table>
       <div data-editor></div>`;
     view.onclick = (e) => guard(async () => {
-      if (e.target.closest("[data-seed]")) { await send("products/seed", "POST"); toast("Sample catalog imported."); return renderProducts(); }
+      if (e.target.closest("[data-seed]")) { await send("products/seed", "POST"); toast("Catalog saved."); return renderProducts(); }
       if (e.target.closest("[data-new-product]")) return openEditor(null);
       const ed = e.target.closest("[data-edit]");
       if (ed) return openEditor(meta.products.find((r) => r.product.id === ed.dataset.edit));

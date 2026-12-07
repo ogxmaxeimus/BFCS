@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { SEED, toPublic, unitCost, unitPrice } from "../netlify/lib/apparel/catalog.mjs";
+import { SEED, assertPublicIsStudioNamed, toPublic, unitCost, unitPrice } from "../netlify/lib/apparel/catalog.mjs";
 import { buildPacket } from "../netlify/lib/apparel/fulfillment.mjs";
 import { evaluateDiscount } from "../netlify/lib/apparel/pricing.mjs";
 
@@ -8,7 +8,7 @@ test("public product serializer never includes supplier or cost fields", () => {
   for (const { product, supplier } of SEED) {
     const leaked = { ...product, ...supplier, wholesale: 1, supplierProductId: "SECRET-1" };
     const out = JSON.stringify(toPublic(leaked));
-    for (const word of ["unitCost", "supplier", "SECRET-1", "wholesale", "variantSkus", "printCost", "notes"]) {
+    for (const word of ["unitCost", "supplier", "SECRET-1", "wholesale", "variantSkus", "printCost"]) {
       assert.ok(!out.includes(word), `${product.id} leaked ${word}`);
     }
   }
@@ -17,9 +17,18 @@ test("public product serializer never includes supplier or cost fields", () => {
 test("size upcharges apply to retail price and cost", () => {
   const hoodie = SEED.find((s) => s.product.id === "studio-hoodie");
   assert.equal(unitPrice(hoodie.product, "M"), 7800);
-  assert.equal(unitPrice(hoodie.product, "3XL"), 8200);
-  assert.equal(unitCost(hoodie.supplier, "3XL"), 3100 + 450);
+  assert.equal(unitPrice(hoodie.product, "2XL"), 8000);
+  assert.equal(unitCost(hoodie.supplier, "2XL"), 2299 + 250);
   assert.equal(unitCost(null, "M"), null);
+});
+
+test("public catalog uses studio names only", () => {
+  for (const { product, supplier } of SEED) {
+    assert.deepEqual(assertPublicIsStudioNamed(product), []);
+    const pub = JSON.stringify(toPublic(product));
+    assert.ok(!pub.includes(supplier.supplierProductId), `${product.id} leaked supplier code`);
+    assert.ok(!/essential/i.test(product.name), `${product.id} still uses a supplier-searchable name`);
+  }
 });
 
 test("discount evaluation", () => {

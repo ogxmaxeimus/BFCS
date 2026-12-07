@@ -1,4 +1,4 @@
-import { CATEGORIES, CATEGORY_IDS, PLACEMENTS, SEED, SILHOUETTES, unitCost, unitPrice } from "../lib/apparel/catalog.mjs";
+import { CATEGORIES, CATEGORY_IDS, PLACEMENTS, RETIRED_PRODUCT_IDS, SEED, SILHOUETTES, unitCost, unitPrice } from "../lib/apparel/catalog.mjs";
 import { requireAdmin } from "../lib/apparel/auth.mjs";
 import { activeProvider, buildPacket, providerStatuses, releaseLock, submitOnce } from "../lib/apparel/fulfillment.mjs";
 import { HttpError, cleanText, fail, handleError, isEmail, json, readJson } from "../lib/apparel/http.mjs";
@@ -98,8 +98,12 @@ async function products(req, rest) {
   }
   if (req.method === "POST" && rest[0] === "seed") {
     for (const s of SEED) {
-      await setJSON(`products/${s.product.id}`, { ...s.product, updatedAt: now() }, { onlyIfNew: true });
-      await setJSON(`supplier/${s.product.id}`, s.supplier, { onlyIfNew: true });
+      await setJSON(`products/${s.product.id}`, { ...s.product, updatedAt: now() });
+      await setJSON(`supplier/${s.product.id}`, s.supplier);
+    }
+    for (const id of RETIRED_PRODUCT_IDS) {
+      await del(`products/${id}`);
+      await del(`supplier/${id}`);
     }
     return json(200, { ok: true });
   }
