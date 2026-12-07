@@ -1,4 +1,4 @@
-import { data, getJSON, listJSON } from "./store.mjs";
+import { getJSON, listJSON } from "./store.mjs";
 
 export const AUDIENCES = [
   { id: "men", name: "Men" },
@@ -803,11 +803,37 @@ export function assertPublicIsStudioNamed(product) {
   return PUBLIC_FORBIDDEN.filter((word) => text.includes(word));
 }
 
-/** Falls back to the built-in catalog only while no product has been saved. */
+function sortProducts(list) {
+  return list.slice().sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0) || a.name.localeCompare(b.name));
+}
+
+export function isStorefrontProduct(product) {
+  return Boolean(
+    product &&
+    product.id &&
+    AUDIENCE_IDS.includes(product.audience) &&
+    KIND_IDS.includes(product.kind) &&
+    !RETIRED_PRODUCT_IDS.includes(product.id)
+  );
+}
+
+/**
+ * Public catalog always includes the current featured SEED collection.
+ * Blob records without audience/kind (or retired ids) are ignored so a stale
+ * production store cannot hide the storefront. Valid saved products overlay
+ * seed by id; extra valid products are kept.
+ */
+export function resolveCatalog(saved) {
+  const seed = SEED.map((s) => s.product);
+  const usable = (saved || []).filter(isStorefrontProduct);
+  if (!usable.length) return sortProducts(seed);
+  const byId = new Map(seed.map((p) => [p.id, p]));
+  for (const p of usable) byId.set(p.id, p);
+  return sortProducts([...byId.values()]);
+}
+
 export async function loadProducts() {
-  const saved = await listJSON("products/");
-  const list = saved.length ? saved : SEED.map((s) => s.product);
-  return list.sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0) || a.name.localeCompare(b.name));
+  return resolveCatalog(await listJSON("products/"));
 }
 
 export async function loadProduct(id) {
@@ -817,8 +843,7 @@ export async function loadProduct(id) {
 export async function loadSupplier(id) {
   const saved = await getJSON(`supplier/${id}`);
   if (saved) return saved;
-  const { blobs } = await data().list({ prefix: "products/" });
-  return blobs.length ? null : SEED.find((s) => s.product.id === id)?.supplier || null;
+  return SEED.find((s) => s.product.id === id)?.supplier || null;
 }
 
 export function unitPrice(product, size) {

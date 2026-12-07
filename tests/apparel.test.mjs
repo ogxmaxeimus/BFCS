@@ -3,7 +3,7 @@ import { statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { SEED, assertPublicIsStudioNamed, toPublic, unitCost, unitPrice } from "../netlify/lib/apparel/catalog.mjs";
+import { SEED, assertPublicIsStudioNamed, resolveCatalog, toPublic, unitCost, unitPrice } from "../netlify/lib/apparel/catalog.mjs";
 import { buildPacket } from "../netlify/lib/apparel/fulfillment.mjs";
 import { evaluateDiscount } from "../netlify/lib/apparel/pricing.mjs";
 
@@ -71,6 +71,35 @@ test("each audience has five featured tops and five featured bottoms", () => {
     assert.ok(["men", "women", "unisex", "kids"].includes(product.audience), `${product.id} missing audience`);
     assert.ok(["top", "bottom"].includes(product.kind), `${product.id} missing kind`);
   }
+});
+
+test("resolveCatalog ignores stale blobs that lack audience or kind", () => {
+  const stale = [
+    { id: "studio-hoodie", name: "Studio Hoodie", category: "hoodies", featured: true, sortOrder: 0 },
+    { id: "atelier-long-sleeve", name: "Atelier Long Sleeve", category: "long-sleeve", featured: true },
+  ];
+  const list = resolveCatalog(stale);
+  assert.equal(list.length, SEED.length);
+  assert.ok(list.every((p) => p.audience && p.kind));
+  assert.ok(list.some((p) => p.id === "ash-wash-hoodie"));
+  assert.ok(!list.some((p) => p.id === "atelier-long-sleeve"));
+  const menTops = list.filter((p) => p.audience === "men" && p.kind === "top" && p.featured);
+  const menBottoms = list.filter((p) => p.audience === "men" && p.kind === "bottom" && p.featured);
+  assert.equal(menTops.length, 5);
+  assert.equal(menBottoms.length, 5);
+});
+
+test("resolveCatalog overlays valid saved products on seed", () => {
+  const hoodie = SEED.find((s) => s.product.id === "ash-wash-hoodie").product;
+  const extra = {
+    id: "studio-extra-tee", slug: "studio-extra-tee", name: "Studio Extra Tee",
+    audience: "unisex", kind: "top", category: "t-shirts", featured: true, featuredRank: 6, sortOrder: 0,
+  };
+  const list = resolveCatalog([{ ...hoodie, name: "Edited Hoodie", price: 9900 }, extra]);
+  assert.equal(list.find((p) => p.id === "ash-wash-hoodie").name, "Edited Hoodie");
+  assert.equal(list.find((p) => p.id === "ash-wash-hoodie").price, 9900);
+  assert.ok(list.some((p) => p.id === "studio-extra-tee"));
+  assert.ok(list.some((p) => p.id === "boxy-fleece-hoodie"));
 });
 
 test("supplier packet carries mapping and ship-to but no pricing", () => {
