@@ -118,6 +118,22 @@ export const SEED = [
   },
   {
     product: {
+      id: "heavyweight-studio-sweatshirt", slug: "heavyweight-studio-sweatshirt", name: "Heavyweight Studio Sweatshirt",
+      category: "sweatshirts", silhouette: "crew", price: 7200, sizeUpcharges: PLUS_2_3,
+      tagline: "400 GSM fleece, dropped shoulder.",
+      description: "A heavyweight crewneck with a loose, dropped-shoulder cut. Dense fleece that holds its shape, with enough body for a clean print on the chest or back.",
+      colors: [INK, BONE, HEATHER, STUDIO_BLUE, OLIVE], sizes: S_3XL,
+      sizeGuide: guide("in", ["Chest width", "Body length", "Sleeve"], fleeceRows, S_3XL),
+      specs: ["11.8 oz / 400 GSM fleece", "Cotton-polyester-spandex blend", "Loose fit, dropped shoulder", "Crew neck"],
+      care: "Machine wash cold. Tumble dry low.", placements: ["front", "back", "left-sleeve", "right-sleeve"], featured: true,
+    },
+    supplier: {
+      supplierProductId: "RW0029", supplierSku: "RW0029-P001-V3", unitCost: 1699, sizeCostUpcharges: { "2XL": 250, "3XL": 400 },
+      notes: "Official blank title withheld from storefront. Unisex S–3XL, 9 mill colors. Confirm size chart on the supplier product page before bulk.",
+    },
+  },
+  {
+    product: {
       id: "studio-hoodie", slug: "studio-hoodie", name: "Studio Hoodie",
       category: "hoodies", silhouette: "hoodie", price: 7800, sizeUpcharges: PLUS_2XL,
       tagline: "430 GSM fleece, dropped shoulder.",
@@ -162,8 +178,8 @@ const PUBLIC_FIELDS = [
 ];
 
 const PUBLIC_FORBIDDEN = [
-  "tapstitch", "rt0063", "rt0068", "rg0001", "rw0003", "rw0016", "kt0001",
-  "essential cotton", "essential heavyweight", "essential kids",
+  "tapstitch", "rt0063", "rt0068", "rg0001", "rw0003", "rw0016", "rw0029", "kt0001",
+  "essential cotton", "essential heavyweight", "essential kids", "p001-v3",
 ];
 
 /** Explicit allow-list: anything not listed here never leaves the server. */

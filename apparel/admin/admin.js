@@ -269,7 +269,7 @@
       <div class="admin-bar"><h2>Products</h2><div class="admin-actions">
         <button class="btn btn-ghost" data-seed>${data.usingSeed ? "Save catalog so you can edit it" : "Reload built-in catalog"}</button>
         <button class="btn btn-primary" data-new-product>New product</button></div></div>
-      ${data.usingSeed ? '<p class="apparel-notice">The storefront is using the built-in catalog. Save it here to edit products, photography and supplier mapping. Reloading the built-in catalog overwrites these six garments.</p>' : '<p class="apparel-notice">Reload built-in catalog replaces the six studio garments and removes the retired “Essential Tee” listing. Other products you added are left as they are.</p>'}
+      ${data.usingSeed ? '<p class="apparel-notice">The storefront is using the built-in catalog. Save it here to edit products, photography and supplier mapping. Reloading the built-in catalog overwrites these studio garments.</p>' : '<p class="apparel-notice">Reload built-in catalog replaces the studio garments and removes the retired “Essential Tee” listing. Other products you added are left as they are.</p>'}
       <table class="admin-table admin-products">
         <thead><tr><th>Product</th><th>Category</th><th>Status</th><th>Retail</th><th>Cost</th><th>Margin</th><th>Supplier mapping</th><th></th></tr></thead>
         <tbody>${data.products.map(({ product: p, supplier: s, margins }) => {
