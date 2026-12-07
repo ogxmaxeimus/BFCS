@@ -20,6 +20,20 @@
     return data;
   }
 
+  const STOREFRONT_AUDIENCES = ["men", "women", "unisex", "kids"];
+  const STOREFRONT_KINDS = ["top", "bottom"];
+  function catalogLooksComplete(products) {
+    if (!Array.isArray(products) || !products.length) return false;
+    return STOREFRONT_AUDIENCES.every((audience) => STOREFRONT_KINDS.every((kind) =>
+      products.some((p) => p && p.featured && p.audience === audience && p.kind === kind)
+    ));
+  }
+  async function seedCatalog() {
+    const res = await fetch("/assets/apparel/catalog.json", { headers: { Accept: "application/json" } });
+    if (!res.ok) throw new Error("Catalog unavailable.");
+    return res.json();
+  }
+
   /* ---------- Bag ---------- */
   const bag = {
     read() {
@@ -97,7 +111,24 @@
     try {
       data = await api("/api/apparel/products");
     } catch (err) {
-      grid.innerHTML = `<p class="apparel-empty">${esc(err.message)}</p>`;
+      data = { error: err.message };
+    }
+    if (!catalogLooksComplete(data?.products)) {
+      try {
+        const seed = await seedCatalog();
+        if (catalogLooksComplete(seed.products)) {
+          data = {
+            ...seed,
+            shipping: data?.shipping || seed.shipping,
+            audiences: data?.audiences || seed.audiences,
+            kinds: data?.kinds || seed.kinds,
+            categories: data?.categories || seed.categories,
+          };
+        }
+      } catch { /* keep API payload */ }
+    }
+    if (!catalogLooksComplete(data?.products) && !Array.isArray(data?.products)) {
+      grid.innerHTML = `<p class="apparel-empty">${esc(data?.error || "Something went wrong. Please try again.")}</p>`;
       return;
     }
     const { categories, products, shipping } = data;
@@ -214,8 +245,14 @@
     try {
       ({ product } = await api(`/api/apparel/products/${encodeURIComponent(slug || "")}`));
     } catch (err) {
-      root.innerHTML = `<div class="apparel-empty"><p>${esc(err.message)}</p><a class="btn btn-ghost" href="/apparel">Back to apparel</a></div>`;
-      return;
+      try {
+        const seed = await seedCatalog();
+        product = (seed.products || []).find((p) => p.slug === slug);
+        if (!product) throw err;
+      } catch (inner) {
+        root.innerHTML = `<div class="apparel-empty"><p>${esc(inner.message)}</p><a class="btn btn-ghost" href="/apparel">Back to apparel</a></div>`;
+        return;
+      }
     }
     document.title = `${product.name} | Apparel | Brandon Fonville Creative Studios`;
     $("[data-crumb]").textContent = product.name;

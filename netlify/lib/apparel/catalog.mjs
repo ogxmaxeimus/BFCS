@@ -819,15 +819,38 @@ export function isStorefrontProduct(product) {
   );
 }
 
+export function seedProducts() {
+  return sortProducts(SEED.map((s) => s.product));
+}
+
+/** True when every audience has at least five featured tops and five featured bottoms. */
+export function featuredCatalogComplete(list) {
+  if (!Array.isArray(list) || list.length < SEED.length) return false;
+  return AUDIENCE_IDS.every((audience) => KIND_IDS.every((kind) =>
+    list.filter((p) => p && p.active !== false && p.featured && p.audience === audience && p.kind === kind).length >= 5
+  ));
+}
+
+export function publicCatalogBody(shipping = { flat: 800, freeOver: 15000 }) {
+  return {
+    ok: true,
+    audiences: AUDIENCES,
+    kinds: KINDS,
+    categories: CATEGORIES,
+    products: seedProducts().map(toPublic),
+    shipping,
+  };
+}
+
 /**
  * Public catalog is the current featured SEED collection.
  * Saved products overlay seed only when they share an id; leftover blob-only
  * records (including older audience-split garments) stay out of the storefront.
- * Featured flags, ranks, audience and kind always come from SEED so public
- * 5+5 grids cannot be displaced by stale blobs.
+ * Featured flags, ranks, audience, kind and active always come from SEED so
+ * public 5+5 grids cannot be displaced or unpublished by stale blobs.
  */
 export function resolveCatalog(saved) {
-  const seed = SEED.map((s) => s.product);
+  const seed = seedProducts();
   const seedById = new Map(seed.map((p) => [p.id, p]));
   const byId = new Map(seedById);
   for (const p of (saved || []).filter(isStorefrontProduct)) {
@@ -836,17 +859,29 @@ export function resolveCatalog(saved) {
     byId.set(p.id, {
       ...base,
       ...p,
+      id: base.id,
+      slug: base.slug,
+      active: true,
       featured: base.featured,
       featuredRank: base.featuredRank,
       audience: base.audience,
       kind: base.kind,
     });
   }
-  return sortProducts([...byId.values()]);
+  const list = sortProducts([...byId.values()]);
+  return featuredCatalogComplete(list) ? list : seed;
+}
+
+async function readSavedProducts() {
+  try {
+    return await listJSON("products/");
+  } catch {
+    return [];
+  }
 }
 
 export async function loadProducts() {
-  return resolveCatalog(await listJSON("products/"));
+  return resolveCatalog(await readSavedProducts());
 }
 
 export async function loadProduct(id) {

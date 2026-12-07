@@ -35,6 +35,10 @@ export const DEFAULT_SETTINGS = {
 };
 
 export async function getSettings() {
-  const saved = await getJSON("settings/store");
-  return { ...DEFAULT_SETTINGS, ...(saved || {}) };
+  try {
+    const saved = await getJSON("settings/store");
+    return { ...DEFAULT_SETTINGS, ...(saved || {}) };
+  } catch {
+    return { ...DEFAULT_SETTINGS };
+  }
 }
