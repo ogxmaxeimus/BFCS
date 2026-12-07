@@ -1,4 +1,4 @@
-import { CATEGORIES, loadProducts, toPublic } from "../lib/apparel/catalog.mjs";
+import { AUDIENCES, CATEGORIES, KINDS, loadProducts, toPublic } from "../lib/apparel/catalog.mjs";
 import { fail, handleError, json } from "../lib/apparel/http.mjs";
 import { getSettings } from "../lib/apparel/store.mjs";
 
@@ -16,6 +16,8 @@ export default async (req, context) => {
     const settings = await getSettings();
     return json(200, {
       ok: true,
+      audiences: AUDIENCES,
+      kinds: KINDS,
       categories: CATEGORIES,
       products: products.map(toPublic),
       shipping: { flat: settings.shippingFlat, freeOver: settings.freeShippingOver },

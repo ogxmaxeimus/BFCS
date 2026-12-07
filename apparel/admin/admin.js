@@ -276,7 +276,7 @@
           const m = margins[Math.min(2, margins.length - 1)] || {};
           return `<tr>
             <td><strong>${esc(p.name)}</strong>${p.placeholder ? ' <span class="admin-muted">(sample)</span>' : ""}</td>
-            <td>${esc(data.categories.find((c) => c.id === p.category)?.name || p.category)}</td>
+            <td>${esc(p.audience || "—")} / ${esc(p.kind || "—")}<br /><span class="admin-muted">${esc(data.categories.find((c) => c.id === p.category)?.name || p.category)}</span></td>
             <td>${p.active ? "Live" : "Hidden"}</td>
             <td>${usd(p.price)}</td><td>${usd(m.cost)}</td><td>${pct(m.margin)}</td>
             <td>${s?.supplierProductId ? esc(s.supplierProductId) : '<span class="admin-warn">Not mapped</span>'}</td>
@@ -306,7 +306,7 @@
   }
 
   function openEditor(row) {
-    const p = row?.product || { active: false, customizable: true, colors: [{ name: "Ink", hex: "#1e1e1e", images: [] }], sizes: ["S", "M", "L", "XL", "2XL"], placements: ["front", "back"], images: [], specs: [], silhouette: "tee", category: "t-shirts", price: 0 };
+    const p = row?.product || { active: false, customizable: true, colors: [{ name: "Ink", hex: "#1e1e1e", images: [] }], sizes: ["S", "M", "L", "XL", "2XL"], placements: ["front", "back"], images: [], specs: [], silhouette: "tee", category: "t-shirts", audience: "unisex", kind: "top", price: 0 };
     const s = row?.supplier || {};
     const g = p.sizeGuide || { unit: "in", columns: [], rows: {} };
     const ed = $("[data-editor]");
@@ -318,10 +318,13 @@
         <div class="admin-form-grid">
           <label>Name<input name="name" required value="${esc(p.name || "")}" /></label>
           <label>URL slug<input name="slug" value="${esc(p.slug || "")}" placeholder="auto from name" /></label>
+          <label>Audience<select name="audience">${(meta.audiences || []).map((c) => `<option value="${c.id}" ${c.id === p.audience ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
+          <label>Kind<select name="kind">${(meta.kinds || []).map((c) => `<option value="${c.id}" ${c.id === p.kind ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
           <label>Category<select name="category">${meta.categories.map((c) => `<option value="${c.id}" ${c.id === p.category ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
           <label>Placeholder silhouette<select name="silhouette">${meta.silhouettes.map((x) => `<option ${x === p.silhouette ? "selected" : ""}>${x}</option>`).join("")}</select></label>
           <label>Retail price ($)<input name="price" inputmode="decimal" value="${dollars(p.price)}" required /></label>
           <label>Sort order<input name="sortOrder" type="number" value="${esc(p.sortOrder || 0)}" /></label>
+          <label>Featured rank (1–5)<input name="featuredRank" type="number" min="0" max="10" value="${esc(p.featuredRank || 0)}" /></label>
           <label class="span-2">Tagline<input name="tagline" value="${esc(p.tagline || "")}" /></label>
           <label class="span-2">Description<textarea name="description" rows="4">${esc(p.description || "")}</textarea></label>
           <label>Sizes (comma separated)<input name="sizes" value="${esc((p.sizes || []).join(", "))}" /></label>
@@ -422,6 +425,7 @@
         const imagesIn = (el) => $$(".admin-image", el).map((c) => c.dataset.url);
         const product = {
           id: row ? p.id : "", slug: form.slug.value, name: form.name.value, category: form.category.value,
+          audience: form.audience.value, kind: form.kind.value, featuredRank: form.featuredRank.value,
           silhouette: form.silhouette.value, price: toCents(form.price.value), sortOrder: form.sortOrder.value,
           tagline: form.tagline.value, description: form.description.value, sizes,
           sizeUpcharges: parseKv(form.sizeUpcharges.value, toCents),

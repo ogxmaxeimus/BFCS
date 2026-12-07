@@ -50,6 +50,8 @@
     longsleeve: '<path d="M128 70 L168 46 Q200 76 232 46 L272 70 L322 116 L358 392 L318 400 L282 178 L282 424 L118 424 L118 178 L82 400 L42 392 L78 116 Z"/>',
     crew: '<path d="M124 72 L166 48 Q200 74 234 48 L276 72 L326 118 L360 384 L320 394 L286 182 L286 410 L114 410 L114 182 L80 394 L40 384 L74 118 Z"/><rect x="114" y="400" width="172" height="26" rx="3" opacity=".82"/>',
     hoodie: '<path d="M124 80 L160 60 L240 60 L276 80 L326 124 L360 390 L320 400 L286 186 L286 410 L114 410 L114 186 L80 400 L40 390 L74 124 Z"/><path d="M150 72 Q200 0 250 72 Q236 118 200 124 Q164 118 150 72 Z" opacity=".9"/><path d="M146 300 L254 300 L272 372 L128 372 Z" opacity=".82"/><rect x="114" y="400" width="172" height="26" rx="3" opacity=".82"/>',
+    pants: '<path d="M138 72 L262 72 L274 118 L292 430 L228 442 L210 210 L190 442 L108 430 L126 118 Z"/><rect x="138" y="68" width="124" height="18" rx="3" opacity=".88"/>',
+    shorts: '<path d="M138 78 L262 78 L276 128 L304 268 L228 282 L200 168 L172 282 L96 268 L124 128 Z"/><rect x="138" y="74" width="124" height="18" rx="3" opacity=".88"/>',
   };
   function luminance(hex) {
     const n = parseInt(hex.slice(1), 16);
@@ -89,6 +91,7 @@
   /* ---------- Catalog ---------- */
   async function initCatalog() {
     const grid = $("[data-product-grid]");
+    const audienceNav = $("[data-audiences]");
     const filters = $("[data-filters]");
     let data;
     try {
@@ -98,51 +101,83 @@
       return;
     }
     const { categories, products, shipping } = data;
+    const audiences = data.audiences || [
+      { id: "men", name: "Men" }, { id: "women", name: "Women" },
+      { id: "unisex", name: "Unisex" }, { id: "kids", name: "Kids" },
+    ];
     if (products.some((p) => p.placeholder)) $("[data-placeholder-notice]").hidden = false;
     const ship = $("[data-shipping-copy]");
     if (ship && shipping?.freeOver) ship.textContent = `Standard US shipping ${money(shipping.flat)}, complimentary on orders over ${money(shipping.freeOver)}. Allow production time before your order ships.`;
 
-    const present = categories.filter((c) => c.id === "custom" || products.some((p) => p.category === c.id));
-    filters.innerHTML = [`<button type="button" class="apparel-filter is-active" data-cat="all">All</button>`]
+    const present = categories.filter((c) => c.id !== "custom" && products.some((p) => p.category === c.id));
+    audienceNav.innerHTML = audiences.map((a, i) =>
+      `<button type="button" class="apparel-filter${i === 0 ? " is-active" : ""}" data-audience="${esc(a.id)}">${esc(a.name)}</button>`
+    ).join("") + `<a class="apparel-filter apparel-filter-link" href="/apparel/custom">Custom</a>`;
+    filters.innerHTML = [`<button type="button" class="apparel-filter is-active" data-cat="all">All types</button>`]
       .concat(present.map((c) => `<button type="button" class="apparel-filter" data-cat="${esc(c.id)}">${esc(c.name)}</button>`)).join("");
 
-    function render(cat) {
-      const list = cat === "all" ? products
-        : cat === "custom" ? products.filter((p) => p.category === "custom" || p.customizable)
-        : products.filter((p) => p.category === cat);
-      const catName = (id) => categories.find((c) => c.id === id)?.name || "";
-      const cards = list.map((p, i) => `
-        <article class="product-card reveal" style="--i:${i % 6}">
-          <a href="/apparel/p/${encodeURIComponent(p.slug)}" class="product-card-link">
-            <div class="product-card-media">${mediaFor(p, p.colors[0]?.name)}${p.placeholder ? '<span class="product-badge">Sample</span>' : ""}</div>
-            <div class="product-card-meta">
-              <div><h3>${esc(p.name)}</h3><p>${esc(catName(p.category))}</p></div>
-              <span class="product-card-price">${money(p.price)}</span>
-            </div>
-            <div class="product-card-swatches" aria-label="${p.colors.length} colors">${p.colors.map((c) => `<span style="--sw:${esc(c.hex)}" title="${esc(c.name)}"></span>`).join("")}</div>
-          </a>
-        </article>`);
-      if (cat === "custom") {
-        cards.unshift(`<article class="product-card product-card-cta reveal"><a href="/apparel/custom" class="product-card-link">
-          <div class="product-card-media"><span class="cta-mark">Custom</span></div>
-          <div class="product-card-meta"><div><h3>Request a custom order</h3><p>Any garment below, your artwork</p></div><span class="product-card-price">Quote</span></div></a></article>`);
-      }
-      grid.innerHTML = cards.join("") || `<p class="apparel-empty">New pieces are on the way.</p>`;
-      reveal(grid);
+    const catName = (id) => categories.find((c) => c.id === id)?.name || "";
+    const kindName = (k) => (k === "bottom" ? "Bottoms" : "Tops");
+
+    function card(p, i) {
+      return `<article class="product-card reveal" style="--i:${i % 6}">
+        <a href="/apparel/p/${encodeURIComponent(p.slug)}" class="product-card-link">
+          <div class="product-card-media">${mediaFor(p, p.colors[0]?.name)}${p.placeholder ? '<span class="product-badge">Sample</span>' : ""}</div>
+          <div class="product-card-meta">
+            <div><h3>${esc(p.name)}</h3><p>${esc(catName(p.category))}</p></div>
+            <span class="product-card-price">${money(p.price)}</span>
+          </div>
+          <div class="product-card-swatches" aria-label="${p.colors.length} colors">${p.colors.map((c) => `<span style="--sw:${esc(c.hex)}" title="${esc(c.name)}"></span>`).join("")}</div>
+        </a>
+      </article>`;
     }
 
+    function render() {
+      const audience = $("[data-audience].is-active", audienceNav)?.dataset.audience || "men";
+      const cat = $("[data-cat].is-active", filters)?.dataset.cat || "all";
+      let pool = products.filter((p) => p.audience === audience);
+      if (cat !== "all") pool = pool.filter((p) => p.category === cat);
+      const groups = ["top", "bottom"].map((kind) => {
+        let list = pool.filter((p) => p.kind === kind);
+        if (cat === "all") {
+          list = list.filter((p) => p.featured).sort((a, b) => (a.featuredRank || 99) - (b.featuredRank || 99)).slice(0, 5);
+        } else {
+          list = list.slice().sort((a, b) => (a.featuredRank || 99) - (b.featuredRank || 99) || a.name.localeCompare(b.name));
+        }
+        if (!list.length) return "";
+        return `<section class="apparel-kind" aria-labelledby="kind-${kind}">
+          <h3 id="kind-${kind}" class="apparel-kind-title">${kindName(kind)}</h3>
+          <div class="apparel-grid">${list.map((p, i) => card(p, i)).join("")}</div>
+        </section>`;
+      }).filter(Boolean);
+      grid.innerHTML = groups.join("") || `<p class="apparel-empty">New pieces are on the way.</p>`;
+      reveal(grid);
+      const params = new URLSearchParams();
+      if (audience !== "men") params.set("audience", audience);
+      if (cat !== "all") params.set("category", cat);
+      const q = params.toString();
+      history.replaceState(null, "", q ? `/apparel?${q}` : "/apparel");
+    }
+
+    audienceNav.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-audience]");
+      if (!btn) return;
+      $$("[data-audience]", audienceNav).forEach((b) => b.classList.toggle("is-active", b === btn));
+      render();
+    });
     filters.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-cat]");
       if (!btn) return;
-      $$(".apparel-filter", filters).forEach((b) => b.classList.toggle("is-active", b === btn));
-      render(btn.dataset.cat);
-      history.replaceState(null, "", btn.dataset.cat === "all" ? "/apparel" : `/apparel?category=${btn.dataset.cat}`);
+      $$("[data-cat]", filters).forEach((b) => b.classList.toggle("is-active", b === btn));
+      render();
     });
 
-    const initial = new URLSearchParams(location.search).get("category");
-    const start = present.some((c) => c.id === initial) ? initial : "all";
-    $$(".apparel-filter", filters).forEach((b) => b.classList.toggle("is-active", b.dataset.cat === start));
-    render(start);
+    const params = new URLSearchParams(location.search);
+    const startAud = audiences.some((a) => a.id === params.get("audience")) ? params.get("audience") : "men";
+    const startCat = present.some((c) => c.id === params.get("category")) ? params.get("category") : "all";
+    $$("[data-audience]", audienceNav).forEach((b) => b.classList.toggle("is-active", b.dataset.audience === startAud));
+    $$("[data-cat]", filters).forEach((b) => b.classList.toggle("is-active", b.dataset.cat === startCat));
+    render();
   }
 
   /* ---------- Product ---------- */
@@ -443,7 +478,8 @@
 
     try {
       ({ products } = await api("/api/apparel/products"));
-      products = products.filter((p) => p.customizable);
+      products = products.filter((p) => p.customizable)
+        .sort((a, b) => (a.audience || "").localeCompare(b.audience || "") || (a.kind || "").localeCompare(b.kind || "") || a.name.localeCompare(b.name));
     } catch (e) {
       garmentsEl.innerHTML = `<p class="apparel-empty">${esc(e.message)}</p>`;
       return;
@@ -454,7 +490,7 @@
         <input type="radio" name="garmentId" value="${esc(p.id)}" />
         <span class="garment-option-media">${mediaFor(p, p.colors[0]?.name)}</span>
         <span class="garment-option-name">${esc(p.name)}</span>
-        <span class="garment-option-meta">${p.sizes.length} sizes &middot; ${p.colors.length} colors</span>
+        <span class="garment-option-meta">${esc(p.audience || "")} ${esc(p.kind || "")} &middot; ${p.sizes.length} sizes &middot; ${p.colors.length} colors</span>
       </label>`).join("");
 
     function selectGarment(id) {

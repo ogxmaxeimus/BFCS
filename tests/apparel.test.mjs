@@ -54,6 +54,25 @@ test("seed products include a local studio-named garment photo", () => {
   }
 });
 
+test("each audience has five featured tops and five featured bottoms", () => {
+  const audiences = ["men", "women", "unisex", "kids"];
+  for (const audience of audiences) {
+    for (const kind of ["top", "bottom"]) {
+      const slots = SEED.filter((s) => s.product.audience === audience && s.product.kind === kind && s.product.featured)
+        .map((s) => s.product);
+      assert.equal(slots.length, 5, `${audience} ${kind} has ${slots.length} featured slots`);
+      const ranks = slots.map((p) => p.featuredRank).sort((a, b) => a - b);
+      assert.deepEqual(ranks, [1, 2, 3, 4, 5], `${audience} ${kind} ranks ${ranks}`);
+    }
+  }
+  const ids = SEED.map((s) => s.product.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const { product } of SEED) {
+    assert.ok(["men", "women", "unisex", "kids"].includes(product.audience), `${product.id} missing audience`);
+    assert.ok(["top", "bottom"].includes(product.kind), `${product.id} missing kind`);
+  }
+});
+
 test("supplier packet carries mapping and ship-to but no pricing", () => {
   const packet = buildPacket({
     number: "BF-1", customer: { name: "A", phone: "1" }, shippingName: "A B",

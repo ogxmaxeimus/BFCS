@@ -35,6 +35,16 @@
   display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
   gap: 20px 32px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: clamp(28px, 4vw, 48px);
 }
+.apparel-toolbar-nav { display: grid; gap: 10px; justify-items: end; }
+.apparel-audiences-nav { justify-content: end; }
+.apparel-filter-link {
+  text-decoration: none;
+}
+.apparel-kind { margin-bottom: clamp(40px, 6vw, 80px); }
+.apparel-kind-title {
+  font: 700 0.74rem/1 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase;
+  margin: 0 0 22px; color: var(--muted);
+}
 .apparel-filters { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .apparel-filter {
   background: none; border: 0; padding: 6px 0; cursor: pointer; color: var(--muted);
