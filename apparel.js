@@ -118,6 +118,20 @@
 
     const catName = (id) => categories.find((c) => c.id === id)?.name || "";
     const kindName = (k) => (k === "bottom" ? "Bottoms" : "Tops");
+    const TOP_CATS = ["t-shirts", "long-sleeve", "sweatshirts", "hoodies"];
+    const BOTTOM_CATS = ["sweatpants", "shorts"];
+    function inferredKind(p) {
+      if (p.kind === "top" || p.kind === "bottom") return p.kind;
+      if (BOTTOM_CATS.includes(p.category)) return "bottom";
+      if (TOP_CATS.includes(p.category)) return "top";
+      return "";
+    }
+    function poolFor(audience) {
+      const tagged = products.filter((p) => p.audience === audience);
+      if (tagged.length) return tagged;
+      if (products.some((p) => p.audience)) return [];
+      return products;
+    }
 
     function card(p, i) {
       return `<article class="product-card reveal" style="--i:${i % 6}">
@@ -133,14 +147,25 @@
     }
 
     function render() {
-      const audience = $("[data-audience].is-active", audienceNav)?.dataset.audience || "men";
+      let audience = $("[data-audience].is-active", audienceNav)?.dataset.audience || "men";
       const cat = $("[data-cat].is-active", filters)?.dataset.cat || "all";
-      let pool = products.filter((p) => p.audience === audience);
+      let pool = poolFor(audience);
+      if (!pool.length) {
+        const fallback = audiences.find((a) => products.some((p) => p.audience === a.id));
+        if (fallback) {
+          audience = fallback.id;
+          $$("[data-audience]", audienceNav).forEach((b) => b.classList.toggle("is-active", b.dataset.audience === audience));
+          pool = poolFor(audience);
+        } else {
+          pool = products;
+        }
+      }
       if (cat !== "all") pool = pool.filter((p) => p.category === cat);
       const groups = ["top", "bottom"].map((kind) => {
-        let list = pool.filter((p) => p.kind === kind);
+        let list = pool.filter((p) => inferredKind(p) === kind);
         if (cat === "all") {
-          list = list.filter((p) => p.featured).sort((a, b) => (a.featuredRank || 99) - (b.featuredRank || 99)).slice(0, 5);
+          const featured = list.filter((p) => p.featured).sort((a, b) => (a.featuredRank || 99) - (b.featuredRank || 99)).slice(0, 5);
+          list = featured.length ? featured : list.slice().sort((a, b) => a.name.localeCompare(b.name)).slice(0, 5);
         } else {
           list = list.slice().sort((a, b) => (a.featuredRank || 99) - (b.featuredRank || 99) || a.name.localeCompare(b.name));
         }
