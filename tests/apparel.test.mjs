@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { SEED, assertPublicIsStudioNamed, resolveCatalog, toPublic, unitCost, unitPrice } from "../netlify/lib/apparel/catalog.mjs";
+import { SEED, assertPublicIsStudioNamed, featuredCatalogComplete, publicCatalogBody, resolveCatalog, toPublic, unitCost, unitPrice } from "../netlify/lib/apparel/catalog.mjs";
 import { buildPacket } from "../netlify/lib/apparel/fulfillment.mjs";
 import { evaluateDiscount } from "../netlify/lib/apparel/pricing.mjs";
 
@@ -113,16 +113,55 @@ test("resolveCatalog ignores stale blobs that lack audience or kind", () => {
   const stale = [
     { id: "studio-hoodie", name: "Studio Hoodie", category: "hoodies", featured: true, sortOrder: 0 },
     { id: "atelier-long-sleeve", name: "Atelier Long Sleeve", category: "long-sleeve", featured: true },
+    { id: "foundry-crewneck", name: "Foundry Crewneck", category: "sweatshirts", featured: false },
+    { id: "heavyweight-studio-sweatshirt", name: "Heavyweight Studio Sweatshirt", category: "sweatshirts", featured: true },
+    { id: "little-studio-tee", name: "Little Studio Tee", category: "kids", featured: false },
+    { id: "studio-cotton-tee", name: "Studio Cotton Tee", category: "t-shirts", featured: false },
+    { id: "studio-heavyweight-tee", name: "Studio Heavyweight Tee", category: "t-shirts", featured: true },
   ];
   const list = resolveCatalog(stale);
   assert.equal(list.length, SEED.length);
-  assert.ok(list.every((p) => p.audience && p.kind));
+  assert.ok(featuredCatalogComplete(list));
+  assert.ok(list.every((p) => p.audience && p.kind && p.active));
   assert.ok(list.some((p) => p.id === "oversized-fleece-hoodie"));
   assert.ok(!list.some((p) => p.id === "atelier-long-sleeve"));
   const menTops = list.filter((p) => p.audience === "men" && p.kind === "top" && p.featured);
   const menBottoms = list.filter((p) => p.audience === "men" && p.kind === "bottom" && p.featured);
   assert.equal(menTops.length, 5);
   assert.equal(menBottoms.length, 5);
+});
+
+test("resolveCatalog keeps seed featured slots when blobs unpublish or strip fields", () => {
+  const unpublished = SEED.map((s) => ({
+    ...s.product,
+    active: false,
+    featured: false,
+    featuredRank: 0,
+    audience: "kids",
+    kind: "bottom",
+  }));
+  const list = resolveCatalog(unpublished);
+  assert.ok(featuredCatalogComplete(list));
+  assert.ok(list.every((p) => p.active && p.featured));
+  assert.equal(list.filter((p) => p.audience === "men" && p.kind === "top" && p.featured).length, 5);
+  assert.deepEqual(resolveCatalog(null).map((p) => p.id), list.map((p) => p.id));
+});
+
+test("static public catalog matches seed and stays studio-named", () => {
+  const body = publicCatalogBody();
+  assert.equal(body.products.length, 40);
+  assert.ok(featuredCatalogComplete(body.products));
+  for (const product of body.products) {
+    assert.deepEqual(assertPublicIsStudioNamed(product), []);
+  }
+  const disk = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "assets/apparel/catalog.json"), "utf8"));
+  assert.equal(disk.products.length, 40);
+  assert.ok(featuredCatalogComplete(disk.products));
+  assert.deepEqual(disk.products.map((p) => p.id).sort(), body.products.map((p) => p.id).sort());
+  const text = JSON.stringify(disk).toLowerCase();
+  for (const word of ["tapstitch", "unitcost", "supplier", "variantskus"]) {
+    assert.ok(!text.includes(word), `static catalog leaked ${word}`);
+  }
 });
 
 test("resolveCatalog overlays matching seed ids and keeps seed featured slots", () => {

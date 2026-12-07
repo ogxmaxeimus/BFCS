@@ -1,0 +1,3754 @@
+{
+  "ok": true,
+  "audiences": [
+    {
+      "id": "men",
+      "name": "Men"
+    },
+    {
+      "id": "women",
+      "name": "Women"
+    },
+    {
+      "id": "unisex",
+      "name": "Unisex"
+    },
+    {
+      "id": "kids",
+      "name": "Kids"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "top",
+      "name": "Tops"
+    },
+    {
+      "id": "bottom",
+      "name": "Bottoms"
+    }
+  ],
+  "categories": [
+    {
+      "id": "t-shirts",
+      "name": "T-Shirts"
+    },
+    {
+      "id": "long-sleeve",
+      "name": "Long-Sleeve Shirts"
+    },
+    {
+      "id": "sweatshirts",
+      "name": "Sweatshirts"
+    },
+    {
+      "id": "hoodies",
+      "name": "Hoodies"
+    },
+    {
+      "id": "sweatpants",
+      "name": "Sweatpants"
+    },
+    {
+      "id": "shorts",
+      "name": "Shorts"
+    },
+    {
+      "id": "custom",
+      "name": "Custom Apparel"
+    }
+  ],
+  "products": [
+    {
+      "id": "atelier-cotton-shorts",
+      "slug": "atelier-cotton-shorts",
+      "name": "Atelier Cotton Shorts",
+      "audience": "unisex",
+      "kind": "bottom",
+      "category": "shorts",
+      "silhouette": "shorts",
+      "tagline": "Midweight cotton, drawstring waist.",
+      "description": "Midweight cotton shorts with a drawstring waist. An everyday unisex bottom with a clean print area.",
+      "price": 4400,
+      "sizeUpcharges": {
+        "2XL": 200,
+        "3XL": 400
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#1d1d20",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#eae6e5",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#c6c2c3",
+          "images": []
+        },
+        {
+          "name": "Sky",
+          "hex": "#aebddc",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ],
+          "2XL": [
+            20,
+            31.5
+          ],
+          "3XL": [
+            22,
+            32
+          ]
+        }
+      },
+      "specs": [
+        "9.4 oz / 320 GSM",
+        "Cotton blend",
+        "Drawstring waist",
+        "S-3XL"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/atelier-cotton-shorts.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 5,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "atelier-joggers",
+      "slug": "atelier-joggers",
+      "name": "Atelier Joggers",
+      "audience": "women",
+      "kind": "bottom",
+      "category": "sweatpants",
+      "silhouette": "pants",
+      "tagline": "Tapered jogger, light fleece.",
+      "description": "Women's tapered joggers in a light fleece. Cuffed at the ankle with a drawstring waist.",
+      "price": 5200,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Bone",
+          "hex": "#dbdbd6",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#1c191d",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#e5e5e3",
+          "images": []
+        },
+        {
+          "name": "Stone",
+          "hex": "#e8e7df",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ]
+        }
+      },
+      "specs": [
+        "9.1 oz / 310 GSM",
+        "Tapered jogger",
+        "Drawstring waist",
+        "Womens cut"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/atelier-joggers.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 5,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "atelier-straight-sweats",
+      "slug": "atelier-straight-sweats",
+      "name": "Atelier Straight Sweats",
+      "audience": "women",
+      "kind": "bottom",
+      "category": "sweatpants",
+      "silhouette": "pants",
+      "tagline": "Straight leg, light fleece.",
+      "description": "Women's straight-leg sweatpants in a lighter fleece. An everyday bottom for a small studio mark.",
+      "price": 5200,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Heather Grey",
+          "hex": "#c6c6c6",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#242426",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#ecedee",
+          "images": []
+        },
+        {
+          "name": "Stone",
+          "hex": "#e9e8e2",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "XS": [
+            13,
+            28
+          ],
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ]
+        }
+      },
+      "specs": [
+        "9.1 oz / 310 GSM",
+        "Straight leg",
+        "Womens cut",
+        "XS-L"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/atelier-straight-sweats.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 4,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "boxy-fleece-crew",
+      "slug": "boxy-fleece-crew",
+      "name": "Boxy Fleece Crew",
+      "audience": "men",
+      "kind": "top",
+      "category": "sweatshirts",
+      "silhouette": "crew",
+      "tagline": "Boxy fleece crewneck.",
+      "description": "A boxy fleece crewneck with a wide chest and a short hang. Built for a front or back print.",
+      "price": 5600,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Slate",
+          "hex": "#413f39",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#1c1c1c",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#d6d5d0",
+          "images": []
+        },
+        {
+          "name": "Sand",
+          "hex": "#34221a",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ],
+          "XL": [
+            26,
+            30,
+            36
+          ],
+          "2XL": [
+            28,
+            31,
+            37
+          ]
+        }
+      },
+      "specs": [
+        "10.2 oz / 345 GSM fleece",
+        "Boxy crewneck",
+        "Dropped shoulder",
+        "Ribbed hem"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/boxy-fleece-crew.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 4,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "boxy-fleece-hoodie",
+      "slug": "boxy-fleece-hoodie",
+      "name": "Boxy Fleece Hoodie",
+      "audience": "men",
+      "kind": "top",
+      "category": "hoodies",
+      "silhouette": "hoodie",
+      "tagline": "Boxy cut, midweight fleece.",
+      "description": "A boxy fleece hoodie with dropped shoulders. Clean panels for a studio mark on the chest or back.",
+      "price": 7200,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Heather Grey",
+          "hex": "#d7d7de",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#141417",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#fff1da",
+          "images": []
+        },
+        {
+          "name": "Sage",
+          "hex": "#cbc3a1",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ],
+          "XL": [
+            26,
+            30,
+            36
+          ],
+          "2XL": [
+            28,
+            31,
+            37
+          ]
+        }
+      },
+      "specs": [
+        "10.3 oz / 350 GSM fleece",
+        "Boxy oversized fit",
+        "Kangaroo pocket",
+        "Dropped shoulder"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/boxy-fleece-hoodie.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 2,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "classic-straight-sweats",
+      "slug": "classic-straight-sweats",
+      "name": "Classic Straight Sweats",
+      "audience": "men",
+      "kind": "bottom",
+      "category": "sweatpants",
+      "silhouette": "pants",
+      "tagline": "Straight leg, midweight fleece.",
+      "description": "Straight-leg fleece sweatpants with a drawstring waist. An everyday bottom in a long size run.",
+      "price": 5200,
+      "sizeUpcharges": {
+        "2XL": 200,
+        "3XL": 400
+      },
+      "colors": [
+        {
+          "name": "Stone",
+          "hex": "#ebebeb",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#161c20",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#faf9f7",
+          "images": []
+        },
+        {
+          "name": "Sand",
+          "hex": "#fef9ea",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ],
+          "2XL": [
+            20,
+            31.5
+          ],
+          "3XL": [
+            22,
+            32
+          ],
+          "4XL": [
+            24,
+            33
+          ]
+        }
+      },
+      "specs": [
+        "10.3 oz / 350 GSM fleece",
+        "Straight leg",
+        "Drawstring waist",
+        "S-4XL"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/classic-straight-sweats.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 1,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "cropped-studio-hoodie",
+      "slug": "cropped-studio-hoodie",
+      "name": "Cropped Studio Hoodie",
+      "audience": "women",
+      "kind": "top",
+      "category": "hoodies",
+      "silhouette": "hoodie",
+      "tagline": "Cropped pullover, midweight fleece.",
+      "description": "A women's cropped pullover hoodie. Hits above the hip, with a kangaroo pocket and a clean chest.",
+      "price": 5200,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Heather Grey",
+          "hex": "#cbcaca",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#1c1b1e",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#e9eae9",
+          "images": []
+        },
+        {
+          "name": "Stone",
+          "hex": "#cfcec7",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ],
+          "XL": [
+            26,
+            30,
+            36
+          ]
+        }
+      },
+      "specs": [
+        "9.1 oz / 310 GSM fleece",
+        "Cropped pullover",
+        "Kangaroo pocket",
+        "Womens cut"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/cropped-studio-hoodie.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 5,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "dotted-fleece-sweats",
+      "slug": "dotted-fleece-sweats",
+      "name": "Dotted Fleece Sweats",
+      "audience": "women",
+      "kind": "bottom",
+      "category": "sweatpants",
+      "silhouette": "pants",
+      "tagline": "Dot print, drawstring fleece.",
+      "description": "Women's fleece sweatpants with a small dot print and a drawstring waist. Soft through the hip.",
+      "price": 7200,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Blush",
+          "hex": "#fad6d8",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#212322",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#f3f1ee",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#bdc1c2",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ],
+          "2XL": [
+            20,
+            31.5
+          ]
+        }
+      },
+      "specs": [
+        "8.8 oz / 300 GSM fleece",
+        "Dot print",
+        "Drawstring waist",
+        "Womens cut"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/dotted-fleece-sweats.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 2,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "drawstring-studio-shorts",
+      "slug": "drawstring-studio-shorts",
+      "name": "Drawstring Studio Shorts",
+      "audience": "unisex",
+      "kind": "bottom",
+      "category": "shorts",
+      "silhouette": "shorts",
+      "tagline": "Drawstring waist, cotton blend.",
+      "description": "Drawstring shorts with a clean thigh for a small mark. An everyday unisex bottom in a midweight cotton blend.",
+      "price": 5200,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#182022",
+          "images": []
+        },
+        {
+          "name": "Slate",
+          "hex": "#221f24",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#cccdca",
+          "images": []
+        },
+        {
+          "name": "Sand",
+          "hex": "#816d4f",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ],
+          "2XL": [
+            20,
+            31.5
+          ]
+        }
+      },
+      "specs": [
+        "9.4 oz / 320 GSM",
+        "Drawstring waist",
+        "Cotton blend",
+        "S-2XL"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/drawstring-studio-shorts.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 1,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "easy-barrel-sweats",
+      "slug": "easy-barrel-sweats",
+      "name": "Easy Barrel Sweats",
+      "audience": "men",
+      "kind": "bottom",
+      "category": "sweatpants",
+      "silhouette": "pants",
+      "tagline": "Barrel leg, fleece.",
+      "description": "Barrel-leg fleece sweatpants with a relaxed hang. Pairs with the boxy hoodies.",
+      "price": 6800,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#1d1f1e",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#f4eedc",
+          "images": []
+        },
+        {
+          "name": "Blush",
+          "hex": "#e8d1ed",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#c4c6c3",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ],
+          "2XL": [
+            20,
+            31.5
+          ]
+        }
+      },
+      "specs": [
+        "10.2 oz / 345 GSM fleece",
+        "Barrel leg",
+        "Drawstring waist",
+        "Side pockets"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/easy-barrel-sweats.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 2,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "fleece-studio-crew",
+      "slug": "fleece-studio-crew",
+      "name": "Fleece Studio Crew",
+      "audience": "men",
+      "kind": "top",
+      "category": "sweatshirts",
+      "silhouette": "crew",
+      "tagline": "Midweight fleece crewneck.",
+      "description": "A fleece crewneck with rib at the collar, cuffs and hem. A clean chest for a studio graphic.",
+      "price": 6400,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Bone",
+          "hex": "#ede9dd",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#000000",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#b8b5ba",
+          "images": []
+        },
+        {
+          "name": "Chalk",
+          "hex": "#ffffff",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ],
+          "XL": [
+            26,
+            30,
+            36
+          ],
+          "2XL": [
+            28,
+            31,
+            37
+          ]
+        }
+      },
+      "specs": [
+        "10.3 oz / 350 GSM fleece",
+        "Crewneck",
+        "Ribbed cuffs",
+        "Midweight"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/fleece-studio-crew.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 3,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "little-crew-tee",
+      "slug": "little-crew-tee",
+      "name": "Little Crew Tee",
+      "audience": "kids",
+      "kind": "top",
+      "category": "t-shirts",
+      "silhouette": "tee",
+      "tagline": "Crew neck, height sizes.",
+      "description": "A kids crewneck tee in a light cotton. Shorter height run for younger sizes.",
+      "price": 2200,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Navy",
+          "hex": "#172031",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#191919",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#f3f3f3",
+          "images": []
+        },
+        {
+          "name": "Wine",
+          "hex": "#622630",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "110",
+        "120",
+        "130",
+        "140",
+        "150"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Height",
+          "Approx. age"
+        ],
+        "rows": {
+          "110": [
+            "43 in / 110 cm",
+            "3–4 yrs"
+          ],
+          "120": [
+            "47 in / 120 cm",
+            "4–5 yrs"
+          ],
+          "130": [
+            "51 in / 130 cm",
+            "5–6 yrs"
+          ],
+          "140": [
+            "55 in / 140 cm",
+            "7–8 yrs"
+          ],
+          "150": [
+            "59 in / 150 cm",
+            "9–10 yrs"
+          ]
+        }
+      },
+      "specs": [
+        "5.3 oz / 180 GSM",
+        "Crew neck",
+        "Height sizes 110-150",
+        "Kids cut"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/little-crew-tee.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 3,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "little-straight-sweats",
+      "slug": "little-straight-sweats",
+      "name": "Little Straight Sweats",
+      "audience": "kids",
+      "kind": "bottom",
+      "category": "sweatpants",
+      "silhouette": "pants",
+      "tagline": "Straight leg, kids fleece.",
+      "description": "Kids straight-leg sweatpants. An everyday bottom sized by height.",
+      "price": 4000,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Sand",
+          "hex": "#9e7f5e",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#1f1f1f",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#b5b4b9",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "130",
+        "140",
+        "150",
+        "160",
+        "170",
+        "180"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Height",
+          "Approx. age"
+        ],
+        "rows": {
+          "130": [
+            "51 in / 130 cm",
+            "5–6 yrs"
+          ],
+          "140": [
+            "55 in / 140 cm",
+            "7–8 yrs"
+          ],
+          "150": [
+            "59 in / 150 cm",
+            "9–10 yrs"
+          ],
+          "160": [
+            "63 in / 160 cm",
+            "11–12 yrs"
+          ],
+          "170": [
+            "67 in / 170 cm",
+            "13–14 yrs"
+          ],
+          "180": [
+            "71 in / 180 cm",
+            "15–16 yrs"
+          ]
+        }
+      },
+      "specs": [
+        "8.0 oz / 270 GSM",
+        "Straight leg",
+        "Height sizes",
+        "Kids cut"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/little-straight-sweats.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 4,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "little-studio-crew",
+      "slug": "little-studio-crew",
+      "name": "Little Studio Crew",
+      "audience": "kids",
+      "kind": "top",
+      "category": "sweatshirts",
+      "silhouette": "crew",
+      "tagline": "Kids fleece crewneck.",
+      "description": "A kids fleece crewneck. Rib at the collar, cuffs and hem, with a clean chest for a graphic.",
+      "price": 4800,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Sand",
+          "hex": "#c9baa6",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#1d1c21",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#f1f0ec",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#d7d8d7",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "130",
+        "140",
+        "150",
+        "160",
+        "170",
+        "180"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Height",
+          "Approx. age"
+        ],
+        "rows": {
+          "130": [
+            "51 in / 130 cm",
+            "5–6 yrs"
+          ],
+          "140": [
+            "55 in / 140 cm",
+            "7–8 yrs"
+          ],
+          "150": [
+            "59 in / 150 cm",
+            "9–10 yrs"
+          ],
+          "160": [
+            "63 in / 160 cm",
+            "11–12 yrs"
+          ],
+          "170": [
+            "67 in / 170 cm",
+            "13–14 yrs"
+          ],
+          "180": [
+            "71 in / 180 cm",
+            "15–16 yrs"
+          ]
+        }
+      },
+      "specs": [
+        "10.8 oz / 365 GSM fleece",
+        "Crew neck",
+        "Height sizes",
+        "Kids cut"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/little-studio-crew.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 5,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "little-studio-hoodie",
+      "slug": "little-studio-hoodie",
+      "name": "Little Studio Hoodie",
+      "audience": "kids",
+      "kind": "top",
+      "category": "hoodies",
+      "silhouette": "hoodie",
+      "tagline": "Kids fleece pullover.",
+      "description": "A kids fleece hoodie with a kangaroo pocket. Sized by height for a consistent hang.",
+      "price": 5200,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Heather Grey",
+          "hex": "#c8c8c8",
+          "images": []
+        },
+        {
+          "name": "Olive",
+          "hex": "#24462a",
+          "images": []
+        },
+        {
+          "name": "Navy",
+          "hex": "#1b222e",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "130",
+        "140",
+        "150",
+        "160",
+        "170",
+        "180"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Height",
+          "Approx. age"
+        ],
+        "rows": {
+          "130": [
+            "51 in / 130 cm",
+            "5–6 yrs"
+          ],
+          "140": [
+            "55 in / 140 cm",
+            "7–8 yrs"
+          ],
+          "150": [
+            "59 in / 150 cm",
+            "9–10 yrs"
+          ],
+          "160": [
+            "63 in / 160 cm",
+            "11–12 yrs"
+          ],
+          "170": [
+            "67 in / 170 cm",
+            "13–14 yrs"
+          ],
+          "180": [
+            "71 in / 180 cm",
+            "15–16 yrs"
+          ]
+        }
+      },
+      "specs": [
+        "10.8 oz / 365 GSM fleece",
+        "Kangaroo pocket",
+        "Height sizes",
+        "Kids cut"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/little-studio-hoodie.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 4,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "little-studio-joggers",
+      "slug": "little-studio-joggers",
+      "name": "Little Studio Joggers",
+      "audience": "kids",
+      "kind": "bottom",
+      "category": "sweatpants",
+      "silhouette": "pants",
+      "tagline": "Kids fleece joggers.",
+      "description": "Kids fleece joggers with a tapered leg. Soft through the hip, cuffed at the ankle.",
+      "price": 4800,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Heather Grey",
+          "hex": "#bfbfba",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#242424",
+          "images": []
+        },
+        {
+          "name": "Navy",
+          "hex": "#262d37",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "130",
+        "140",
+        "150",
+        "160",
+        "170",
+        "180"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Height",
+          "Approx. age"
+        ],
+        "rows": {
+          "130": [
+            "51 in / 130 cm",
+            "5–6 yrs"
+          ],
+          "140": [
+            "55 in / 140 cm",
+            "7–8 yrs"
+          ],
+          "150": [
+            "59 in / 150 cm",
+            "9–10 yrs"
+          ],
+          "160": [
+            "63 in / 160 cm",
+            "11–12 yrs"
+          ],
+          "170": [
+            "67 in / 170 cm",
+            "13–14 yrs"
+          ],
+          "180": [
+            "71 in / 180 cm",
+            "15–16 yrs"
+          ]
+        }
+      },
+      "specs": [
+        "10.8 oz / 365 GSM fleece",
+        "Tapered jogger",
+        "Height sizes",
+        "Kids cut"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/little-studio-joggers.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 3,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "little-studio-tee",
+      "slug": "little-studio-tee",
+      "name": "Little Studio Tee",
+      "audience": "kids",
+      "kind": "top",
+      "category": "t-shirts",
+      "silhouette": "tee",
+      "tagline": "Soft cotton, sized by height.",
+      "description": "A midweight kids cotton tee. Sizes follow height in centimetres so the fit stays consistent as they grow.",
+      "price": 2600,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Sky",
+          "hex": "#b8daf4",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#101010",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#fafafa",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#c3c6c8",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "120",
+        "130",
+        "140",
+        "150",
+        "160",
+        "170",
+        "180"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Height",
+          "Approx. age"
+        ],
+        "rows": {
+          "120": [
+            "47 in / 120 cm",
+            "4–5 yrs"
+          ],
+          "130": [
+            "51 in / 130 cm",
+            "5–6 yrs"
+          ],
+          "140": [
+            "55 in / 140 cm",
+            "7–8 yrs"
+          ],
+          "150": [
+            "59 in / 150 cm",
+            "9–10 yrs"
+          ],
+          "160": [
+            "63 in / 160 cm",
+            "11–12 yrs"
+          ],
+          "170": [
+            "67 in / 170 cm",
+            "13–14 yrs"
+          ],
+          "180": [
+            "71 in / 180 cm",
+            "15–16 yrs"
+          ]
+        }
+      },
+      "specs": [
+        "5.2 oz / 175 GSM",
+        "Cotton jersey",
+        "Height sizes",
+        "Crew neck"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/little-studio-tee.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 1,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "little-tape-sweats",
+      "slug": "little-tape-sweats",
+      "name": "Little Tape Sweats",
+      "audience": "kids",
+      "kind": "bottom",
+      "category": "sweatpants",
+      "silhouette": "pants",
+      "tagline": "Contrast tape, kids sweatpant.",
+      "description": "Kids sweatpants with contrast side tape. A sport-leaning bottom that still reads as a studio piece.",
+      "price": 4200,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Navy",
+          "hex": "#263554",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#1f1f1f",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "130",
+        "140",
+        "150",
+        "160",
+        "170",
+        "180"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Height",
+          "Approx. age"
+        ],
+        "rows": {
+          "130": [
+            "51 in / 130 cm",
+            "5–6 yrs"
+          ],
+          "140": [
+            "55 in / 140 cm",
+            "7–8 yrs"
+          ],
+          "150": [
+            "59 in / 150 cm",
+            "9–10 yrs"
+          ],
+          "160": [
+            "63 in / 160 cm",
+            "11–12 yrs"
+          ],
+          "170": [
+            "67 in / 170 cm",
+            "13–14 yrs"
+          ],
+          "180": [
+            "71 in / 180 cm",
+            "15–16 yrs"
+          ]
+        }
+      },
+      "specs": [
+        "8.3 oz / 280 GSM",
+        "Contrast tape",
+        "Height sizes",
+        "Kids cut"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/little-tape-sweats.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 2,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "little-washed-shorts",
+      "slug": "little-washed-shorts",
+      "name": "Little Washed Shorts",
+      "audience": "kids",
+      "kind": "bottom",
+      "category": "shorts",
+      "silhouette": "shorts",
+      "tagline": "Washed cotton kids short.",
+      "description": "Washed kids shorts with an elastic waist. A warm-weather bottom for a small mark.",
+      "price": 4200,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Sand",
+          "hex": "#c3b5a9",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#0d0d0d",
+          "images": []
+        },
+        {
+          "name": "Blush",
+          "hex": "#ef7589",
+          "images": []
+        },
+        {
+          "name": "Sky",
+          "hex": "#5dbade",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ],
+          "2XL": [
+            20,
+            31.5
+          ]
+        }
+      },
+      "specs": [
+        "8.6 oz / 290 GSM",
+        "Washed cotton",
+        "Elastic waist",
+        "S-2XL"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/little-washed-shorts.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 1,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "little-washed-tee",
+      "slug": "little-washed-tee",
+      "name": "Little Washed Tee",
+      "audience": "kids",
+      "kind": "top",
+      "category": "t-shirts",
+      "silhouette": "tee",
+      "tagline": "Washed cotton, kids graphic tee.",
+      "description": "A washed kids cotton tee with a lived-in finish. Room through the body for a front print.",
+      "price": 3200,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Slate",
+          "hex": "#47484e",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#000000",
+          "images": []
+        },
+        {
+          "name": "Sand",
+          "hex": "#ebd7aa",
+          "images": []
+        },
+        {
+          "name": "Sky",
+          "hex": "#45c4e9",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length"
+        ],
+        "rows": {
+          "S": [
+            18,
+            28
+          ],
+          "M": [
+            20,
+            29
+          ],
+          "L": [
+            22,
+            30
+          ],
+          "XL": [
+            24,
+            31
+          ],
+          "2XL": [
+            26,
+            32
+          ]
+        }
+      },
+      "specs": [
+        "8.0 oz / 270 GSM",
+        "Washed cotton",
+        "Crew neck",
+        "S-2XL"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/little-washed-tee.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 2,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "little-wide-leg-sweats",
+      "slug": "little-wide-leg-sweats",
+      "name": "Little Wide-Leg Sweats",
+      "audience": "kids",
+      "kind": "bottom",
+      "category": "sweatpants",
+      "silhouette": "pants",
+      "tagline": "Wide leg, kids fleece.",
+      "description": "Kids wide-leg sweatpants with an easy hang. An everyday bottom sized by height.",
+      "price": 4800,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Slate",
+          "hex": "#575553",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#c5c7ce",
+          "images": []
+        },
+        {
+          "name": "Navy",
+          "hex": "#23252c",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "130",
+        "140",
+        "150",
+        "160",
+        "170"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Height",
+          "Approx. age"
+        ],
+        "rows": {
+          "130": [
+            "51 in / 130 cm",
+            "5–6 yrs"
+          ],
+          "140": [
+            "55 in / 140 cm",
+            "7–8 yrs"
+          ],
+          "150": [
+            "59 in / 150 cm",
+            "9–10 yrs"
+          ],
+          "160": [
+            "63 in / 160 cm",
+            "11–12 yrs"
+          ],
+          "170": [
+            "67 in / 170 cm",
+            "13–14 yrs"
+          ]
+        }
+      },
+      "specs": [
+        "7.7 oz / 260 GSM",
+        "Wide leg",
+        "Height sizes",
+        "Kids cut"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/little-wide-leg-sweats.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 5,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "mesh-studio-shorts",
+      "slug": "mesh-studio-shorts",
+      "name": "Mesh Studio Shorts",
+      "audience": "men",
+      "kind": "bottom",
+      "category": "shorts",
+      "silhouette": "shorts",
+      "tagline": "Mesh knit, drawstring waist.",
+      "description": "Lightweight mesh shorts with a drawstring waist. A warm-weather bottom for a small thigh or hip mark.",
+      "price": 3600,
+      "sizeUpcharges": {
+        "2XL": 200,
+        "3XL": 400
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#212121",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#f5f4f9",
+          "images": []
+        },
+        {
+          "name": "Sky",
+          "hex": "#8cc0de",
+          "images": []
+        },
+        {
+          "name": "Slate",
+          "hex": "#9298d3",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ],
+          "2XL": [
+            20,
+            31.5
+          ],
+          "3XL": [
+            22,
+            32
+          ]
+        }
+      },
+      "specs": [
+        "4.3 oz / 145 GSM mesh",
+        "Drawstring waist",
+        "Mesh knit",
+        "S-3XL"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/mesh-studio-shorts.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 4,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "mineral-straight-sweats",
+      "slug": "mineral-straight-sweats",
+      "name": "Mineral Straight Sweats",
+      "audience": "women",
+      "kind": "bottom",
+      "category": "sweatpants",
+      "silhouette": "pants",
+      "tagline": "Washed straight leg.",
+      "description": "Women's mineral-wash straight sweatpants. Soft fade through the leg, elastic waist, side pockets.",
+      "price": 8200,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Sky",
+          "hex": "#a3b7c0",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#2c2c2c",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#a5a5a1",
+          "images": []
+        },
+        {
+          "name": "Blush",
+          "hex": "#ecb1bd",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ]
+        }
+      },
+      "specs": [
+        "10.6 oz / 360 GSM",
+        "Straight leg",
+        "Washed finish",
+        "Womens cut"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/mineral-straight-sweats.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 3,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "mineral-zip-hoodie",
+      "slug": "mineral-zip-hoodie",
+      "name": "Mineral Zip Hoodie",
+      "audience": "women",
+      "kind": "top",
+      "category": "hoodies",
+      "silhouette": "hoodie",
+      "tagline": "Washed zip hoodie, cropped hang.",
+      "description": "A women's mineral-wash full-zip hoodie with a cropped hang and a kangaroo pocket. Soft fade, clean zipper line.",
+      "price": 8600,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Sky",
+          "hex": "#b0c2cc",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#2c2c2c",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#a5a5a1",
+          "images": []
+        },
+        {
+          "name": "Blush",
+          "hex": "#ecb1bd",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ],
+          "XL": [
+            26,
+            30,
+            36
+          ]
+        }
+      },
+      "specs": [
+        "10.6 oz / 360 GSM fleece",
+        "Full zip",
+        "Washed finish",
+        "Womens cut"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/mineral-zip-hoodie.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 2,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "mock-neck-studio-crew",
+      "slug": "mock-neck-studio-crew",
+      "name": "Mock Neck Studio Crew",
+      "audience": "women",
+      "kind": "top",
+      "category": "sweatshirts",
+      "silhouette": "crew",
+      "tagline": "Mock neck, classic crew.",
+      "description": "A women's mock-neck crewneck. Rib at the collar and hem, with enough body for a chest print.",
+      "price": 7200,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Heather Grey",
+          "hex": "#cbcccb",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#242424",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#f0f0ee",
+          "images": []
+        },
+        {
+          "name": "Blush",
+          "hex": "#fdc7ce",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ]
+        }
+      },
+      "specs": [
+        "10.3 oz / 350 GSM fleece",
+        "Mock neck",
+        "Womens cut",
+        "S-L"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/mock-neck-studio-crew.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 3,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "mock-neck-fleece-crew",
+      "slug": "mock-neck-fleece-crew",
+      "name": "Mock-Neck Fleece Crew",
+      "audience": "women",
+      "kind": "top",
+      "category": "sweatshirts",
+      "silhouette": "crew",
+      "tagline": "Mock neck, midweight fleece.",
+      "description": "A women's mock-neck crew in midweight fleece. Close through the shoulder with a clean chest for a studio mark.",
+      "price": 6400,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Heather Grey",
+          "hex": "#c2c3c3",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#2a2a2c",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#f4f2f3",
+          "images": []
+        },
+        {
+          "name": "Navy",
+          "hex": "#2b343f",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ]
+        }
+      },
+      "specs": [
+        "10.3 oz / 350 GSM fleece",
+        "Mock neck",
+        "Womens cut",
+        "S-L"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/mock-neck-fleece-crew.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 1,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "oversized-fleece-hoodie",
+      "slug": "oversized-fleece-hoodie",
+      "name": "Oversized Fleece Hoodie",
+      "audience": "men",
+      "kind": "top",
+      "category": "hoodies",
+      "silhouette": "hoodie",
+      "tagline": "Oversized fleece, kangaroo pocket.",
+      "description": "An oversized fleece hoodie with a kangaroo pocket and a clean chest. Room through the body for a studio mark.",
+      "price": 5600,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#000000",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#ffffff",
+          "images": []
+        },
+        {
+          "name": "Sand",
+          "hex": "#ede9dd",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#d9d9dd",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ],
+          "XL": [
+            26,
+            30,
+            36
+          ],
+          "2XL": [
+            28,
+            31,
+            37
+          ]
+        }
+      },
+      "specs": [
+        "10.3 oz / 350 GSM fleece",
+        "Oversized fit",
+        "Kangaroo pocket",
+        "Pullover hoodie"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/oversized-fleece-hoodie.jpg"
+      ],
+      "placements": [
+        "front",
+        "back",
+        "left-sleeve",
+        "right-sleeve"
+      ],
+      "featured": true,
+      "featuredRank": 1,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "paneled-quarter-zip",
+      "slug": "paneled-quarter-zip",
+      "name": "Paneled Quarter-Zip",
+      "audience": "women",
+      "kind": "top",
+      "category": "sweatshirts",
+      "silhouette": "crew",
+      "tagline": "Paneled quarter zip, numbered sizes.",
+      "description": "A women's paneled quarter-zip sweatshirt in numbered sizes. Athletic panels with a quiet studio finish.",
+      "price": 8600,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Olive",
+          "hex": "#4a4340",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#191b1c",
+          "images": []
+        },
+        {
+          "name": "Sand",
+          "hex": "#d7d5c7",
+          "images": []
+        },
+        {
+          "name": "Blush",
+          "hex": "#c3a8a4",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "4",
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length"
+        ],
+        "rows": {
+          "4": [
+            16,
+            24,
+            28
+          ],
+          "6": [
+            17,
+            25,
+            29
+          ],
+          "8": [
+            18,
+            26,
+            30
+          ],
+          "10": [
+            19,
+            27,
+            31
+          ],
+          "12": [
+            20,
+            28,
+            32
+          ]
+        }
+      },
+      "specs": [
+        "9.4 oz / 320 GSM",
+        "Quarter zip",
+        "Paneled",
+        "Sizes 4-12"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/paneled-quarter-zip.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 4,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "piping-fleece-hoodie",
+      "slug": "piping-fleece-hoodie",
+      "name": "Piping Fleece Hoodie",
+      "audience": "men",
+      "kind": "top",
+      "category": "hoodies",
+      "silhouette": "hoodie",
+      "tagline": "Oversized fleece, side piping.",
+      "description": "An oversized fleece hoodie with a piped side seam. Athletic without looking loud, with a clean chest for graphics.",
+      "price": 8800,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Navy",
+          "hex": "#36404b",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#1d2224",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#fafaf8",
+          "images": []
+        },
+        {
+          "name": "Wine",
+          "hex": "#49293c",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ],
+          "XL": [
+            26,
+            30,
+            36
+          ],
+          "2XL": [
+            28,
+            31,
+            37
+          ]
+        }
+      },
+      "specs": [
+        "10.2 oz / 345 GSM fleece",
+        "Oversized fit",
+        "Side piping",
+        "Kangaroo pocket"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/piping-fleece-hoodie.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 5,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "raw-edge-heavy-shorts",
+      "slug": "raw-edge-heavy-shorts",
+      "name": "Raw-Edge Heavy Shorts",
+      "audience": "unisex",
+      "kind": "bottom",
+      "category": "shorts",
+      "silhouette": "shorts",
+      "tagline": "Heavyweight cotton, raw hem.",
+      "description": "Heavyweight cotton shorts with a raw hem and a drawstring waist. Dense enough to hold shape through the day.",
+      "price": 8200,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#1b1d1c",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#d3d5d4",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#f4eac5",
+          "images": []
+        },
+        {
+          "name": "Blush",
+          "hex": "#fec2d6",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ],
+          "2XL": [
+            20,
+            31.5
+          ]
+        }
+      },
+      "specs": [
+        "12.4 oz / 420 GSM",
+        "Raw hem",
+        "Heavyweight cotton",
+        "Drawstring waist"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/raw-edge-heavy-shorts.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 2,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "straight-fleece-sweats",
+      "slug": "straight-fleece-sweats",
+      "name": "Straight Fleece Sweats",
+      "audience": "women",
+      "kind": "bottom",
+      "category": "sweatpants",
+      "silhouette": "pants",
+      "tagline": "Straight leg, midweight fleece.",
+      "description": "Women's straight-leg fleece sweatpants with a drawstring waist. Cut to sit with the mock-neck crews.",
+      "price": 6400,
+      "sizeUpcharges": {},
+      "colors": [
+        {
+          "name": "Heather Grey",
+          "hex": "#bbbbbb",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#131514",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#f5f4f0",
+          "images": []
+        },
+        {
+          "name": "Blush",
+          "hex": "#f7c5d1",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ]
+        }
+      },
+      "specs": [
+        "10.3 oz / 350 GSM fleece",
+        "Straight leg",
+        "Drawstring waist",
+        "Womens cut"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/straight-fleece-sweats.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 1,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "studio-boxy-crew",
+      "slug": "studio-boxy-crew",
+      "name": "Studio Boxy Crew",
+      "audience": "unisex",
+      "kind": "top",
+      "category": "sweatshirts",
+      "silhouette": "crew",
+      "tagline": "Boxy fleece crewneck.",
+      "description": "A boxy fleece crewneck with a wide chest and a short hang. Built for a front or back print.",
+      "price": 5600,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#1a1a1a",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#d6d5d0",
+          "images": []
+        },
+        {
+          "name": "Sand",
+          "hex": "#34221a",
+          "images": []
+        },
+        {
+          "name": "Slate",
+          "hex": "#413f39",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ],
+          "XL": [
+            26,
+            30,
+            36
+          ],
+          "2XL": [
+            28,
+            31,
+            37
+          ]
+        }
+      },
+      "specs": [
+        "10.2 oz / 345 GSM fleece",
+        "Boxy crewneck",
+        "Dropped shoulder",
+        "Ribbed hem"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/studio-boxy-crew.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 4,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "studio-boxy-hoodie",
+      "slug": "studio-boxy-hoodie",
+      "name": "Studio Boxy Hoodie",
+      "audience": "unisex",
+      "kind": "top",
+      "category": "hoodies",
+      "silhouette": "hoodie",
+      "tagline": "Boxy cut, midweight fleece.",
+      "description": "A boxy fleece hoodie with dropped shoulders. Clean panels for a studio mark on the chest or back.",
+      "price": 7200,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#202022",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#d7d7de",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#fff1da",
+          "images": []
+        },
+        {
+          "name": "Sage",
+          "hex": "#cbc3a1",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ],
+          "XL": [
+            26,
+            30,
+            36
+          ],
+          "2XL": [
+            28,
+            31,
+            37
+          ]
+        }
+      },
+      "specs": [
+        "10.3 oz / 350 GSM fleece",
+        "Boxy oversized fit",
+        "Kangaroo pocket",
+        "Dropped shoulder"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/studio-boxy-hoodie.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 2,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "studio-fleece-crew",
+      "slug": "studio-fleece-crew",
+      "name": "Studio Fleece Crew",
+      "audience": "unisex",
+      "kind": "top",
+      "category": "sweatshirts",
+      "silhouette": "crew",
+      "tagline": "Midweight fleece crewneck.",
+      "description": "A fleece crewneck with rib at the collar, cuffs and hem. A clean chest for a studio graphic.",
+      "price": 6400,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#151515",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#ffffff",
+          "images": []
+        },
+        {
+          "name": "Sand",
+          "hex": "#ede9dd",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#b8b5ba",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ],
+          "XL": [
+            26,
+            30,
+            36
+          ],
+          "2XL": [
+            28,
+            31,
+            37
+          ]
+        }
+      },
+      "specs": [
+        "10.3 oz / 350 GSM fleece",
+        "Crewneck",
+        "Ribbed cuffs",
+        "Midweight"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/studio-fleece-crew.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 3,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "studio-oversized-hoodie",
+      "slug": "studio-oversized-hoodie",
+      "name": "Studio Oversized Hoodie",
+      "audience": "unisex",
+      "kind": "top",
+      "category": "hoodies",
+      "silhouette": "hoodie",
+      "tagline": "Oversized fleece, kangaroo pocket.",
+      "description": "An oversized fleece hoodie with a kangaroo pocket and a clean chest. Room through the body for a studio mark.",
+      "price": 5600,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#1b1b1b",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#ffffff",
+          "images": []
+        },
+        {
+          "name": "Sand",
+          "hex": "#ede9dd",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#d9d9dd",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ],
+          "XL": [
+            26,
+            30,
+            36
+          ],
+          "2XL": [
+            28,
+            31,
+            37
+          ]
+        }
+      },
+      "specs": [
+        "10.3 oz / 350 GSM fleece",
+        "Oversized fit",
+        "Kangaroo pocket",
+        "Pullover hoodie"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/studio-oversized-hoodie.jpg"
+      ],
+      "placements": [
+        "front",
+        "back",
+        "left-sleeve",
+        "right-sleeve"
+      ],
+      "featured": true,
+      "featuredRank": 1,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "studio-performance-shorts",
+      "slug": "studio-performance-shorts",
+      "name": "Studio Performance Shorts",
+      "audience": "men",
+      "kind": "bottom",
+      "category": "shorts",
+      "silhouette": "shorts",
+      "tagline": "Regular fit, performance short.",
+      "description": "Regular-fit performance shorts with a clean thigh for a small mark. The warm-weather bottom in the men set.",
+      "price": 4400,
+      "sizeUpcharges": {
+        "2XL": 200,
+        "3XL": 400
+      },
+      "colors": [
+        {
+          "name": "Slate",
+          "hex": "#87898d",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#1c1a20",
+          "images": []
+        },
+        {
+          "name": "Olive",
+          "hex": "#495543",
+          "images": []
+        },
+        {
+          "name": "Navy",
+          "hex": "#41647a",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ],
+          "2XL": [
+            20,
+            31.5
+          ],
+          "3XL": [
+            22,
+            32
+          ]
+        }
+      },
+      "specs": [
+        "3.5 oz / 120 GSM",
+        "Regular fit",
+        "Performance short",
+        "M-3XL"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/studio-performance-shorts.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 5,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "studio-piping-hoodie",
+      "slug": "studio-piping-hoodie",
+      "name": "Studio Piping Hoodie",
+      "audience": "unisex",
+      "kind": "top",
+      "category": "hoodies",
+      "silhouette": "hoodie",
+      "tagline": "Oversized fleece, side piping.",
+      "description": "An oversized fleece hoodie with a piped side seam. Athletic without looking loud, with a clean chest for graphics.",
+      "price": 8800,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#1b2023",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#fafaf8",
+          "images": []
+        },
+        {
+          "name": "Wine",
+          "hex": "#49293c",
+          "images": []
+        },
+        {
+          "name": "Navy",
+          "hex": "#36404b",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Chest width",
+          "Body length",
+          "Sleeve"
+        ],
+        "rows": {
+          "S": [
+            20,
+            27,
+            33
+          ],
+          "M": [
+            22,
+            28,
+            34
+          ],
+          "L": [
+            24,
+            29,
+            35
+          ],
+          "XL": [
+            26,
+            30,
+            36
+          ],
+          "2XL": [
+            28,
+            31,
+            37
+          ]
+        }
+      },
+      "specs": [
+        "10.2 oz / 345 GSM fleece",
+        "Oversized fit",
+        "Side piping",
+        "Kangaroo pocket"
+      ],
+      "care": "Machine wash cold, inside out. Tumble dry low.",
+      "images": [
+        "/assets/apparel/studio-piping-hoodie.jpg"
+      ],
+      "placements": [
+        "front",
+        "back"
+      ],
+      "featured": true,
+      "featuredRank": 5,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "washed-barrel-sweats",
+      "slug": "washed-barrel-sweats",
+      "name": "Washed Barrel Sweats",
+      "audience": "men",
+      "kind": "bottom",
+      "category": "sweatpants",
+      "silhouette": "pants",
+      "tagline": "Barrel leg, washed fleece.",
+      "description": "Washed fleece sweatpants with a barrel leg and a drawstring waist. Cut to pair with the washed hoodies.",
+      "price": 8200,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Stone",
+          "hex": "#a9a8a3",
+          "images": []
+        },
+        {
+          "name": "Ink",
+          "hex": "#222224",
+          "images": []
+        },
+        {
+          "name": "Sage",
+          "hex": "#97c2ae",
+          "images": []
+        },
+        {
+          "name": "Sky",
+          "hex": "#93b8d6",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ],
+          "2XL": [
+            20,
+            31.5
+          ]
+        }
+      },
+      "specs": [
+        "11.5 oz / 390 GSM fleece",
+        "Barrel leg",
+        "Drawstring waist",
+        "Washed finish"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/washed-barrel-sweats.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 3,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "washed-cotton-shorts",
+      "slug": "washed-cotton-shorts",
+      "name": "Washed Cotton Shorts",
+      "audience": "unisex",
+      "kind": "bottom",
+      "category": "shorts",
+      "silhouette": "shorts",
+      "tagline": "Washed cotton, drawstring waist.",
+      "description": "Washed cotton shorts with a soft fade through the fabric. A warm-weather bottom for a small thigh mark.",
+      "price": 6400,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#252525",
+          "images": []
+        },
+        {
+          "name": "Sand",
+          "hex": "#e0d5cd",
+          "images": []
+        },
+        {
+          "name": "Bone",
+          "hex": "#efe7b7",
+          "images": []
+        },
+        {
+          "name": "Blush",
+          "hex": "#f4d7da",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ],
+          "2XL": [
+            20,
+            31.5
+          ]
+        }
+      },
+      "specs": [
+        "10.6 oz / 360 GSM",
+        "Washed cotton",
+        "Drawstring waist",
+        "Relaxed cut"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/washed-cotton-shorts.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 4,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    },
+    {
+      "id": "washed-fleece-shorts",
+      "slug": "washed-fleece-shorts",
+      "name": "Washed Fleece Shorts",
+      "audience": "unisex",
+      "kind": "bottom",
+      "category": "shorts",
+      "silhouette": "shorts",
+      "tagline": "Washed fleece, drawstring waist.",
+      "description": "Washed fleece shorts with a lived-in finish. Cut to pair with the studio fleece tops.",
+      "price": 6400,
+      "sizeUpcharges": {
+        "2XL": 200
+      },
+      "colors": [
+        {
+          "name": "Ink",
+          "hex": "#3c3e3d",
+          "images": []
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#cfcfcc",
+          "images": []
+        },
+        {
+          "name": "Sky",
+          "hex": "#5d6774",
+          "images": []
+        },
+        {
+          "name": "Olive",
+          "hex": "#175643",
+          "images": []
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "sizeGuide": {
+        "unit": "in",
+        "columns": [
+          "Waist",
+          "Inseam"
+        ],
+        "rows": {
+          "S": [
+            14,
+            29
+          ],
+          "M": [
+            15.5,
+            30
+          ],
+          "L": [
+            17,
+            30.5
+          ],
+          "XL": [
+            18.5,
+            31
+          ],
+          "2XL": [
+            20,
+            31.5
+          ]
+        }
+      },
+      "specs": [
+        "10.5 oz / 355 GSM fleece",
+        "Washed finish",
+        "Drawstring waist",
+        "Side pockets"
+      ],
+      "care": "Machine wash cold. Tumble dry low.",
+      "images": [
+        "/assets/apparel/washed-fleece-shorts.jpg"
+      ],
+      "placements": [
+        "front"
+      ],
+      "featured": true,
+      "featuredRank": 3,
+      "customizable": true,
+      "placeholder": false,
+      "sortOrder": 0
+    }
+  ],
+  "shipping": {
+    "flat": 800,
+    "freeOver": 15000
+  }
+}
