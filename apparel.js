@@ -50,8 +50,6 @@
     longsleeve: '<path d="M128 70 L168 46 Q200 76 232 46 L272 70 L322 116 L358 392 L318 400 L282 178 L282 424 L118 424 L118 178 L82 400 L42 392 L78 116 Z"/>',
     crew: '<path d="M124 72 L166 48 Q200 74 234 48 L276 72 L326 118 L360 384 L320 394 L286 182 L286 410 L114 410 L114 182 L80 394 L40 384 L74 118 Z"/><rect x="114" y="400" width="172" height="26" rx="3" opacity=".82"/>',
     hoodie: '<path d="M124 80 L160 60 L240 60 L276 80 L326 124 L360 390 L320 400 L286 186 L286 410 L114 410 L114 186 L80 400 L40 390 L74 124 Z"/><path d="M150 72 Q200 0 250 72 Q236 118 200 124 Q164 118 150 72 Z" opacity=".9"/><path d="M146 300 L254 300 L272 372 L128 372 Z" opacity=".82"/><rect x="114" y="400" width="172" height="26" rx="3" opacity=".82"/>',
-    cap: '<path d="M96 268 Q96 128 200 122 Q304 128 304 268 Z"/><path d="M84 262 Q210 236 368 284 Q340 314 206 300 Q124 294 84 278 Z" opacity=".85"/><circle cx="200" cy="124" r="7" opacity=".7"/>',
-    beanie: '<path d="M112 300 Q112 124 200 118 Q288 124 288 300 Z"/><rect x="100" y="292" width="200" height="76" rx="10" opacity=".85"/>',
   };
   function luminance(hex) {
     const n = parseInt(hex.slice(1), 16);
@@ -59,7 +57,7 @@
   }
   function garmentSvg(type, hex, label) {
     const light = luminance(hex) > 0.6;
-    const mark = type === "cap" ? [200, 220] : type === "beanie" ? [200, 336] : [200, 196];
+    const mark = [200, 196];
     return `<svg class="garment-art" viewBox="0 0 400 480" role="img" aria-label="${esc(label)}">
       <g fill="${esc(hex)}" stroke="${light ? "rgba(30,30,30,.22)" : "rgba(255,255,255,.08)"}" stroke-width="1.5" stroke-linejoin="round">${SHAPES[type] || SHAPES.tee}</g>
       <text x="${mark[0]}" y="${mark[1]}" text-anchor="middle" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="22" letter-spacing="3" fill="${light ? "#1e1e1e" : "#fefff8"}" opacity=".72">BFCS</text>

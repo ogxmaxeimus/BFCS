@@ -6,12 +6,11 @@ export const CATEGORIES = [
   { id: "sweatshirts", name: "Sweatshirts" },
   { id: "hoodies", name: "Hoodies" },
   { id: "kids", name: "Kids' Apparel" },
-  { id: "headwear", name: "Headwear" },
   { id: "custom", name: "Custom Apparel" },
 ];
 export const CATEGORY_IDS = CATEGORIES.map((c) => c.id);
 export const PLACEMENTS = ["front", "back", "left-sleeve", "right-sleeve"];
-export const SILHOUETTES = ["tee", "longsleeve", "crew", "hoodie", "cap", "beanie"];
+export const SILHOUETTES = ["tee", "longsleeve", "crew", "hoodie"];
 
 const ADULT_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
 const KIDS_SIZES = ["2T", "3T", "4T", "Youth S", "Youth M", "Youth L", "Youth XL"];
@@ -116,30 +115,6 @@ export const SEED = [
       care: "Machine wash cold. Tumble dry low.", placements: ["front", "back"],
     },
     supplier: { supplierProductId: "", unitCost: 850, sizeCostUpcharges: {} },
-  },
-  {
-    product: {
-      id: "six-panel-cap", slug: "six-panel-cap", name: "Six-Panel Cap",
-      category: "headwear", silhouette: "cap", price: 3600, sizeUpcharges: {},
-      tagline: "Unstructured cotton twill.",
-      description: "A low-profile, unstructured six-panel cap in washed cotton twill with an adjustable strap.",
-      colors: [INK, BONE, OLIVE], sizes: ["One Size"], sizeGuide: { unit: "in", columns: ["Circumference"], rows: { "One Size": ["21.5–23.5 (adjustable)"] } },
-      specs: ["100% cotton twill", "Unstructured, low profile", "Adjustable strap closure", "Embroidered finish"],
-      care: "Spot clean only.", placements: ["front"],
-    },
-    supplier: { supplierProductId: "", unitCost: 1100, sizeCostUpcharges: {} },
-  },
-  {
-    product: {
-      id: "rib-knit-beanie", slug: "rib-knit-beanie", name: "Rib-Knit Beanie",
-      category: "headwear", silhouette: "beanie", price: 3000, sizeUpcharges: {},
-      tagline: "Fold-over cuff, fine rib.",
-      description: "A close-fitting fine rib beanie with a deep fold-over cuff, finished with a woven studio label.",
-      colors: [INK, HEATHER, STUDIO_BLUE], sizes: ["One Size"], sizeGuide: { unit: "in", columns: ["Length (cuff folded)"], rows: { "One Size": [9] } },
-      specs: ["100% acrylic rib knit", "Fold-over cuff", "One size fits most"],
-      care: "Hand wash cold. Lay flat to dry.", placements: ["front"],
-    },
-    supplier: { supplierProductId: "", unitCost: 800, sizeCostUpcharges: {} },
   },
 ].map(({ product, supplier }) => ({
   product: { active: true, customizable: true, placeholder: true, images: [], sortOrder: 0, featured: false, ...product },
