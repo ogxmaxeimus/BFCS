@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { SEED, assertPublicIsStudioNamed, featuredCatalogComplete, publicCatalogBody, resolveCatalog, toPublic, unitCost, unitPrice } from "../netlify/lib/apparel/catalog.mjs";
+import { MAX_PER_CATEGORY, SEASONAL_CATEGORY_IDS, SEED, assertPublicIsStudioNamed, featuredCatalogComplete, publicCatalogBody, resolveCatalog, toPublic, unitCost, unitPrice } from "../netlify/lib/apparel/catalog.mjs";
 import { buildPacket } from "../netlify/lib/apparel/fulfillment.mjs";
 import { evaluateDiscount } from "../netlify/lib/apparel/pricing.mjs";
 
@@ -18,9 +18,8 @@ test("public product serializer never includes supplier or cost fields", () => {
 });
 
 test("size upcharges apply to retail price and cost", () => {
-  const hoodie = SEED.find((s) => s.product.id === "studio-oversized-hoodie");
-  assert.equal(unitPrice(hoodie.product, "M"), 4100);
-  assert.equal(unitPrice(hoodie.product, "2XL"), 4300);
+  const hoodie = SEED.find((s) => s.supplier.supplierProductId === "R00286" && s.product.audience === "unisex");
+  assert.equal(unitPrice(hoodie.product, "2XL"), unitPrice(hoodie.product, "M") + 200);
   assert.equal(unitCost(hoodie.supplier, "2XL"), 1492 + 200);
   assert.equal(unitCost(null, "M"), null);
 });
@@ -54,56 +53,68 @@ test("seed products include a local studio-named garment photo", () => {
   }
 });
 
-test("seed private SKUs follow the current most-popular seasonal blanks", () => {
-  const skus = (audience, kind) => SEED
-    .filter((s) => s.product.audience === audience && s.product.kind === kind)
-    .sort((a, b) => a.product.featuredRank - b.product.featuredRank)
-    .map((s) => s.supplier.supplierProductId);
-  assert.deepEqual(skus("men", "top"), ["RT0061", "R00155", "MT0066", "RT0081", "RW0046"]);
-  assert.deepEqual(skus("men", "bottom"), ["UB0076", "RU0077", "UB0089", "RK0033", "R00201"]);
-  assert.deepEqual(skus("unisex", "top"), ["R00286", "RU0118", "R00368", "UT0044", "UT0316"]);
-  assert.deepEqual(skus("unisex", "bottom"), ["UB0085", "UB0071", "UB0051", "RK0011", "RK0049"]);
-  assert.deepEqual(skus("women", "top"), ["WW0004", "WT0226", "WT0326", "WT0211", "WT0345"]);
-  assert.deepEqual(skus("women", "bottom"), ["WB0133", "WB0134", "WK0009", "WB0141", "WK0010"]);
-  assert.deepEqual(skus("kids", "top"), ["KW0002", "KW0001", "KT0004", "KT0007", "KT0005"]);
-  assert.deepEqual(skus("kids", "bottom"), ["KK0004", "KK0003", "KK0002", "KB0005"]);
-  const all = SEED.map((s) => s.supplier.supplierProductId);
-  assert.equal(new Set(all).size, all.length, "a blank appears more than once");
-});
+const group = (audience, category) => SEED
+  .filter((s) => s.product.audience === audience && s.product.category === category)
+  .sort((a, b) => a.product.featuredRank - b.product.featuredRank);
 
-test("catalog is seasonal: only hoodies, sweatshirts, long sleeves and sweatpants", () => {
-  for (const { product } of SEED) {
-    if (product.kind === "top") {
-      assert.ok(["hoodies", "sweatshirts", "long-sleeve"].includes(product.category), `${product.id} is not a seasonal top`);
-      assert.ok(["hoodie", "crew", "longsleeve"].includes(product.silhouette), `${product.id} silhouette ${product.silhouette}`);
-    } else {
-      assert.equal(product.category, "sweatpants", `${product.id} is not sweatpants`);
-      assert.equal(product.silhouette, "pants");
-    }
-    assert.ok(!/\b(tee|t-shirt|shorts?|jacket|legging|tank|jeans?|polo)\b/i.test(product.name), `${product.id} name is off-season`);
+test("heavyweight crewneck is the #1 sweatshirt for men, women and unisex", () => {
+  for (const audience of ["men", "women", "unisex"]) {
+    const [first] = group(audience, "sweatshirts");
+    assert.equal(first.supplier.supplierProductId, "RW0029");
+    assert.equal(first.product.name, "Heavyweight Studio Sweatshirt");
+    assert.equal(first.product.featuredRank, 1);
   }
-  const ids = publicCatalogBody().categories.map((c) => c.id);
-  assert.deepEqual(ids, ["long-sleeve", "sweatshirts", "hoodies", "sweatpants", "custom"]);
+  const rw = group("unisex", "sweatshirts")[0].product;
+  assert.equal(rw.colors[0].name, "Forest");
+  const body = publicCatalogBody();
+  const menDefault = body.products.filter((p) => p.audience === "men" && p.category === body.categories[0].id)
+    .sort((a, b) => a.featuredRank - b.featuredRank);
+  assert.equal(menDefault[0].name, "Heavyweight Studio Sweatshirt");
 });
 
-test("each audience has five featured tops and five featured bottoms", () => {
-  const audiences = ["men", "women", "unisex", "kids"];
-  for (const audience of audiences) {
-    for (const kind of ["top", "bottom"]) {
-      const slots = SEED.filter((s) => s.product.audience === audience && s.product.kind === kind && s.product.featured)
-        .map((s) => s.product);
-      // Only four genuine kids sweatpants exist in the seasonal range.
-      const expected = audience === "kids" && kind === "bottom" ? 4 : 5;
-      assert.equal(slots.length, expected, `${audience} ${kind} has ${slots.length} featured slots`);
-      const ranks = slots.map((p) => p.featuredRank).sort((a, b) => a - b);
-      assert.deepEqual(ranks, Array.from({ length: expected }, (_, i) => i + 1), `${audience} ${kind} ranks ${ranks}`);
+test("each audience has up to 20 ranked bestsellers per seasonal category", () => {
+  const expected = {
+    men: { sweatshirts: 20, hoodies: 20, "long-sleeve": 20, sweatpants: 20 },
+    women: { sweatshirts: 20, hoodies: 20, "long-sleeve": 20, sweatpants: 20 },
+    unisex: { sweatshirts: 20, hoodies: 20, "long-sleeve": 20, sweatpants: 20 },
+    // Only real kids blanks are listed.
+    kids: { sweatshirts: 1, hoodies: 1, "long-sleeve": 4, sweatpants: 4 },
+  };
+  for (const [audience, cats] of Object.entries(expected)) {
+    for (const category of SEASONAL_CATEGORY_IDS) {
+      const list = group(audience, category);
+      assert.equal(list.length, cats[category], `${audience} ${category}`);
+      assert.ok(list.length <= MAX_PER_CATEGORY);
+      assert.deepEqual(list.map((s) => s.product.featuredRank), list.map((_, i) => i + 1), `${audience} ${category} ranks`);
+      const blanks = list.map((s) => s.supplier.supplierProductId);
+      assert.equal(new Set(blanks).size, blanks.length, `${audience} ${category} repeats a blank`);
     }
   }
   const ids = SEED.map((s) => s.product.id);
   assert.equal(new Set(ids).size, ids.length);
+  const images = new Map();
+  for (const { product, supplier } of SEED) {
+    const prev = images.get(supplier.supplierProductId);
+    if (prev) assert.equal(product.images[0], prev, `${supplier.supplierProductId} should reuse one photo`);
+    images.set(supplier.supplierProductId, product.images[0]);
+  }
+});
+
+test("catalog is seasonal: only hoodies, sweatshirts, long sleeves and sweatpants", () => {
   for (const { product } of SEED) {
-    assert.ok(["men", "women", "unisex", "kids"].includes(product.audience), `${product.id} missing audience`);
-    assert.ok(["top", "bottom"].includes(product.kind), `${product.id} missing kind`);
+    assert.ok(SEASONAL_CATEGORY_IDS.includes(product.category), `${product.id} is ${product.category}`);
+    const silhouette = { sweatshirts: "crew", hoodies: "hoodie", "long-sleeve": "longsleeve", sweatpants: "pants" }[product.category];
+    assert.equal(product.silhouette, silhouette);
+    assert.equal(product.kind, product.category === "sweatpants" ? "bottom" : "top");
+    assert.ok(!/\b(tee|t-shirt|shorts?|jacket|legging|tank|jeans?|polo)\b/i.test(product.name), `${product.id} name is off-season`);
+    assert.ok(/^(Foundry|Atelier|Studio|Little|Heavyweight Studio) /.test(product.name), `${product.id} lacks a studio name`);
+  }
+  assert.deepEqual(publicCatalogBody().categories.map((c) => c.id), ["sweatshirts", "hoodies", "long-sleeve", "sweatpants", "custom"]);
+});
+
+test("kids lists only real kids blanks", () => {
+  for (const { product, supplier } of SEED.filter((s) => s.product.audience === "kids")) {
+    assert.ok(/^K/.test(supplier.supplierProductId), `${product.id} is not a kids blank`);
   }
 });
 
@@ -121,12 +132,10 @@ test("resolveCatalog ignores stale blobs that lack audience or kind", () => {
   assert.equal(list.length, SEED.length);
   assert.ok(featuredCatalogComplete(list));
   assert.ok(list.every((p) => p.audience && p.kind && p.active));
-  assert.ok(list.some((p) => p.id === "studio-oversized-hoodie"));
+  assert.ok(list.some((p) => p.id === "heavyweight-studio-sweatshirt"));
   assert.ok(!list.some((p) => p.id === "atelier-long-sleeve"));
-  const menTops = list.filter((p) => p.audience === "men" && p.kind === "top" && p.featured);
-  const menBottoms = list.filter((p) => p.audience === "men" && p.kind === "bottom" && p.featured);
-  assert.equal(menTops.length, 5);
-  assert.equal(menBottoms.length, 5);
+  assert.equal(list.filter((p) => p.audience === "men" && p.category === "hoodies" && p.featured).length, 20);
+  assert.equal(list.filter((p) => p.audience === "men" && p.category === "sweatpants" && p.featured).length, 20);
 });
 
 test("resolveCatalog keeps seed featured slots when blobs unpublish or strip fields", () => {
@@ -137,11 +146,12 @@ test("resolveCatalog keeps seed featured slots when blobs unpublish or strip fie
     featuredRank: 0,
     audience: "kids",
     kind: "bottom",
+    category: "sweatpants",
   }));
   const list = resolveCatalog(unpublished);
   assert.ok(featuredCatalogComplete(list));
   assert.ok(list.every((p) => p.active && p.featured));
-  assert.equal(list.filter((p) => p.audience === "men" && p.kind === "top" && p.featured).length, 5);
+  assert.equal(list.filter((p) => p.audience === "men" && p.category === "sweatshirts" && p.featured).length, 20);
   assert.deepEqual(resolveCatalog(null).map((p) => p.id), list.map((p) => p.id));
 });
 
@@ -169,7 +179,7 @@ test("resolveCatalog overlays matching seed ids and keeps seed featured slots", 
     audience: "men", kind: "top", category: "hoodies", featured: true, featuredRank: 1, sortOrder: 0,
   };
   const list = resolveCatalog([
-    { ...hoodie, name: "Edited Hoodie", price: 9900, featured: false, featuredRank: 99, audience: "kids", kind: "bottom" },
+    { ...hoodie, name: "Edited Hoodie", price: 9900, featured: false, featuredRank: 99, audience: "kids", kind: "bottom", category: "sweatpants" },
     extra,
   ]);
   const edited = list.find((p) => p.id === "studio-oversized-hoodie");
@@ -179,9 +189,10 @@ test("resolveCatalog overlays matching seed ids and keeps seed featured slots", 
   assert.equal(edited.featuredRank, 1);
   assert.equal(edited.audience, "unisex");
   assert.equal(edited.kind, "top");
+  assert.equal(edited.category, "hoodies");
   assert.ok(!list.some((p) => p.id === "halyard-performance-hoodie"));
   assert.ok(list.some((p) => p.id === "studio-boxy-hoodie"));
-  assert.equal(list.filter((p) => p.audience === "men" && p.kind === "top" && p.featured).length, 5);
+  assert.equal(list.filter((p) => p.audience === "men" && p.category === "hoodies" && p.featured).length, 20);
 });
 
 test("supplier packet carries mapping and ship-to but no pricing", () => {
@@ -195,7 +206,7 @@ test("supplier packet carries mapping and ship-to but no pricing", () => {
 });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SUPPLIER_TERMS = ["tapstitch", ...SEED.flatMap((s) => [s.supplier.supplierProductId, s.supplier.supplierSku]).map((w) => w.toLowerCase())];
+const SUPPLIER_TERMS = ["tapstitch", ...SEED.flatMap((s) => [s.supplier.supplierProductId, s.supplier.supplierSku, s.supplier.supplierTitle]).map((w) => w.toLowerCase())];
 
 test("customer-served apparel files never mention the fulfillment partner or its SKUs", () => {
   const files = [
