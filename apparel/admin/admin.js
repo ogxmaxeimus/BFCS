@@ -91,14 +91,14 @@
         <div class="admin-cols">
           <div>
             <h3>Items</h3>
-            <table class="admin-table"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Cost</th><th>Supplier ID / SKU</th></tr></thead><tbody>
+            <table class="admin-table"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Cost</th><th>Partner ID / SKU</th></tr></thead><tbody>
             ${o.items.map((l, i) => { const c = o.costSnapshot?.[i] || {}; return `<tr><td>${esc(l.name)}<br /><small>${esc(l.color)} / ${esc(l.size)}</small></td><td>${l.qty}</td><td>${usd(l.unitPrice)}</td><td>${usd(c.unitCost)}</td><td><small>${esc(c.supplierProductId || "not mapped")}<br />${esc(c.supplierSku || "")}</small></td></tr>`; }).join("")}
             </tbody></table>
             <dl class="admin-dl">
               <div><dt>Merchandise (after discount)</dt><dd>${usd(revenue)}</dd></div>
               <div><dt>Shipping charged</dt><dd>${usd(o.shipping)}</dd></div>
               <div><dt>Tax</dt><dd>${usd(o.tax)}</dd></div>
-              <div><dt>Supplier cost${missingCost ? " (incomplete)" : ""}</dt><dd>${usd(cost)}</dd></div>
+              <div><dt>Partner cost${missingCost ? " (incomplete)" : ""}</dt><dd>${usd(cost)}</dd></div>
               <div><dt>Gross profit (excl. shipping, fees)</dt><dd>${usd(revenue - cost)}</dd></div>
               ${o.discountCode ? `<div><dt>Discount code</dt><dd>${esc(o.discountCode)}</dd></div>` : ""}
             </dl>
@@ -117,7 +117,7 @@
           <label>Carrier<input name="carrier" value="${esc(t.carrier || "")}" placeholder="USPS, UPS…" /></label>
           <label>Tracking number<input name="trackingNumber" value="${esc(t.number || "")}" /></label>
           <label>Tracking URL<input name="trackingUrl" value="${esc(t.url || "")}" placeholder="https://" /></label>
-          <label>Supplier order reference<input name="supplierReference" value="${esc(o.fulfillment?.reference || "")}" /></label>
+          <label>Fulfillment partner order reference<input name="supplierReference" value="${esc(o.fulfillment?.reference || "")}" /></label>
           <label class="span-2">Internal notes<textarea name="notes" rows="2">${esc(o.notes || "")}</textarea></label>
         </div>
         <div class="admin-actions"><button class="btn btn-primary" data-save-order>Save</button></div>
@@ -125,10 +125,10 @@
         <h3>Fulfillment &middot; <span class="admin-muted">${esc(o.fulfillment?.status || "unsubmitted")}${o.fulfillment?.submittedAt ? ` ${esc(when(o.fulfillment.submittedAt))}` : ""}</span></h3>
         <pre class="admin-pre" data-packet>${esc(JSON.stringify(o.packet, null, 2))}</pre>
         <div class="admin-actions">
-          <button class="btn btn-ghost" data-copy-packet>Copy supplier packet</button>
+          <button class="btn btn-ghost" data-copy-packet>Copy fulfillment packet</button>
           ${o.fulfillment?.status === "submitted"
             ? `<button class="btn btn-ghost" data-reset-fulfillment>Reset submission</button>`
-            : `<button class="btn btn-primary" data-fulfill ${["paid", "in_production"].includes(o.status) ? "" : "disabled"}>Mark submitted to supplier</button>`}
+            : `<button class="btn btn-primary" data-fulfill ${["paid", "in_production"].includes(o.status) ? "" : "disabled"}>Mark submitted to fulfillment partner</button>`}
         </div>
         <details class="admin-history"><summary>History</summary><ul>${(o.history || []).map((h) => `<li>${esc(when(h.at))} — ${esc(h.event)}</li>`).join("")}</ul></details>
       </div>
@@ -153,13 +153,13 @@
       return toast("Packet copied.");
     }
     if (e.target.closest("[data-fulfill]")) {
-      if (!confirm("Confirm this order has been placed with the supplier? This can only be recorded once.")) return;
+      if (!confirm("Confirm this order has been placed with the fulfillment partner? This can only be recorded once.")) return;
       await send(`orders/${id}/fulfill`, "POST", { reference: f("supplierReference") });
       toast("Recorded as submitted.");
       return renderOrders();
     }
     if (e.target.closest("[data-reset-fulfillment]")) {
-      if (!confirm("Reset the fulfillment submission? Only do this if the supplier order was canceled.")) return;
+      if (!confirm("Reset the fulfillment submission? Only do this if the fulfillment partner order was canceled.")) return;
       await send(`orders/${id}/reset-fulfillment`, "POST");
       return renderOrders();
     }
@@ -269,9 +269,9 @@
       <div class="admin-bar"><h2>Products</h2><div class="admin-actions">
         <button class="btn btn-ghost" data-seed>${data.usingSeed ? "Save catalog so you can edit it" : "Reload built-in catalog"}</button>
         <button class="btn btn-primary" data-new-product>New product</button></div></div>
-      ${data.usingSeed ? '<p class="apparel-notice">The storefront is using the built-in catalog. Save it here to edit products, photography and supplier mapping. Reloading the built-in catalog overwrites these studio garments.</p>' : '<p class="apparel-notice">Reload built-in catalog replaces the studio garments and removes the retired “Essential Tee” listing. Other products you added are left as they are.</p>'}
+      ${data.usingSeed ? '<p class="apparel-notice">The storefront is using the built-in catalog. Save it here to edit products, photography and fulfillment partner mapping. Reloading the built-in catalog overwrites these studio garments.</p>' : '<p class="apparel-notice">Reload built-in catalog replaces the studio garments and removes the retired “Essential Tee” listing. Other products you added are left as they are.</p>'}
       <table class="admin-table admin-products">
-        <thead><tr><th>Product</th><th>Category</th><th>Status</th><th>Retail</th><th>Cost</th><th>Margin</th><th>Supplier mapping</th><th></th></tr></thead>
+        <thead><tr><th>Product</th><th>Category</th><th>Status</th><th>Retail</th><th>Cost</th><th>Margin</th><th>Partner mapping</th><th></th></tr></thead>
         <tbody>${data.products.map(({ product: p, supplier: s, margins }) => {
           const m = margins[Math.min(2, margins.length - 1)] || {};
           return `<tr>
@@ -306,7 +306,7 @@
   }
 
   function openEditor(row) {
-    const p = row?.product || { active: false, customizable: true, colors: [{ name: "Ink", hex: "#1e1e1e", images: [] }], sizes: ["S", "M", "L", "XL", "2XL"], placements: ["front", "back"], images: [], specs: [], silhouette: "tee", category: "t-shirts", audience: "unisex", kind: "top", price: 0 };
+    const p = row?.product || { active: false, customizable: true, colors: [{ name: "Ink", hex: "#1e1e1e", images: [] }], sizes: ["S", "M", "L", "XL", "2XL"], placements: ["front", "back"], images: [], specs: [], silhouette: "longsleeve", category: "long-sleeve", audience: "unisex", kind: "top", price: 0 };
     const s = row?.supplier || {};
     const g = p.sizeGuide || { unit: "in", columns: [], rows: {} };
     const ed = $("[data-editor]");
@@ -353,17 +353,17 @@
           <input type="file" accept="image/jpeg,image/png,image/webp" multiple data-upload="general" />
         </label>
 
-        <h3>Supplier mapping (private — never sent to the storefront)</h3>
+        <h3>Fulfillment partner mapping (private — never sent to the storefront)</h3>
         <div class="admin-form-grid">
-          <label>Supplier name<input name="supplierName" value="${esc(s.supplierName || "")}" /></label>
-          <label>Supplier product ID<input name="supplierProductId" value="${esc(s.supplierProductId || "")}" /></label>
-          <label>Default supplier SKU<input name="supplierSku" value="${esc(s.supplierSku || "")}" /></label>
-          <label>Supplier product URL (admin reference)<input name="supplierUrl" value="${esc(s.supplierUrl || "")}" placeholder="https://" /></label>
+          <label>Fulfillment partner<input name="supplierName" value="${esc(s.supplierName || "")}" /></label>
+          <label>Partner product ID<input name="supplierProductId" value="${esc(s.supplierProductId || "")}" /></label>
+          <label>Default partner SKU<input name="supplierSku" value="${esc(s.supplierSku || "")}" /></label>
+          <label>Partner product URL (admin reference)<input name="supplierUrl" value="${esc(s.supplierUrl || "")}" placeholder="https://" /></label>
           <label>Base unit cost ($)<input name="unitCost" inputmode="decimal" value="${dollars(s.unitCost)}" /></label>
           <label>Print / decoration cost per unit ($)<input name="printCost" inputmode="decimal" value="${dollars(s.printCost)}" /></label>
           <label>Size cost upcharges ($, 2XL=1.50)<textarea name="sizeCostUpcharges" rows="3">${esc(kv(s.sizeCostUpcharges, dollars))}</textarea></label>
           <label>Variant SKUs (Color/Size=SKU)<textarea name="variantSkus" rows="3">${esc(kv(s.variantSkus))}</textarea></label>
-          <label class="span-2">Supplier notes<textarea name="supplierNotes" rows="2">${esc(s.notes || "")}</textarea></label>
+          <label class="span-2">Partner notes<textarea name="supplierNotes" rows="2">${esc(s.notes || "")}</textarea></label>
         </div>
         <div class="admin-margins" data-margins></div>
 

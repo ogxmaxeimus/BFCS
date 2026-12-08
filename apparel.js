@@ -28,6 +28,9 @@
       products.some((p) => p && p.featured && p.audience === audience && p.kind === kind)
     ));
   }
+  const SEASONAL_CATS = ["sweatshirts", "hoodies", "long-sleeve", "sweatpants"];
+  const PER_CATEGORY = 20;
+  const isSeasonal = (p) => p && SEASONAL_CATS.includes(p.category);
   async function seedCatalog() {
     const res = await fetch("/assets/apparel/catalog.json", { headers: { Accept: "application/json" } });
     if (!res.ok) throw new Error("Catalog unavailable.");
@@ -131,7 +134,9 @@
       grid.innerHTML = `<p class="apparel-empty">${esc(data?.error || "Something went wrong. Please try again.")}</p>`;
       return;
     }
-    const { categories, products, shipping } = data;
+    const { shipping } = data;
+    const categories = (data.categories || []).filter((c) => c.id === "custom" || SEASONAL_CATS.includes(c.id));
+    const products = (data.products || []).filter(isSeasonal);
     const audiences = data.audiences || [
       { id: "men", name: "Men" }, { id: "women", name: "Women" },
       { id: "unisex", name: "Unisex" }, { id: "kids", name: "Kids" },
@@ -148,15 +153,6 @@
       .concat(present.map((c) => `<button type="button" class="apparel-filter" data-cat="${esc(c.id)}">${esc(c.name)}</button>`)).join("");
 
     const catName = (id) => categories.find((c) => c.id === id)?.name || "";
-    const kindName = (k) => (k === "bottom" ? "Bottoms" : "Tops");
-    const TOP_CATS = ["t-shirts", "long-sleeve", "sweatshirts", "hoodies"];
-    const BOTTOM_CATS = ["sweatpants", "shorts"];
-    function inferredKind(p) {
-      if (p.kind === "top" || p.kind === "bottom") return p.kind;
-      if (BOTTOM_CATS.includes(p.category)) return "bottom";
-      if (TOP_CATS.includes(p.category)) return "top";
-      return "";
-    }
     function poolFor(audience) {
       const tagged = products.filter((p) => p.audience === audience);
       if (tagged.length) return tagged;
@@ -191,18 +187,12 @@
           pool = products;
         }
       }
-      if (cat !== "all") pool = pool.filter((p) => p.category === cat);
-      const groups = ["top", "bottom"].map((kind) => {
-        let list = pool.filter((p) => inferredKind(p) === kind);
-        if (cat === "all") {
-          const featured = list.filter((p) => p.featured).sort((a, b) => (a.featuredRank || 99) - (b.featuredRank || 99)).slice(0, 5);
-          list = featured.length ? featured : list.slice().sort((a, b) => a.name.localeCompare(b.name)).slice(0, 5);
-        } else {
-          list = list.slice().sort((a, b) => (a.featuredRank || 99) - (b.featuredRank || 99) || a.name.localeCompare(b.name));
-        }
+      const byRank = (x, y) => (x.featuredRank || 99) - (y.featuredRank || 99) || x.name.localeCompare(y.name);
+      const groups = SEASONAL_CATS.filter((c) => cat === "all" || c === cat).map((category) => {
+        const list = pool.filter((p) => p.category === category).sort(byRank).slice(0, PER_CATEGORY);
         if (!list.length) return "";
-        return `<section class="apparel-kind" aria-labelledby="kind-${kind}">
-          <h3 id="kind-${kind}" class="apparel-kind-title">${kindName(kind)}</h3>
+        return `<section class="apparel-kind" aria-labelledby="cat-${category}">
+          <h3 id="cat-${category}" class="apparel-kind-title">${esc(catName(category))}</h3>
           <div class="apparel-grid">${list.map((p, i) => card(p, i)).join("")}</div>
         </section>`;
       }).filter(Boolean);
@@ -540,7 +530,7 @@
 
     try {
       ({ products } = await api("/api/apparel/products"));
-      products = products.filter((p) => p.customizable)
+      products = products.filter((p) => p.customizable && isSeasonal(p))
         .sort((a, b) => (a.audience || "").localeCompare(b.audience || "") || (a.kind || "").localeCompare(b.kind || "") || a.name.localeCompare(b.name));
     } catch (e) {
       garmentsEl.innerHTML = `<p class="apparel-empty">${esc(e.message)}</p>`;
