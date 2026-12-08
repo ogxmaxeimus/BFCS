@@ -46,9 +46,9 @@ function sanitizeProduct(p) {
   return {
     id, slug: slugify(p.slug || id), name,
     audience: AUDIENCE_IDS.includes(p.audience) ? p.audience : "unisex",
-    kind: KIND_IDS.includes(p.kind) ? p.kind : (p.category === "shorts" || p.category === "sweatpants" ? "bottom" : "top"),
+    kind: KIND_IDS.includes(p.kind) ? p.kind : (p.category === "sweatpants" ? "bottom" : "top"),
     category: p.category,
-    silhouette: SILHOUETTES.includes(p.silhouette) ? p.silhouette : "tee",
+    silhouette: SILHOUETTES.includes(p.silhouette) ? p.silhouette : "crew",
     tagline: cleanText(p.tagline, 160),
     description: cleanText(p.description, 3000),
     price: cents(p.price),

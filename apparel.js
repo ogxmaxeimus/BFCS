@@ -28,6 +28,8 @@
       products.some((p) => p && p.featured && p.audience === audience && p.kind === kind)
     ));
   }
+  const SEASONAL_CATS = ["long-sleeve", "sweatshirts", "hoodies", "sweatpants"];
+  const isSeasonal = (p) => p && SEASONAL_CATS.includes(p.category);
   async function seedCatalog() {
     const res = await fetch("/assets/apparel/catalog.json", { headers: { Accept: "application/json" } });
     if (!res.ok) throw new Error("Catalog unavailable.");
@@ -131,7 +133,9 @@
       grid.innerHTML = `<p class="apparel-empty">${esc(data?.error || "Something went wrong. Please try again.")}</p>`;
       return;
     }
-    const { categories, products, shipping } = data;
+    const { shipping } = data;
+    const categories = (data.categories || []).filter((c) => c.id === "custom" || SEASONAL_CATS.includes(c.id));
+    const products = (data.products || []).filter(isSeasonal);
     const audiences = data.audiences || [
       { id: "men", name: "Men" }, { id: "women", name: "Women" },
       { id: "unisex", name: "Unisex" }, { id: "kids", name: "Kids" },
@@ -149,8 +153,8 @@
 
     const catName = (id) => categories.find((c) => c.id === id)?.name || "";
     const kindName = (k) => (k === "bottom" ? "Bottoms" : "Tops");
-    const TOP_CATS = ["t-shirts", "long-sleeve", "sweatshirts", "hoodies"];
-    const BOTTOM_CATS = ["sweatpants", "shorts"];
+    const TOP_CATS = ["long-sleeve", "sweatshirts", "hoodies"];
+    const BOTTOM_CATS = ["sweatpants"];
     function inferredKind(p) {
       if (p.kind === "top" || p.kind === "bottom") return p.kind;
       if (BOTTOM_CATS.includes(p.category)) return "bottom";
@@ -540,7 +544,7 @@
 
     try {
       ({ products } = await api("/api/apparel/products"));
-      products = products.filter((p) => p.customizable)
+      products = products.filter((p) => p.customizable && isSeasonal(p))
         .sort((a, b) => (a.audience || "").localeCompare(b.audience || "") || (a.kind || "").localeCompare(b.kind || "") || a.name.localeCompare(b.name));
     } catch (e) {
       garmentsEl.innerHTML = `<p class="apparel-empty">${esc(e.message)}</p>`;
