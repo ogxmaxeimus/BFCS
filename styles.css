@@ -345,51 +345,52 @@ a { color: inherit; text-decoration: none; }
   opacity: 1;
 }
 .menu-rail {
-  width: clamp(100px, 14vw, 160px);
-  aspect-ratio: 0.8;
+  /* Landscape frame that matches the 3:2 work images, so each one sits fully inside it */
+  position: relative;
+  width: clamp(190px, 19vw, 270px);
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  clip-path: inset(2px);
+  contain: paint;
 }
 .menu-rail-track {
-  display: flex;
-  flex-direction: column;
-  animation: menuRail 14s steps(7) infinite;
+  position: absolute;
+  inset: 0;
 }
 
-.menu-rail picture,
 .home-work picture {
   display: block;
   width: 100%;
   height: 100%;
 }
-.menu-rail picture { aspect-ratio: 0.8; flex-shrink: 0; }
 
-.menu-rail img,
-.menu-rail picture,
-.menu-rail-spacer {
-  width: 100%;
-  aspect-ratio: 0.8;
+/* Frames are stacked and shown one at a time, so a neighbor can never peek into the frame */
+.menu-rail picture {
+  position: absolute;
+  inset: 0;
   display: block;
-  flex-shrink: 0;
-}
-.menu-rail img {
-  object-fit: cover;
-  filter: saturate(0);
-  width: 100%;
-  height: 100%;
-}
-.menu-rail picture img {
-  object-fit: cover;
-  filter: saturate(0);
-  width: 100%;
-  height: 100%;
-}
-.menu-rail-spacer {
   visibility: hidden;
-  pointer-events: none;
+  animation: menuRail 12s steps(1, end) infinite;
+  animation-play-state: paused;
 }
+.menu-rail picture:nth-of-type(1) { visibility: visible; animation-delay: 0s; }
+.menu-rail picture:nth-of-type(2) { animation-delay: 2s; }
+.menu-rail picture:nth-of-type(3) { animation-delay: 4s; }
+.menu-rail picture:nth-of-type(4) { animation-delay: 6s; }
+.menu-rail picture:nth-of-type(5) { animation-delay: 8s; }
+.menu-rail picture:nth-of-type(6) { animation-delay: 10s; }
+.site-menu.is-open .menu-rail picture { animation-play-state: running; }
+.menu-rail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0);
+}
+.menu-rail-spacer { display: none; }
 @keyframes menuRail {
-  to { transform: translateY(-100%); }
+  0% { visibility: visible; }
+  16.666%, 100% { visibility: hidden; }
 }
 
 .menu-bottom {
@@ -403,6 +404,8 @@ a { color: inherit; text-decoration: none; }
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
+  /* clip (not hidden) so focusing a title cannot scroll the strip natively */
+  overflow: clip;
   contain: paint;
   isolation: isolate;
   padding: 0;
@@ -1499,7 +1502,7 @@ body.modal-open { overflow: hidden; }
   }
   .menu-col-right { display: none; }
   .menu-rail {
-    width: clamp(72px, 22vw, 110px);
+    width: clamp(120px, 38vw, 168px);
   }
   .menu-bottom {
     position: relative;
@@ -1557,4 +1560,8 @@ body.modal-open { overflow: hidden; }
   }
   .site-nav { mix-blend-mode: normal; color: var(--text); }
   .nav-write { border-color: var(--line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-rail picture { animation: none; }
 }
