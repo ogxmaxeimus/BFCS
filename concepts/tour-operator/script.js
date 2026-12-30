@@ -91,9 +91,11 @@
     const s = stops[i].getBoundingClientRect();
     return s.left - r.left;
   };
+  // Knob and fill move with transforms only, so dragging never triggers layout.
   const placeKnob = (x) => {
-    knob.style.left = x + "px";
-    fill.style.width = x + "px";
+    const w = track.clientWidth || 1;
+    knob.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+    fill.style.transform = `scaleX(${Math.min(1, Math.max(0, x / w)).toFixed(4)})`;
   };
   const setStage = (i, { fromDrag = false } = {}) => {
     i = Math.max(0, Math.min(STAGES.length - 1, i));

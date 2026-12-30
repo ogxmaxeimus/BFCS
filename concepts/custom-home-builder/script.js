@@ -20,8 +20,14 @@
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
+          // Cards further along a horizontal track are off screen sideways.
+          // Reveal the whole row together so none is blank when scrolled to.
+          const row = entry.target.closest("[data-track]");
+          const group = row ? $$("[data-reveal]", row) : [entry.target];
+          group.forEach((el) => {
+            el.classList.add("is-in");
+            io.unobserve(el);
+          });
         });
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }

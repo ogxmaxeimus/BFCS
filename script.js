@@ -3,27 +3,32 @@ document.querySelectorAll("[data-year]").forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
 
-// Ambient mouse light: updates --mx / --my for body::before spotlight
+// Ambient mouse light: a fixed glow moved with a transform. Only its own
+// layer is composited per move, so the page never restyles or repaints.
 (function initAmbientLight() {
-  const rootEl = document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  rootEl.style.setProperty("--mx", "50%");
-  rootEl.style.setProperty("--my", "32%");
+  if (reduceMotion.matches || !document.body) return;
+
+  const layer = document.createElement("div");
+  layer.className = "ambient-light";
+  layer.setAttribute("aria-hidden", "true");
+  const glow = document.createElement("span");
+  glow.className = "ambient-light__glow";
+  layer.appendChild(glow);
+  document.body.prepend(layer);
+  document.documentElement.classList.add("has-ambient-light");
 
   let raf = 0;
-  let nextX = 50;
-  let nextY = 32;
+  let nextX = 0;
+  let nextY = 0;
 
   const onMove = (e) => {
     if (reduceMotion.matches) return;
-    const w = window.innerWidth || 1;
-    const h = window.innerHeight || 1;
-    nextX = (e.clientX / w) * 100;
-    nextY = (e.clientY / h) * 100;
+    nextX = e.clientX;
+    nextY = e.clientY;
     if (raf) return;
     raf = requestAnimationFrame(() => {
-      rootEl.style.setProperty("--mx", `${nextX.toFixed(2)}%`);
-      rootEl.style.setProperty("--my", `${nextY.toFixed(2)}%`);
+      glow.style.transform = `translate3d(${nextX.toFixed(1)}px, ${nextY.toFixed(1)}px, 0)`;
       raf = 0;
     });
   };
@@ -51,6 +56,21 @@ themeBtn?.addEventListener("click", () => {
   }
 });
 
+// Scroll lock for the menu and the case study modal. The width of the page
+// scrollbar is handed to CSS so hiding it does not nudge the layout sideways.
+function setScrollLock(className, locked) {
+  const rootEl = document.documentElement;
+  if (locked) {
+    const gap = window.innerWidth - rootEl.clientWidth;
+    rootEl.style.setProperty("--scrollbar-comp", `${Math.max(0, gap)}px`);
+  }
+  rootEl.classList.toggle(className, locked);
+  document.body.classList.toggle(className, locked);
+  if (!locked && !rootEl.classList.contains("menu-open") && !rootEl.classList.contains("modal-open")) {
+    rootEl.style.removeProperty("--scrollbar-comp");
+  }
+}
+
 // Fullscreen menu
 const menu = document.getElementById("siteMenu");
 const menuToggle = document.getElementById("menuToggle");
@@ -59,19 +79,25 @@ const menuInner = menu?.querySelector(".menu-inner");
 const menuBottom = menu?.querySelector(".menu-bottom");
 const menuBottomTrack = menu?.querySelector(".menu-bottom-track");
 const menuReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-/* jamarea.com uses expo.out (~cubic-bezier(0.19,1,0.22,1)) at ~0.5–1.25s.
-   Lower lerp = longer, softer settle (closer to their text-hover 1.25s feel). */
-const MENU_BOTTOM_LERP = 0.048;
+/* Time constant (ms) of the strip easing. The strip eases toward its target
+   a little every frame, so it follows the pointer without snapping. */
+const MENU_BOTTOM_EASE_MS = 190;
 let menuBottomCurrentX = 0;
 let menuBottomTargetX = 0;
 let menuBottomRaf = 0;
+let menuBottomLastT = 0;
+let menuBottomMetrics = null;
+let menuBottomPointerX = null;
+let menuBottomHoverPage = null;
+let menuBottomDrag = null;
+let menuBottomSuppressClick = false;
 let menuUnderlineEl = null;
 let menuUnderlineIndex = null;
 
 /**
  * Uniformly scale the content-sized menu composition to fit the viewport.
  * Absolute centering (left/top 50% + translate -50%) keeps the unit on-page.
- * Horizontal motion stays inside `.menu-bottom` only — never widens the page.
+ * Horizontal motion stays inside `.menu-bottom` only and never widens the page.
  */
 function menuIsMobileLayout() {
   return window.matchMedia("(max-width: 720px)").matches;
@@ -80,7 +106,7 @@ function menuIsMobileLayout() {
 function fitMenuToViewport() {
   if (!menu || !menuPanel || !menuInner) return;
 
-  // Mobile uses a normal document flow stack — clear desktop fit inline styles.
+  // Mobile uses a normal document flow stack, so clear desktop fit inline styles.
   if (menuIsMobileLayout()) {
     menuInner.style.setProperty("--menu-scale", "1");
     menuInner.style.top = "";
@@ -89,6 +115,7 @@ function fitMenuToViewport() {
       menuBottom.style.width = "";
       menuBottom.style.minWidth = "";
     }
+    menuBottomMetrics = null;
     resetMenuBottomScroll(true);
     return;
   }
@@ -119,8 +146,10 @@ function fitMenuToViewport() {
   scale = Math.floor(scale * 1000) / 1000;
   menuInner.style.setProperty("--menu-scale", String(scale));
 
-  // Fit only — do not auto-scroll to `.is-current` (that stuck the strip on reopen).
-  // Open / mouseleave own the left-edge reset.
+  // The strip width or label sizes may have changed: remeasure and keep the
+  // current offset inside the new limits.
+  measureMenuBottom();
+  setMenuBottomX(menuBottomTargetX, true);
 }
 
 function scheduleMenuFit() {
@@ -130,36 +159,72 @@ function scheduleMenuFit() {
   });
 }
 
+/* The strip pans on every desktop-layout viewport, whatever the input device.
+   The stacked mobile layout shows all titles and scrolls natively instead. */
 function menuBottomCanScroll() {
-  return Boolean(
-    menuBottom &&
-      menuBottomTrack &&
-      window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 721px)").matches
-  );
+  return Boolean(menuBottom && menuBottomTrack && !menuIsMobileLayout());
+}
+
+/* Cache the strip geometry so pointer moves and animation frames never read layout. */
+function measureMenuBottom() {
+  if (!menuBottom || !menuBottomTrack) {
+    menuBottomMetrics = null;
+    return null;
+  }
+  menuBottomMetrics = {
+    left: menuBottom.getBoundingClientRect().left,
+    bw: menuBottom.clientWidth,
+    tw: menuBottomTrack.scrollWidth,
+    pages: [...menuBottomTrack.querySelectorAll(".menu-page")].map((el) => ({
+      el,
+      left: el.offsetLeft,
+      right: el.offsetLeft + el.offsetWidth,
+    })),
+  };
+  return menuBottomMetrics;
 }
 
 function menuBottomClampX(x) {
-  if (!menuBottom || !menuBottomTrack) return 0;
-  const bw = menuBottom.clientWidth;
-  const tw = menuBottomTrack.scrollWidth;
-  if (bw < 8 || tw < 8) return 0;
+  const m = menuBottomMetrics || measureMenuBottom();
+  if (!m || m.bw < 8 || m.tw < 8) return 0;
   // maxX = 0 (full left); minX = bw - tw (full right / last item flush).
-  const minX = Math.min(0, bw - tw);
-  const maxX = 0;
-  return Math.min(maxX, Math.max(minX, x));
+  const minX = Math.min(0, m.bw - m.tw);
+  if (!Number.isFinite(x)) return 0;
+  return Math.min(0, Math.max(minX, x));
 }
 
-function tickMenuBottomScroll() {
+function writeMenuBottomX() {
+  menuBottomTrack.style.setProperty("--menu-bottom-x", `${menuBottomCurrentX.toFixed(2)}px`);
+}
+
+/* While a mouse rests on the strip the labels slide underneath it, so the
+   hovered title is worked out from the pointer position on every frame. */
+function syncMenuBottomHover() {
+  const m = menuBottomMetrics;
+  if (menuBottomPointerX === null || !m) return;
+  const trackX = menuBottomPointerX - m.left - menuBottomCurrentX;
+  const hit = m.pages.find((p) => trackX >= p.left && trackX <= p.right);
+  if (!hit || hit.el === menuBottomHoverPage) return;
+  menuBottomHoverPage = hit.el;
+  placeMenuUnderline(hit.el, false);
+}
+
+function tickMenuBottomScroll(now) {
   menuBottomRaf = 0;
   if (!menuBottomTrack) return;
+  const dt = Math.min(Math.max(now - menuBottomLastT, 0), 64);
+  menuBottomLastT = now;
   const diff = menuBottomTargetX - menuBottomCurrentX;
   if (Math.abs(diff) < 0.2) {
     menuBottomCurrentX = menuBottomTargetX;
-    menuBottomTrack.style.setProperty("--menu-bottom-x", `${menuBottomCurrentX}px`);
+    writeMenuBottomX();
+    syncMenuBottomHover();
     return;
   }
-  menuBottomCurrentX += diff * MENU_BOTTOM_LERP;
-  menuBottomTrack.style.setProperty("--menu-bottom-x", `${menuBottomCurrentX}px`);
+  // Frame-rate independent easing toward the target.
+  menuBottomCurrentX += diff * (1 - Math.exp(-dt / MENU_BOTTOM_EASE_MS));
+  writeMenuBottomX();
+  syncMenuBottomHover();
   menuBottomRaf = requestAnimationFrame(tickMenuBottomScroll);
 }
 
@@ -173,14 +238,34 @@ function setMenuBottomX(x, instant) {
       menuBottomRaf = 0;
     }
     menuBottomCurrentX = clamped;
-    menuBottomTrack.style.setProperty("--menu-bottom-x", `${clamped}px`);
+    writeMenuBottomX();
+    syncMenuBottomHover();
     return;
   }
-  if (!menuBottomRaf) menuBottomRaf = requestAnimationFrame(tickMenuBottomScroll);
+  if (!menuBottomRaf) {
+    menuBottomLastT = performance.now();
+    menuBottomRaf = requestAnimationFrame(tickMenuBottomScroll);
+  }
 }
 
 function resetMenuBottomScroll(instant) {
   setMenuBottomX(0, instant);
+}
+
+/* Map the pointer position across the strip to the full travel of the track:
+   left edge shows the first title, right edge shows the last one, and every
+   point in between follows the pointer in both directions. A small margin at
+   each end lets the first and last titles settle before the strip edge. */
+function panMenuBottomToPointer(clientX) {
+  const m = menuBottomMetrics || measureMenuBottom();
+  if (!m || m.tw <= m.bw) {
+    setMenuBottomX(0, false);
+    return;
+  }
+  const edge = Math.min(m.bw * 0.12, 160);
+  const span = Math.max(m.bw - edge * 2, 1);
+  const t = Math.min(1, Math.max(0, (clientX - m.left - edge) / span));
+  setMenuBottomX(t * (m.bw - m.tw), false);
 }
 
 function ensureMenuUnderlineEl() {
@@ -192,7 +277,7 @@ function ensureMenuUnderlineEl() {
 }
 
 function placeMenuUnderline(page, leaving) {
-  if (!menuBottomTrack || menuReduceMotion) return;
+  if (!menuBottomTrack) return;
   const el = ensureMenuUnderlineEl();
   if (!el) return;
 
@@ -206,7 +291,8 @@ function placeMenuUnderline(page, leaving) {
     menuBottomTrack.querySelector(".menu-page .menu-underline");
   if (!slot) return;
 
-  const first = el.isConnected ? el.getBoundingClientRect() : null;
+  const animate = !menuReduceMotion && !menuIsMobileLayout();
+  const first = animate && el.isConnected ? el.getBoundingClientRect() : null;
   slot.appendChild(el);
   el.style.transition = "none";
   el.style.transform = "none";
@@ -215,7 +301,8 @@ function placeMenuUnderline(page, leaving) {
   el.style.top = "0";
 
   if (!first || leaving === undefined) {
-    menuUnderlineIndex = index >= 0 ? index : menuUnderlineIndex;
+    if (leaving) menuUnderlineIndex = null;
+    else menuUnderlineIndex = index >= 0 ? index : menuUnderlineIndex;
     return;
   }
 
@@ -229,41 +316,27 @@ function placeMenuUnderline(page, leaving) {
   menuUnderlineIndex = leaving ? null : index;
 }
 
+/* Keyboard focus: bring the focused title fully into the strip. */
 function focusMenuBottomPage(page, instant) {
   if (!menuBottomCanScroll() || !page) return;
-  const bw = menuBottom.clientWidth;
-  const tw = menuBottomTrack.scrollWidth;
-  if (bw < 8 || tw < 8) return;
+  const m = measureMenuBottom();
+  if (!m || m.bw < 8 || m.tw < 8) return;
 
   const pad = 16;
   const pageLeft = page.offsetLeft;
   const pageWidth = page.offsetWidth;
   const pageRight = pageLeft + pageWidth;
-  const pageCenter = pageLeft + pageWidth / 2;
 
-  const pages = [...menuBottomTrack.querySelectorAll(".menu-page")];
-  const isLast = pages[pages.length - 1] === page;
-
-  // Last title (“Start a Project”): flush the track end so the full phrase shows.
-  if (isLast && tw > bw) {
-    setMenuBottomX(bw - tw, instant);
-  } else {
-    // Prefer centering the hovered title in the strip.
-    let x = bw / 2 - pageCenter;
-
+  // Prefer centering the focused title in the strip.
+  let x = m.bw / 2 - (pageLeft + pageWidth / 2);
+  if (pageWidth <= m.bw - pad * 2) {
     // Keep the full label in view when it fits.
-    if (pageWidth <= bw - pad * 2) {
-      const minXForPage = bw - pad - pageRight;
-      const maxXForPage = pad - pageLeft;
-      x = Math.min(maxXForPage, Math.max(minXForPage, x));
-    } else {
-      // Label wider than strip: pin its start into view.
-      x = pad - pageLeft;
-    }
-
-    setMenuBottomX(x, instant);
+    x = Math.min(pad - pageLeft, Math.max(m.bw - pad - pageRight, x));
+  } else {
+    // Label wider than strip: pin its start into view.
+    x = pad - pageLeft;
   }
-
+  setMenuBottomX(x, instant);
   placeMenuUnderline(page, false);
 }
 
@@ -275,17 +348,100 @@ function initMenuBottomScroll() {
   if (current) placeMenuUnderline(current);
 
   menuBottomTrack.querySelectorAll(".menu-page").forEach((page) => {
-    page.addEventListener("mouseenter", () => focusMenuBottomPage(page, false));
-    page.addEventListener("focus", () => focusMenuBottomPage(page, false));
+    page.addEventListener("focus", () => {
+      if (page.matches(":focus-visible")) focusMenuBottomPage(page, false);
+    });
   });
 
-  // Leave the strip → return to the left edge (Home), not the current page.
-  menuBottom.addEventListener("mouseleave", () => {
+  // Browsers without overflow: clip scroll the strip natively when a title
+  // takes focus, which would stack on top of the transform. Undo that.
+  menuBottom.addEventListener("scroll", () => {
+    if (menuBottomCanScroll() && menuBottom.scrollLeft) menuBottom.scrollLeft = 0;
+  });
+
+  // Mouse: the strip follows the pointer.
+  menuBottom.addEventListener(
+    "pointermove",
+    (e) => {
+      if (!menuBottomCanScroll()) return;
+      if (e.pointerType === "mouse") {
+        menuBottomPointerX = e.clientX;
+        panMenuBottomToPointer(e.clientX);
+        syncMenuBottomHover();
+        return;
+      }
+      // Touch and pen: drag the strip directly.
+      if (!menuBottomDrag || menuBottomDrag.id !== e.pointerId) return;
+      const dx = e.clientX - menuBottomDrag.startX;
+      if (!menuBottomDrag.moved && Math.abs(dx) < 6) return;
+      menuBottomDrag.moved = true;
+      setMenuBottomX(menuBottomDrag.startTarget + dx, true);
+    },
+    { passive: true }
+  );
+
+  menuBottom.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.pointerType === "mouse" || !menuBottomCanScroll()) return;
+      measureMenuBottom();
+      menuBottomDrag = { id: e.pointerId, startX: e.clientX, startTarget: menuBottomCurrentX, moved: false };
+    },
+    { passive: true }
+  );
+
+  const endMenuBottomDrag = (e) => {
+    if (!menuBottomDrag || menuBottomDrag.id !== e.pointerId) return;
+    // A drag must not also follow the link under the finger.
+    if (menuBottomDrag.moved) {
+      menuBottomSuppressClick = true;
+      setTimeout(() => {
+        menuBottomSuppressClick = false;
+      }, 350);
+    }
+    menuBottomDrag = null;
+  };
+  menuBottom.addEventListener("pointerup", endMenuBottomDrag, { passive: true });
+  menuBottom.addEventListener("pointercancel", endMenuBottomDrag, { passive: true });
+  menuBottom.addEventListener(
+    "click",
+    (e) => {
+      if (!menuBottomSuppressClick) return;
+      menuBottomSuppressClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    },
+    true
+  );
+
+  // Leave the strip: return to the left edge (Home), not the current page.
+  menuBottom.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    menuBottomPointerX = null;
+    menuBottomHoverPage = null;
+    if (!menuBottomCanScroll()) return;
     resetMenuBottomScroll(false);
     const home = menuBottomTrack.querySelector(".menu-page[data-menu-page='home']") ||
       menuBottomTrack.querySelector(".menu-page.is-current");
     if (home) placeMenuUnderline(home, true);
   });
+
+  // Trackpad and mouse wheel: scroll the strip from anywhere on the open menu.
+  menuPanel?.addEventListener(
+    "wheel",
+    (e) => {
+      if (!menuBottomCanScroll() || e.ctrlKey) return;
+      const m = menuBottomMetrics || measureMenuBottom();
+      if (!m || m.tw <= m.bw) return;
+      let delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (e.deltaMode === 1) delta *= 32;
+      else if (e.deltaMode === 2) delta *= m.bw;
+      if (!delta) return;
+      e.preventDefault();
+      setMenuBottomX(menuBottomTargetX - delta, false);
+    },
+    { passive: false }
+  );
 }
 
 function openMenu() {
@@ -293,8 +449,11 @@ function openMenu() {
   menu.classList.add("is-open");
   menu.setAttribute("aria-hidden", "false");
   menuToggle.setAttribute("aria-expanded", "true");
-  document.documentElement.classList.add("menu-open");
-  document.body.classList.add("menu-open");
+  setScrollLock("menu-open", true);
+  menuBottomPointerX = null;
+  menuBottomHoverPage = null;
+  menuBottomDrag = null;
+  measureMenuBottom();
   resetMenuBottomScroll(true);
   const current =
     menuBottomTrack?.querySelector(".menu-page.is-current") ||
@@ -302,23 +461,17 @@ function openMenu() {
   if (current) placeMenuUnderline(current);
   scheduleMenuFit();
 }
+/* Layout is left untouched on close so the panel slides away as it stands.
+   The next open resets the strip and refits the composition. */
 function closeMenu() {
   if (!menu || !menuToggle) return;
   menu.classList.remove("is-open");
   menu.setAttribute("aria-hidden", "true");
   menuToggle.setAttribute("aria-expanded", "false");
-  document.documentElement.classList.remove("menu-open");
-  document.body.classList.remove("menu-open");
-  menuInner?.style.setProperty("--menu-scale", "1");
-  if (menuInner) {
-    menuInner.style.top = "";
-    menuInner.style.transform = "";
-  }
-  if (menuBottom) {
-    menuBottom.style.width = "";
-    menuBottom.style.minWidth = "";
-  }
-  resetMenuBottomScroll(true);
+  setScrollLock("menu-open", false);
+  menuBottomPointerX = null;
+  menuBottomHoverPage = null;
+  menuBottomDrag = null;
 }
 menuToggle?.addEventListener("click", () => {
   if (menu?.classList.contains("is-open")) closeMenu();
@@ -329,9 +482,18 @@ menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu?.classList.contains("is-open")) closeMenu();
 });
-window.addEventListener("resize", () => {
-  if (menu?.classList.contains("is-open")) scheduleMenuFit();
-});
+let menuResizeRaf = 0;
+window.addEventListener(
+  "resize",
+  () => {
+    if (!menu?.classList.contains("is-open") || menuResizeRaf) return;
+    menuResizeRaf = requestAnimationFrame(() => {
+      menuResizeRaf = 0;
+      scheduleMenuFit();
+    });
+  },
+  { passive: true }
+);
 if (document.fonts?.ready) {
   document.fonts.ready.then(() => {
     if (menu?.classList.contains("is-open")) scheduleMenuFit();
@@ -594,11 +756,22 @@ form?.addEventListener("submit", async (e) => {
 });
 
 // Scroll reveal
+// The stagger delay is only for the entrance. It is cleared afterwards so it
+// cannot hold back later transitions on the same element.
+function markRevealed(el) {
+  if (el.classList.contains("in")) return;
+  el.classList.add("in");
+  const clear = () => {
+    el.style.transitionDelay = "";
+  };
+  const delay = parseFloat(el.style.transitionDelay) || 0;
+  setTimeout(clear, delay + 800);
+}
 const io = new IntersectionObserver(
   (entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) {
-        e.target.classList.add("in");
+        markRevealed(e.target);
         io.unobserve(e.target);
       }
     });
@@ -610,12 +783,14 @@ document.querySelectorAll(".reveal").forEach((el, i) => {
   io.observe(el);
 });
 function revealInView() {
-  document.querySelectorAll(".reveal:not(.in)").forEach((el) => {
+  const vh = window.innerHeight;
+  const due = [...document.querySelectorAll(".reveal:not(.in)")].filter((el) => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight - 40 && rect.bottom > 0) {
-      el.classList.add("in");
-      io.unobserve(el);
-    }
+    return rect.top < vh - 40 && rect.bottom > 0;
+  });
+  due.forEach((el) => {
+    markRevealed(el);
+    io.unobserve(el);
   });
 }
 revealInView();
@@ -823,7 +998,7 @@ function openCaseStudy(id) {
   lastFocused = document.activeElement;
   caseModal.classList.add("open");
   caseModal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("modal-open");
+  setScrollLock("modal-open", true);
   caseModal.querySelector(".case-modal-close")?.focus();
   caseModal.querySelector(".case-modal-scroll").scrollTop = 0;
   syncCaseStudyDeepLink(id);
@@ -833,7 +1008,7 @@ function closeCaseStudy() {
   if (!caseModal) return;
   caseModal.classList.remove("open");
   caseModal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("modal-open");
+  setScrollLock("modal-open", false);
   if (getProjectDeepLinkId()) syncCaseStudyDeepLink(null);
   if (lastFocused) lastFocused.focus();
 }

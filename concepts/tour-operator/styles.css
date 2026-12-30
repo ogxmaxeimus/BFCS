@@ -128,9 +128,9 @@ p { margin: 0; }
 .route__track { position: relative; padding-top: 12px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: 8px; }
 .route__track.is-dragging { cursor: grabbing; }
 .route__line { position: absolute; left: 0; right: 0; top: 24px; height: 2px; background: rgba(239,232,218,0.22); }
-.route__fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); }
-.route__knob { position: absolute; top: 13px; left: 0; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--bone); box-shadow: 0 0 0 7px rgba(242,165,65,0.35); pointer-events: none; }
-.route__track:not(.is-dragging) .route__fill, .route__track:not(.is-dragging) .route__knob { transition: width 0.55s var(--ease), left 0.55s var(--ease); }
+.route__fill { position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left center; will-change: transform; }
+.route__knob { position: absolute; top: 13px; left: 0; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--bone); box-shadow: 0 0 0 7px rgba(242,165,65,0.35); pointer-events: none; will-change: transform; }
+.route__track:not(.is-dragging) .route__fill, .route__track:not(.is-dragging) .route__knob { transition: transform 0.55s var(--ease); }
 .route__stops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .route__stops li { position: relative; padding-top: 30px; min-width: 0; }
 .route__stops li::before { content: ""; position: absolute; top: 7px; left: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; border: 2px solid rgba(239,232,218,0.6); background: var(--ink); }

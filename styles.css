@@ -86,6 +86,41 @@ body::before {
     transparent 70%
   );
 }
+/* With JS the glow is its own composited layer that follows the pointer.
+   body::before above stays as the static fallback. */
+.has-ambient-light body::before { display: none; }
+.ambient-light {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.ambient-light__glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 96vmax;
+  height: 84vmax;
+  margin: -42vmax 0 0 -48vmax;
+  background: radial-gradient(
+    ellipse closest-side,
+    rgba(var(--accent-rgb), 0.13) 0%,
+    rgba(var(--accent-rgb), 0.05) 38%,
+    transparent 68%
+  );
+  transform: translate3d(50vw, 32vh, 0);
+  will-change: transform;
+}
+[data-theme="dark"] .ambient-light__glow {
+  background: radial-gradient(
+    ellipse closest-side,
+    rgba(120, 175, 220, 0.11) 0%,
+    rgba(var(--accent-rgb), 0.06) 40%,
+    transparent 70%
+  );
+}
 main,
 .site-footer {
   position: relative;
@@ -112,6 +147,11 @@ body.menu-open {
   overflow: hidden;
   overscroll-behavior: none;
 }
+/* Fill the space the hidden page scrollbar leaves, so nothing jumps sideways */
+html.menu-open body,
+html.modal-open body { padding-right: var(--scrollbar-comp, 0px); }
+html.menu-open .site-nav,
+html.modal-open .site-nav { right: var(--scrollbar-comp, 0px); }
 
 h1, h2, h3, h4, .price, .step-no, .service-num,
 .home-brand-name, .home-brand-line, .home-flipper-title,
@@ -185,10 +225,13 @@ a { color: inherit; text-decoration: none; }
   overscroll-behavior: none;
   pointer-events: none;
   visibility: hidden;
+  /* Stay rendered until the panel has finished sliding away */
+  transition: visibility 0s linear 0.85s;
 }
 .site-menu.is-open {
   pointer-events: auto;
   visibility: visible;
+  transition-delay: 0s;
 }
 .menu-layer {
   position: absolute;
@@ -209,6 +252,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--paper);
   transform: translate3d(0, 100%, 0);
   transition: transform 0.85s var(--ease-out);
+  will-change: transform;
   overflow: hidden;
   contain: paint;
 }
@@ -345,51 +389,52 @@ a { color: inherit; text-decoration: none; }
   opacity: 1;
 }
 .menu-rail {
-  width: clamp(100px, 14vw, 160px);
-  aspect-ratio: 0.8;
+  /* Landscape frame that matches the 3:2 work images, so each one sits fully inside it */
+  position: relative;
+  width: clamp(190px, 19vw, 270px);
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  clip-path: inset(2px);
+  contain: paint;
 }
 .menu-rail-track {
-  display: flex;
-  flex-direction: column;
-  animation: menuRail 14s steps(7) infinite;
+  position: absolute;
+  inset: 0;
 }
 
-.menu-rail picture,
 .home-work picture {
   display: block;
   width: 100%;
   height: 100%;
 }
-.menu-rail picture { aspect-ratio: 0.8; flex-shrink: 0; }
 
-.menu-rail img,
-.menu-rail picture,
-.menu-rail-spacer {
-  width: 100%;
-  aspect-ratio: 0.8;
+/* Frames are stacked and shown one at a time, so a neighbor can never peek into the frame */
+.menu-rail picture {
+  position: absolute;
+  inset: 0;
   display: block;
-  flex-shrink: 0;
-}
-.menu-rail img {
-  object-fit: cover;
-  filter: saturate(0);
-  width: 100%;
-  height: 100%;
-}
-.menu-rail picture img {
-  object-fit: cover;
-  filter: saturate(0);
-  width: 100%;
-  height: 100%;
-}
-.menu-rail-spacer {
   visibility: hidden;
-  pointer-events: none;
+  animation: menuRail 12s steps(1, end) infinite;
+  animation-play-state: paused;
 }
+.menu-rail picture:nth-of-type(1) { visibility: visible; animation-delay: 0s; }
+.menu-rail picture:nth-of-type(2) { animation-delay: 2s; }
+.menu-rail picture:nth-of-type(3) { animation-delay: 4s; }
+.menu-rail picture:nth-of-type(4) { animation-delay: 6s; }
+.menu-rail picture:nth-of-type(5) { animation-delay: 8s; }
+.menu-rail picture:nth-of-type(6) { animation-delay: 10s; }
+.site-menu.is-open .menu-rail picture { animation-play-state: running; }
+.menu-rail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0);
+}
+.menu-rail-spacer { display: none; }
 @keyframes menuRail {
-  to { transform: translateY(-100%); }
+  0% { visibility: visible; }
+  16.666%, 100% { visibility: hidden; }
 }
 
 .menu-bottom {
@@ -403,6 +448,8 @@ a { color: inherit; text-decoration: none; }
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
+  /* clip (not hidden) so focusing a title cannot scroll the strip natively */
+  overflow: clip;
   contain: paint;
   isolation: isolate;
   padding: 0;
@@ -1137,17 +1184,27 @@ a { color: inherit; text-decoration: none; }
 .case-study-btn:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Case modal */
-.case-modal { position: fixed; inset: 0; z-index: 100; display: none; }
-.case-modal.open { display: block; }
+.case-modal {
+  position: fixed; inset: 0; z-index: 100;
+  visibility: hidden; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.case-modal.open { visibility: visible; opacity: 1; pointer-events: auto; transition-delay: 0s; }
 .case-modal-backdrop {
   position: absolute; inset: 0; background: rgba(10,14,12,0.62); backdrop-filter: blur(4px);
 }
 .case-modal-dialog {
   position: relative; max-width: 920px; margin: clamp(20px, 6vh, 70px) auto;
-  width: calc(100% - 32px); max-height: calc(100vh - 80px);
+  width: calc(100% - 32px); max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px);
   background: var(--surface-2); border: 1px solid var(--line); overflow: hidden;
+  transform: translate3d(0, 16px, 0);
+  transition: transform 0.55s var(--ease-out);
 }
-.case-modal-scroll { max-height: calc(100vh - 80px); overflow-y: auto; padding: clamp(24px, 4vw, 44px); }
+.case-modal.open .case-modal-dialog { transform: none; }
+.case-modal-scroll {
+  max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px);
+  overflow-y: auto; overscroll-behavior: contain; padding: clamp(24px, 4vw, 44px);
+}
 .case-modal-close {
   position: absolute; top: 14px; right: 16px; z-index: 2;
   width: 40px; height: 40px; border: 1px solid var(--line); background: var(--surface);
@@ -1184,6 +1241,7 @@ a { color: inherit; text-decoration: none; }
 }
 .case-link:hover { background: var(--accent); color: var(--bg); }
 .case-link[hidden] { display: none; }
+html.modal-open,
 body.modal-open { overflow: hidden; }
 
 /* Contact / Write */
@@ -1201,7 +1259,7 @@ body.modal-open { overflow: hidden; }
   display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left;
   border-top: 1px solid var(--line); padding: 28px 0;
 }
-.field { display: flex; flex-direction: column; gap: 7px; }
+.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .field-full { grid-column: 1 / -1; }
 .field label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; font-weight: 600; }
 .field input, .field select, .field textarea {
@@ -1308,10 +1366,10 @@ body.modal-open { overflow: hidden; }
 
 /* Reveal */
 .reveal { opacity: 1; transform: none; }
-.js .reveal:not(.in) {
-  opacity: 0; transform: translateY(20px);
+.js .reveal {
   transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1);
 }
+.js .reveal:not(.in) { opacity: 0; transform: translateY(20px); }
 .js .reveal.in { opacity: 1; transform: none; }
 
 /* Discovery / ownership page tweaks under new chrome */
@@ -1499,7 +1557,7 @@ body.modal-open { overflow: hidden; }
   }
   .menu-col-right { display: none; }
   .menu-rail {
-    width: clamp(72px, 22vw, 110px);
+    width: clamp(120px, 38vw, 168px);
   }
   .menu-bottom {
     position: relative;
@@ -1557,4 +1615,16 @@ body.modal-open { overflow: hidden; }
   }
   .site-nav { mix-blend-mode: normal; color: var(--text); }
   .nav-write { border-color: var(--line); }
+}
+
+/* Reduced motion: keep every state change, drop the movement */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .menu-rail picture { animation: none; }
 }
